@@ -25,6 +25,12 @@
       --border: #E5DEC9;
       --shadow: 0 12px 32px rgba(31, 36, 33, 0.06);
       --radius: 20px;
+      --gutter: 20px;
+      --section-pad: 36px;
+      --card-pad: 32px;
+      --inset-pad: 16px;
+      --block-gap: 48px;
+      --anchor-top: 96px;
     }
 
     * {
@@ -64,7 +70,7 @@
       width: 100%;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 var(--gutter);
     }
 
     /* Header */
@@ -143,7 +149,7 @@
 
     /* Hero */
     .hero {
-      padding: 56px 0 48px;
+      padding: 56px 0 var(--section-pad);
     }
 
     .hero-grid {
@@ -252,7 +258,7 @@
 
     /* Sections */
     section {
-      padding: 60px 0;
+      padding: var(--section-pad) 0;
     }
 
     .section-head {
@@ -284,14 +290,14 @@
     .featured-book {
       background: var(--surface);
       border: 2px solid var(--accent);
-      border-radius: 28px;
-      padding: 36px;
+      border-radius: var(--radius);
+      padding: var(--card-pad);
       display: grid;
       grid-template-columns: 310px 1fr;
       gap: 40px;
       align-items: start;
       box-shadow: var(--shadow);
-      margin-bottom: 44px;
+      margin-bottom: var(--block-gap);
     }
 
     .status-pill {
@@ -384,7 +390,7 @@
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 14px 16px;
+      padding: var(--inset-pad);
       font-size: 0.88rem;
     }
 
@@ -535,7 +541,7 @@
     }
 
     /* Series block (upcoming books) */
-    .series-block { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
+    .series-block { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--card-pad); box-shadow: var(--shadow); }
     .series-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 22px; }
     .series-head .status-pill, .series-head .bridge-note { margin-bottom: 0; }
     .series-steps { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 16px; align-items: start; }
@@ -568,7 +574,7 @@
     .review span { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
 
     /* Free lesson reader */
-    .lesson { margin: 0 0 44px; scroll-margin-top: 80px; }
+    .lesson { margin: 0 0 var(--block-gap); scroll-margin-top: var(--anchor-top); }
     .lesson h3 { font-size: 1.75rem; margin-bottom: 6px; }
     .lesson p { color: var(--muted); margin-bottom: 16px; }
     .lesson-scroll {
@@ -592,15 +598,34 @@
       background: var(--surface);
     }
     .lesson-nav { display: flex; gap: 12px; margin-top: 12px; }
+    .lesson-copy { padding: var(--inset-pad); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+    .lesson-copy h4 { margin: 0 0 8px; }
+    .lesson-copy p:last-child { margin-bottom: 0; }
+    .lesson-copy ul { padding-inline-start: 1.25em; margin-bottom: 16px; }
+    .lesson-copy strong { color: var(--accent); }
 
-    .game { margin: 0 0 44px; }
+    .game { margin: 0 0 var(--block-gap); scroll-margin-top: var(--anchor-top); }
     .game h3 { font-size: 1.75rem; margin-bottom: 6px; }
-    .game-box { max-width: 420px; margin-top: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+    .lesson-continue {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--inset-pad);
+      margin: 0 0 var(--block-gap);
+      padding: var(--card-pad);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    .lesson-continue h3 { font-size: 1.75rem; margin-bottom: 8px; }
+    .lesson-continue p { color: var(--muted); }
+    .game-box { max-width: 420px; margin-top: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--inset-pad); box-shadow: var(--shadow); }
     .game-top { display: flex; justify-content: space-between; font-size: .9rem; color: var(--muted); margin-bottom: 8px; }
     .game-ua { background: var(--accent); color: #fff; border-radius: 14px; padding: 14px; text-align: center; font-size: 1.3rem; font-weight: 600; }
-    .game-slot { min-height: 58px; margin-top: 12px; border: 1.5px dashed var(--border); border-radius: 14px; padding: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .game-slot.ok { background: #E8F3EA; border-color: var(--accent); }
-    .game-slot.bad { background: #FBE9E4; border-color: var(--terracotta); }
+    .game-slot { min-height: 58px; margin-top: 12px; border: 2px dashed var(--border); border-radius: 14px; padding: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .game-slot.ok { background: #E8F3EA; border: 2px solid var(--accent); }
+    .game-slot.bad { background: #FBE9E4; border: 2px solid var(--terracotta); }
     .game-pool { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
     .game-chip { font: inherit; font-size: 1.1rem; min-height: 44px; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--text); cursor: pointer; }
     .game-chip:hover { border-color: var(--accent); }
@@ -655,8 +680,8 @@
     .about-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 40px;
+      border-radius: var(--radius);
+      padding: var(--card-pad);
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
       gap: 36px;
@@ -673,7 +698,7 @@
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 18px 20px;
+      padding: var(--inset-pad);
     }
 
     .stat-item strong {
@@ -694,8 +719,8 @@
     .creative-box {
       background: linear-gradient(135deg, #F3EDE2 0%, #FAF7F2 100%);
       border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 36px 40px;
+      border-radius: var(--radius);
+      padding: var(--card-pad);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -721,8 +746,8 @@
     footer {
       background: #1F2421;
       color: #FAF7F2;
-      padding: 64px 0 40px;
-      margin-top: 40px;
+      padding: var(--section-pad) 0;
+      margin-top: var(--section-pad);
     }
 
     .footer-grid {
@@ -802,7 +827,7 @@
       right: 0;
       bottom: 0;
       z-index: 120;
-      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
       background: var(--bg);
       backdrop-filter: blur(10px);
       border-top: 1px solid var(--border);
@@ -821,7 +846,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 14px 16px;
+      padding: var(--inset-pad);
       font-size: 0.9rem;
       color: var(--muted);
     }
@@ -834,7 +859,7 @@
       line-height: 1.1;
     }
 
-    section[id] { scroll-margin-top: 80px; }
+    section[id], footer[id] { scroll-margin-top: var(--anchor-top); }
 
     /* Responsive */
     @media (max-width: 920px) {
@@ -848,17 +873,13 @@
         grid-template-columns: repeat(2, 1fr);
       }
 
-      .featured-book {
-        padding: 24px;
-      }
-
       .book-cover-wrap {
         max-width: 340px;
         margin: 0 auto;
       }
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 920px) {
       .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
 
       nav {
@@ -870,13 +891,20 @@
         flex-direction: column;
         align-items: flex-start;
         gap: 4px;
-        padding: 12px 20px 16px;
+        padding: 12px var(--gutter) 16px;
         background: var(--bg);
         border-bottom: 1px solid var(--border);
       }
 
       nav.open { display: flex; }
       nav a { padding: 10px 0; width: 100%; font-size: 1rem; }
+    }
+
+    @media (max-width: 640px) {
+      :root {
+        --section-pad: 24px;
+        --card-pad: var(--inset-pad);
+      }
 
       .buy-bar { display: block; }
       body { padding-bottom: 76px; }
@@ -890,12 +918,18 @@
       }
 
       .hero {
-        padding: 36px 0 40px;
+        padding-top: var(--section-pad);
       }
 
+      .hero-grid,
+      .featured-book,
       .about-box,
       .creative-box {
-        padding: 24px;
+        gap: var(--inset-pad);
+      }
+
+      .hero-card {
+        padding: var(--inset-pad);
       }
     }
     /* Effect 07: Mask reveal for book covers */
@@ -913,24 +947,26 @@
       <a href="#" class="logo">Olga Pushkar<span>.</span></a>
       <nav id="mainNav">
         <a href="#books" data-i18n="nav_books">Книги</a>
+        <a href="#lesson" data-i18n="nav_lesson">Пробний урок</a>
         <a href="#projects" data-i18n="nav_projects">Цифрові проєкти</a>
         <a href="#about" data-i18n="nav_about">Про мене</a>
         <a href="#creative" data-i18n="nav_creative">Творчість</a>
         <a href="#contacts" data-i18n="nav_contacts">Контакти</a>
       </nav>
-      <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false" onclick="toggleMenu()">☰</button>
-      <div class="lang-switch" role="group" aria-label="Language switcher">
-        <button class="lang-btn active" id="btn-uk" onclick="setLang('uk')">UA</button>
-        <button class="lang-btn" id="btn-it" onclick="setLang('it')">IT</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Відкрити меню" aria-controls="mainNav" aria-expanded="false" onclick="toggleMenu()">☰</button>
+      <div class="lang-switch" role="group" aria-label="Мова сайту" data-i18n-label="language_label">
+        <button class="lang-btn active" id="btn-uk" data-i18n="switch_uk" data-i18n-label="language_uk" aria-label="Українська" aria-pressed="true" onclick="setLang('uk')">УКР</button>
+        <button class="lang-btn" id="btn-it" data-i18n="switch_it" data-i18n-label="language_it" aria-label="Італійська" aria-pressed="false" onclick="setLang('it')">ІТ</button>
       </div>
     </div>
   </header>
 
+  <main>
   <!-- Hero -->
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="badge" data-i18n="hero_badge">🇮🇹 26 років в Італії • Vercelli</div>
+        <div class="badge" data-i18n="hero_badge">🇮🇹 26 років в Італії • Верчеллі</div>
         <h1 data-i18n="hero_title">Італійська для українців: від першого «Ciao» до розмови у лікаря</h1>
         <p data-i18n="hero_desc">
           Багато років я викладала італійську українцям і працюю міжкультурною медіаторкою з 2002 року. Усе, що потрібно для життя в Італії, зібране в книзі «Italiano con Olga».
@@ -946,7 +982,7 @@
       </div>
 
       <div class="hero-card">
-        <img src="book-main.jpg" alt="Italiano con Olga: Говоримо відразу — обкладинка" class="hero-photo" />
+        <img src="book-main.jpg" data-i18n-alt="book1_title" alt="Italiano con Olga: Говоримо відразу — обкладинка" class="hero-photo" />
       </div>
     </div>
   </section>
@@ -965,7 +1001,7 @@
       <!-- Featured Available Book -->
       <article class="featured-book">
         <div class="book-cover-wrap">
-          <img src="book-main.jpg" alt="Italiano con Olga: Говоримо відразу" />
+          <img src="book-main.jpg" data-i18n-alt="book1_title" alt="Italiano con Olga: Говоримо відразу" />
         </div>
         <div class="featured-info">
           <span class="status-pill status-available" data-i18n="book1_status">✓ Вже у продажу на Amazon</span>
@@ -977,7 +1013,7 @@
           <ul class="book-features">
             <li data-i18n="book1_f1">31 структурований урок (від першого привітання до впевненої бази)</li>
             <li data-i18n="book1_f2">Пояснення з урахуванням типових помилок україномовних учнів</li>
-            <li data-i18n="book1_f3">Зручний друкований формат (Copertina flessibile) — зручно робити нотатки</li>
+            <li data-i18n="book1_f3">Друкована книжка в м’якій обкладинці, у якій зручно робити нотатки</li>
           </ul>
 
           <div class="fit-grid">
@@ -1020,7 +1056,8 @@
       <div class="lesson" id="lesson">
         <h3 data-i18n="lesson_title">Безкоштовний урок: Знайомство</h3>
         <p data-i18n="lesson_sub">Гортай сторінки вбік, як у книзі. Це урок 1 із підручника.</p>
-        <div class="lesson-scroll" id="lessonScroll" tabindex="0">
+        <div id="lessonOriginal">
+        <div class="lesson-scroll" id="lessonScroll" tabindex="0" role="region" aria-label="Сторінки пробного уроку">
           <img src="lesson-1.jpg" alt="Безкоштовний урок, сторінка 1 з 8" />
           <img src="lesson-2.jpg" alt="Безкоштовний урок, сторінка 2 з 8" />
           <img src="lesson-3.jpg" alt="Безкоштовний урок, сторінка 3 з 8" />
@@ -1031,8 +1068,20 @@
           <img src="lesson-8.jpg" alt="Безкоштовний урок, сторінка 8 з 8" />
         </div>
         <div class="lesson-nav">
-          <button type="button" class="btn btn-secondary" onclick="lessonMove(-1)" aria-label="Назад">←</button>
-          <button type="button" class="btn btn-secondary" onclick="lessonMove(1)" aria-label="Далі">→</button>
+          <button type="button" class="btn btn-secondary" onclick="lessonMove(-1)" aria-label="Попередня сторінка">←</button>
+          <button type="button" class="btn btn-secondary" onclick="lessonMove(1)" aria-label="Наступна сторінка">→</button>
+        </div>
+        </div>
+        <div class="lesson-copy" id="lessonItalian" lang="it" hidden>
+          <h4>Come presentarsi</h4>
+          <p>Per dire il tuo nome, usa <strong>Mi chiamo…</strong> e aggiungi il tuo nome: <strong>Mi chiamo Olga.</strong></p>
+          <ul>
+            <li><strong>Ciao!</strong> è un saluto informale. In un contesto più formale, puoi dire <strong>Buongiorno!</strong></li>
+            <li><strong>Abito a Vercelli.</strong> Usa <strong>a</strong> davanti al nome di una città: <strong>abito a Vercelli</strong>, <strong>lavoro a Torino</strong>.</li>
+            <li><strong>Parlo ucraino.</strong> Con <strong>parlare</strong> puoi indicare la lingua che conosci.</li>
+            <li><strong>Non capisco.</strong> Se qualcosa non è chiaro, puoi aggiungere: <strong>Può ripetere, per favore?</strong></li>
+          </ul>
+          <p>Prova a presentarti ad alta voce: saluta, di’ come ti chiami e indica dove abiti. Poi metti in ordine le parole nell’esercizio qui sotto.</p>
         </div>
       </div>
 
@@ -1053,6 +1102,14 @@
         </div>
       </div>
 
+      <aside class="lesson-continue" aria-labelledby="lessonContinueTitle">
+        <div>
+          <h3 id="lessonContinueTitle" data-i18n="continue_title">Продовжити з підручником</h3>
+          <p data-i18n="continue_body">У повній книжці 31 урок із діалогами, вправами й поясненнями українською.</p>
+        </div>
+        <a href="https://amzn.eu/d/00X3mM5B" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="continue_buy">Купити книжку на Amazon</a>
+      </aside>
+
       <!-- 3 Books In Development -->
       <div class="upcoming-header">
         <h3 data-i18n="upcoming_title">Наступні книги серії (готуються до друку)</h3>
@@ -1069,7 +1126,7 @@
           <article class="series-step">
             <span class="step-num">2</span>
             <div class="book-cover-wrap">
-              <img src="book-ciao.jpg" alt="Ciao, Італіє! Італійська мова для українців" />
+              <img src="book-ciao.jpg" data-i18n-alt="book2_title" alt="Ciao, Італіє! Італійська мова для українців" />
             </div>
             <div class="book-purpose" data-i18n="book2_tag">Для побуту та установ</div>
             <h4 data-i18n="book2_title">Ciao, Італіє! Італійська мова для українців</h4>
@@ -1081,7 +1138,7 @@
           <article class="series-step">
             <span class="step-num">3</span>
             <div class="book-cover-wrap">
-              <img src="book-grammar.jpg" alt="Італійська для українців. Граматика простими словами" />
+              <img src="book-grammar.jpg" data-i18n-alt="book4_title" alt="Італійська для українців. Граматика простими словами" />
             </div>
             <div class="book-purpose" data-i18n="book4_tag">Граматика через метафори</div>
             <h4 data-i18n="book4_title">Італійська для українців. Граматика простими словами</h4>
@@ -1093,7 +1150,7 @@
           <article class="series-step">
             <span class="step-num">4</span>
             <div class="book-cover-wrap">
-              <img src="book-practical.jpg" alt="Італійська мова. Практичний курс" />
+              <img src="book-practical.jpg" data-i18n-alt="book3_title" alt="Італійська мова. Практичний курс" />
             </div>
             <div class="book-purpose" data-i18n="book3_tag">Системна практика</div>
             <h4 data-i18n="book3_title">Італійська мова. Практичний курс</h4>
@@ -1145,7 +1202,7 @@
         <div class="stats-list">
           <div class="stat-item">
             <strong data-i18n="stat1_big">26 років</strong>
-            <span data-i18n="stat1">життя та практики в Італії (Vercelli)</span>
+            <span data-i18n="stat1">життя та роботи у Верчеллі, Італія</span>
           </div>
           <div class="stat-item">
             <strong data-i18n="stat2_big">З 2002 року</strong>
@@ -1184,6 +1241,8 @@
     </div>
   </section>
 
+  </main>
+
   <!-- Footer / Contacts -->
   <footer id="contacts">
     <div class="container">
@@ -1216,7 +1275,7 @@
       </div>
 
       <div class="copyright">
-        <span>© 2026 Olga Pushkar • Vercelli, Italia</span>
+        <span data-i18n="copyright_place">© 2026 Ольга Пушкар • Верчеллі, Італія</span>
         <span data-i18n="foot_note">Авторські підручники італійської мови та цифрові проєкти</span>
       </div>
     </div>
@@ -1229,12 +1288,25 @@
   <script>
     const translations = {
       uk: {
+        language_label: "Мова сайту",
+        switch_uk: "УКР",
+        switch_it: "ІТ",
+        language_uk: "Українська",
+        language_it: "Італійська",
+        menu_open: "Відкрити меню",
+        menu_close: "Закрити меню",
+        copyright_place: "© 2026 Ольга Пушкар • Верчеллі, Італія",
+        description: "Підручники італійської для україномовних від Ольги Пушкар. Спробуйте безкоштовний урок і вправу.",
         nav_books: "Книги",
+        nav_lesson: "Пробний урок",
+        continue_title: "Продовжити з підручником",
+        continue_body: "У повній книжці 31 урок із діалогами, вправами й поясненнями українською.",
+        continue_buy: "Купити книжку на Amazon",
         nav_projects: "Цифрові проєкти",
         nav_about: "Про мене",
         nav_creative: "Творчість",
         nav_contacts: "Контакти",
-        hero_badge: "🇮🇹 26 років в Італії • Vercelli",
+        hero_badge: "🇮🇹 26 років в Італії • Верчеллі",
         hero_title: "Італійська для українців: від першого «Ciao» до розмови у лікаря",
         hero_desc: "Багато років я викладала італійську українцям і працюю міжкультурною медіаторкою з 2002 року. Усе, що потрібно для життя в Італії, зібране в книзі «Italiano con Olga».",
         hero_cta_primary: "Замовити книгу на Amazon",
@@ -1249,7 +1321,7 @@
         book1_desc: "Головний підручник для швидкого і спокійного старту в італійській мові. Замість сухих академічних схем — 31 покроковий урок із живими фразами, зрозумілими поясненнями українською та лексикою для повсякденного життя в Італії.",
         book1_f1: "31 структурований урок (від першого привітання до впевненої бази)",
         book1_f2: "Пояснення з урахуванням типових помилок україномовних учнів",
-        book1_f3: "Зручний друкований формат (Copertina flessibile) — зручно робити нотатки",
+        book1_f3: "Друкована книжка в м’якій обкладинці, у якій зручно робити нотатки",
         fit_yes_title: "✓ Підійде вам, якщо:",
         fit_yes_text: "ви починаєте з нуля або маєте уривчасті знання і хочете нарешті скласти мову в зрозумілу систему та заговорити.",
         fit_no_title: "✕ Не підійде, якщо:",
@@ -1296,7 +1368,7 @@
         about_p1: "Я живу в місті Верчеллі (П'ємонт) вже 26 років. З 2002 року працюю українсько-італійською міжкультурною медіаторкою: супроводжую україномовних жителів Італії у лікарнях, школах, державних установах та допомагаю розуміти офіційні документи.",
         about_p2: "Багато років я викладала італійську мову українцям. Саме цей живий досвід став основою моїх книг. Я точно знаю, які теми викликають найбільше труднощів у наших людей і як пояснити італійську граматику так, щоб вона одразу запрацювала у розмові.",
         stat1_big: "26 років",
-        stat1: "життя та практики в Італії (Vercelli)",
+        stat1: "життя та роботи у Верчеллі, Італія",
         stat2_big: "З 2002 року",
         stat2: "досвід міжкультурної медіації та перекладів",
         stat3_big: "1 + 3 книги",
@@ -1314,7 +1386,20 @@
         foot_note: "Авторські підручники італійської мови та цифрові проєкти"
       },
       it: {
+        language_label: "Lingua del sito",
+        switch_uk: "UA",
+        switch_it: "IT",
+        language_uk: "Ucraino",
+        language_it: "Italiano",
+        menu_open: "Apri il menu",
+        menu_close: "Chiudi il menu",
+        copyright_place: "© 2026 Olga Pushkar • Vercelli, Italia",
+        description: "Manuali di italiano per ucraini di Olga Pushkar. Prova la lezione gratuita e l’esercizio.",
         nav_books: "I miei libri",
+        nav_lesson: "Lezione gratuita",
+        continue_title: "Continua con il manuale",
+        continue_body: "Nel libro trovi 31 lezioni con dialoghi, esercizi e spiegazioni in ucraino.",
+        continue_buy: "Acquista il libro su Amazon",
         nav_projects: "Progetti digitali",
         nav_about: "Chi sono",
         nav_creative: "Creatività",
@@ -1329,7 +1414,7 @@
         books_title: "I manuali «Italiano con Olga»",
         books_subtitle: "Testi pratici nati da 26 anni di esperienza sul campo in Italia, pensati per rendere la lingua italiana chiara e accessibile.",
         book1_status: "✓ Disponibile su Amazon",
-        book1_title: "Italiano con Olga: Говоримо відразу",
+        book1_title: "Italiano con Olga: Parliamo da subito",
         book1_sub: "Italiano per ucraini • livello base • lezioni 0–30",
         book1_desc: "Un manuale pratico per iniziare a comunicare in italiano fin dalle prime lezioni. 31 unità graduali con lessico quotidiano, spiegazioni chiare in lingua ucraina ed esempi tratti dalla vita reale in Italia.",
         book1_f1: "31 lezioni progressive (dalle basi fino alla comunicazione quotidiana)",
@@ -1342,31 +1427,31 @@
         book1_format: "Edizione cartacea • Amazon.it",
         book1_btn: "Acquista su Amazon →",
         pdf_btn: "Leggi la lezione gratuita",
-        lesson_title: "Lezione gratuita: Conoscenza",
-        lesson_sub: "Scorri le pagine di lato, come nel libro. È la lezione 1 del manuale.",
+        lesson_title: "Lezione gratuita: Presentarsi",
+        lesson_sub: "La versione in italiano della lezione dimostrativa: saluta e impara a presentarti.",
         game_title: "Forma la frase",
-        game_sub: "Tocca le parole in ordine e forma una frase della lezione 1.",
-        game_prompt: "Dillo in italiano",
+        game_sub: "Leggi la situazione e tocca le parole nell’ordine giusto.",
+        game_prompt: "Che cosa diresti?",
         game_reset: "Da capo",
         game_next: "Avanti",
         upcoming_title: "Prossime uscite della collana (in preparazione)",
         upcoming_sub: "Segui @olga.pushkar su Instagram per ricevere aggiornamenti sulla pubblicazione dei nuovi volumi.",
         status_dev: "In preparazione",
         book2_tag: "Vita quotidiana e servizi",
-        book2_title: "Ciao, Італіє! Італійська мова для українців",
+        book2_title: "Ciao, Italia! Italiano per ucraini",
         book2_desc: "34 lezioni tematiche: parole, espressioni e regole dal primo «Ciao!» fino al dialogo sicuro dal medico, in banca e a scuola.",
         book3_tag: "Pratica e dialoghi",
-        book3_title: "Італійська мова. Практичний курс",
+        book3_title: "Italiano. Corso pratico",
         book3_desc: "Corso completo da zero a B1: dialoghi moderni, situazioni pratiche in Italia, trascrizione fonetica, esercizi di verifica e grammatica in un unico volume.",
         book4_tag: "Grammatica visuale",
-        book4_title: "Італійська для українців. Граматика простими словами",
+        book4_title: "Italiano per ucraini. La grammatica in parole semplici",
         book4_desc: "22 lezioni con metafore, tabelle complete, analisi degli errori più comuni e chiavi degli esercizi.",
         rev_title: "Cosa dicono le lettrici",
         rev1: "«…un libro bello e accessibile, soprattutto per chi non parla affatto italiano. È proprio quello che serve.»",
         rev2: "«Ho ordinato i vostri due libri: uno per me e uno in regalo.»",
         rev_who: "— una lettrice",
         rev_who2: "— una lettrice",
-        bridge_note: "Puoi iniziare subito il percorso con il volume base «Говоримо відразу».",
+        bridge_note: "Puoi iniziare subito il percorso con il volume base «Parliamo da subito».",
         btn_notify: "Aggiornamenti su Instagram",
         proj_tag: "Progetti digitali",
         proj_title: "Su cosa sto lavorando",
@@ -1410,15 +1495,19 @@
       el.scrollBy({ left: dir * Math.min(el.clientWidth * 0.9, 440), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
 
-    function toggleMenu() {
-      const nav = document.getElementById('mainNav');
-      const open = nav.classList.toggle('open');
-      document.getElementById('menuToggle').setAttribute('aria-expanded', open);
+    function setMenu(open) {
+      document.getElementById('mainNav').classList.toggle('open', open);
+      const button = document.getElementById('menuToggle');
+      const t = translations[document.documentElement.lang];
+      button.setAttribute('aria-expanded', open);
+      button.setAttribute('aria-label', open ? t.menu_close : t.menu_open);
     }
 
-    document.querySelectorAll('#mainNav a').forEach(a =>
-      a.addEventListener('click', () => document.getElementById('mainNav').classList.remove('open'))
-    );
+    function toggleMenu() {
+      setMenu(!document.getElementById('mainNav').classList.contains('open'));
+    }
+
+    document.querySelectorAll('#mainNav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 
     document.querySelectorAll('img').forEach(img => {
       if (!img.classList.contains('hero-photo')) img.loading = 'lazy';
@@ -1426,20 +1515,26 @@
     });
 
     function setLang(lang) {
+      const t = translations[lang];
+      if (!t) return;
       document.title = titles[lang];
+      document.querySelector('meta[name="description"]').content = t.description;
+      document.querySelector('meta[property="og:title"]').content = titles[lang];
+      document.querySelector('meta[property="og:description"]').content = t.description;
       try { localStorage.setItem('lang', lang); } catch (e) {}
       document.documentElement.lang = lang;
-      document.getElementById('btn-uk').classList.toggle('active', lang === 'uk');
-      document.getElementById('btn-it').classList.toggle('active', lang === 'it');
-      const nav = lang === 'it' ? ['Indietro', 'Avanti'] : ['Назад', 'Далі'];
-      document.querySelectorAll('.lesson-nav button').forEach((b, i) => b.setAttribute('aria-label', nav[i]));
+      for (const code of ['uk', 'it']) {
+        const button = document.getElementById('btn-' + code);
+        button.classList.toggle('active', lang === code);
+        button.setAttribute('aria-pressed', lang === code);
+      }
+      document.getElementById('lessonOriginal').hidden = lang === 'it';
+      document.getElementById('lessonItalian').hidden = lang !== 'it';
+      setMenu(document.getElementById('mainNav').classList.contains('open'));
 
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (translations[lang][key]) {
-          el.textContent = translations[lang][key];
-        }
-      });
+      document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t[el.dataset.i18n]; });
+      document.querySelectorAll('[data-i18n-label]').forEach(el => el.setAttribute('aria-label', t[el.dataset.i18nLabel]));
+      document.querySelectorAll('[data-i18n-alt]').forEach(el => { el.alt = (lang === 'it' ? 'Copertina originale in ucraino: ' : 'Обкладинка: ') + t[el.dataset.i18nAlt]; });
       if (window.gameRefresh) window.gameRefresh();
     }
 
@@ -1453,9 +1548,17 @@
         ['Я не розумію', 'Non capisco', 'нон капІско'],
         ['Добрий день!', 'Buongiorno', 'буонджОрно']
       ];
+      const italianPrompts = [
+        'Presentati: il tuo nome è Olga.',
+        'Di’ che la città in cui abiti è Vercelli.',
+        'Di’ che la città in cui lavori è Torino.',
+        'Di’ che la lingua che parli è l’ucraino.',
+        'Di’ che quello che senti non ti è chiaro.',
+        'Saluta qualcuno al mattino in modo cortese.'
+      ];
       const L = {
-        uk: { score: 'Складено', of: 'з', ok: 'Так!', bad: 'Майже. Неправильні слова повернулися, спробуй ще.' },
-        it: { score: 'Fatte', of: 'su', ok: 'Giusto!', bad: 'Quasi. Le parole sbagliate sono tornate, riprova.' }
+        uk: { score: 'Складено', of: 'з', ok: 'Так!', bad: 'Майже! Слова не на своєму місці повернулися до списку. Спробуй ще раз.' },
+        it: { score: 'Frasi corrette', of: 'su', ok: 'Giusto!', bad: 'Quasi! Riordina le parole tornate nella lista e riprova.' }
       };
       let k = 0, done = 0, sel = [], words = [], locked = false, timer = null, retry = false;
       const ua = document.getElementById('gUa'), slot = document.getElementById('gSlot'),
@@ -1470,10 +1573,18 @@
       }
       function chip(t, fn) {
         const b = document.createElement('button');
-        b.type = 'button'; b.className = 'game-chip'; b.textContent = t; b.onclick = fn;
+        b.type = 'button'; b.className = 'game-chip'; b.lang = 'it'; b.textContent = t; b.onclick = fn;
         return b;
       }
       function score() { sc.textContent = L[lg()].score + ': ' + done + ' ' + L[lg()].of + ' ' + P.length; }
+      function promptText() { ua.textContent = lg() === 'it' ? italianPrompts[k] : P[k][0]; }
+      function correctMessage() {
+        const phrase = document.createElement('span');
+        phrase.lang = 'it';
+        phrase.textContent = P[k][1];
+        msg.replaceChildren(L[lg()].ok + ' ', phrase);
+        if (lg() === 'uk') msg.append(' [' + P[k][2] + ']');
+      }
       function draw() {
         slot.innerHTML = ''; pool.innerHTML = '';
         sel.forEach(o => slot.appendChild(chip(o.t, () => { if (locked) return; o.used = false; sel = sel.filter(x => x !== o); draw(); })));
@@ -1487,7 +1598,7 @@
         clearTimeout(timer); timer = null; retry = false;
         sel = []; locked = false;
         slot.className = 'game-slot'; msg.className = 'game-msg'; msg.textContent = '';
-        ua.textContent = P[k][0];
+        promptText();
         draw();
       }
       function check() {
@@ -1495,7 +1606,7 @@
         if (sel.map(o => o.t).join(' ') === P[k][1]) {
           locked = true; retry = false; done = Math.min(done + 1, P.length);
           slot.className = 'game-slot ok'; msg.className = 'game-msg ok';
-          msg.textContent = L[lg()].ok + ' ' + P[k][1] + ' — ' + P[k][2];
+          correctMessage();
           score();
         } else {
           locked = true; retry = false;
@@ -1516,14 +1627,15 @@
       }
       document.getElementById('gReset').onclick = load;
       document.getElementById('gNext').onclick = () => { k = (k + 1) % P.length; load(); };
-      window.gameRefresh = () => { score(); if (retry) msg.textContent = L[lg()].bad; else if (slot.classList.contains('ok')) msg.textContent = L[lg()].ok + ' ' + P[k][1] + ' — ' + P[k][2]; };
+      window.gameRefresh = () => { promptText(); score(); if (retry) msg.textContent = L[lg()].bad; else if (slot.classList.contains('ok')) correctMessage(); };
       load();
     })();
 
     (function () {
       let saved = null;
       try { saved = localStorage.getItem('lang'); } catch (e) {}
-      if (saved === 'it') setLang('it');
+      const requested = new URLSearchParams(location.search).get('lang');
+      setLang(['uk', 'it'].includes(requested) ? requested : (saved === 'it' ? 'it' : 'uk'));
     })();
     // Effect 07: book covers open from the bottom when scrolled into view
     (function () {

@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Olga Pushkar — Italiano con Olga</title>
+  <title>Ольга Пушкар — Italiano con Olga</title>
   <meta name="description" content="Підручник італійської для україномовних «Italiano con Olga: Говоримо відразу» — 31 урок з нуля. Авторка — Ольга Пушкар, міжкультурна медіаторка у Верчеллі з 2002 року." />
-  <meta property="og:title" content="Olga Pushkar — Italiano con Olga" />
+  <meta property="og:title" content="Ольга Пушкар — Italiano con Olga" />
   <meta property="og:description" content="Підручник італійської для україномовних: 31 урок з нуля. Купити на Amazon.it" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://olga-pushkar.vercel.app/book-main.jpg" />
@@ -98,6 +98,8 @@
       letter-spacing: -0.02em;
       color: var(--text);
     }
+
+    .logo b { font-weight: inherit; }
 
     .logo span {
       color: var(--terracotta);
@@ -944,7 +946,7 @@
   <!-- Header -->
   <header>
     <div class="container nav-wrap">
-      <a href="#" class="logo">Olga Pushkar<span>.</span></a>
+      <a href="#" class="logo"><b data-i18n="logo_name">Ольга Пушкар</b><span>.</span></a>
       <nav id="mainNav">
         <a href="#books" data-i18n="nav_books">Книги</a>
         <a href="#lesson" data-i18n="nav_lesson">Пробний урок</a>
@@ -1295,6 +1297,7 @@
         language_it: "Італійська",
         menu_open: "Відкрити меню",
         menu_close: "Закрити меню",
+        logo_name: "Ольга Пушкар",
         copyright_place: "© 2026 Ольга Пушкар • Верчеллі, Італія",
         description: "Підручники італійської для україномовних від Ольги Пушкар. Спробуйте безкоштовний урок і вправу.",
         nav_books: "Книги",
@@ -1393,6 +1396,7 @@
         language_it: "Italiano",
         menu_open: "Apri il menu",
         menu_close: "Chiudi il menu",
+        logo_name: "Olga Pushkar",
         copyright_place: "© 2026 Olga Pushkar • Vercelli, Italia",
         description: "Manuali di italiano per ucraini di Olga Pushkar. Prova la lezione gratuita e l’esercizio.",
         nav_books: "I miei libri",
@@ -1486,7 +1490,7 @@
     };
 
     const titles = {
-      uk: "Olga Pushkar — Підручники «Italiano con Olga» та цифрові проєкти",
+      uk: "Ольга Пушкар — Підручники «Italiano con Olga» та цифрові проєкти",
       it: "Olga Pushkar — Manuali «Italiano con Olga» e progetti digitali"
     };
 

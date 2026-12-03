@@ -939,6 +939,19 @@
     .fx-mask .book-cover-wrap img { transform: scale(1.2); transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
     .fx-mask .book-cover-wrap.fx-on { clip-path: inset(0); }
     .fx-mask .book-cover-wrap.fx-on img { transform: scale(1); }
+    /* Spacing, plaques, cover on first phone screen */
+    .trust { margin-top: 24px; }
+    .trust div { background: var(--bg); }
+    .trust strong { font-size: 1.8rem; margin-bottom: 4px; }
+    @media (max-width: 640px) {
+      .hero-grid > div:first-child { display: contents; }
+      .hero-grid > * > * , .hero-card { order: 3; }
+      .hero .badge { order: 0; justify-self: start; margin-bottom: 0; }
+      .hero h1 { order: 1; margin-bottom: 0; }
+      .hero .hero-card { order: 2; justify-self: center; padding: 8px; }
+      .hero .hero-photo { width: auto; height: clamp(180px, calc(100svh - 480px), 260px); }
+      .hero p { margin-bottom: 0; }
+    }
   </style>
 </head>
 <body>

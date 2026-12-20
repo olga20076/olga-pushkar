@@ -639,13 +639,16 @@
     /* Scrivi bene card */
     .sb-card { display:flex; gap:26px; align-items:flex-start; max-width:820px; margin:0 auto; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:30px; box-shadow:var(--shadow); }
     .sb-icon { width:96px; height:96px; border-radius:22px; flex:none; box-shadow:0 10px 24px rgba(20,30,90,.25); }
+    .sb-card + .sb-card { margin-top:24px; }
+    .sp-icon { width:96px; height:96px; border-radius:22px; flex:none; background:linear-gradient(145deg,#C0552E,#9E4425); color:#fff; font-family:"Cormorant Garamond",serif; font-weight:700; font-size:3.4rem; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 24px rgba(120,50,20,.25); }
+    .sp-icon span { color:#F7E2D3; font-size:.7em; }
     .sb-badge { display:inline-block; font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--terracotta); background:#FBE9E4; border-radius:999px; padding:4px 12px; margin-bottom:10px; }
     .sb-card h3 { font-size:1.7rem; margin-bottom:8px; }
     .sb-card p { color:var(--muted); font-size:.98rem; margin-bottom:14px; }
     .sb-list { list-style:none; padding:0; margin:0 0 16px; display:grid; gap:8px; font-size:.95rem; }
     .sb-cta { display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; font-weight:700; }
     .sb-list li { background:var(--bg); border-radius:12px; padding:9px 14px; }
-    @media (max-width: 640px) { .sb-card { flex-direction:column; padding:24px; } .sb-icon { width:80px; height:80px; } }
+    @media (max-width: 640px) { .sb-card { flex-direction:column; padding:24px; } .sb-icon, .sp-icon { width:80px; height:80px; } }
 
     /* Digital Projects & Ecosystem */
     .cards-2 {
@@ -1209,6 +1212,21 @@
         <h2 data-i18n="proj_title">Над чим я ще працюю</h2>
         <p data-i18n="proj_subtitle">Я також розробляю цифрові проєкти, зокрема SPiEGAMI (зараз у тестовому режимі) — помічник, який пояснює італійські документи зрозумілою мовою, і тренажер для вивчення італійської. Подробиці з’являться пізніше.</p>
       </div>
+
+      <div class="sb-card">
+        <img src="spiegami-icon.png" alt="SPiEGAMI" class="sb-icon" width="96" height="96">
+        <div class="sb-body">
+          <span class="sb-badge" data-i18n="sb_status">У тестуванні</span>
+          <h3>SPiEGAMI</h3>
+          <p data-i18n="proj1_desc">Сфотографуй лист, штраф чи повідомлення з INPS — SPiEGAMI пояснить твоєю мовою, що це означає, що робити і до якого терміну.</p>
+          <ul class="sb-list">
+            <li data-i18n="sp_f1">📸 Фотографуєш документ або вставляєш текст</li>
+            <li data-i18n="sp_f2">🗣 Отримуєш просте пояснення рідною мовою</li>
+            <li data-i18n="sp_f3">📅 Бачиш, що робити і до якого терміну</li>
+          </ul>
+          <a class="project-link" href="https://spiegamiitalia.it" target="_blank" rel="noopener" data-i18n="proj_open">Перейти на SPiEGAMI →</a>
+        </div>
+      </div>
       <div class="sb-card">
         <img src="scrivi-bene-icon.png" alt="Scrivi bene" class="sb-icon" width="96" height="96">
         <div class="sb-body">
@@ -1406,7 +1424,10 @@
         proj_tag: "Цифрові проєкти",
         proj_title: "Над чим я ще працюю",
         proj_subtitle: "Я також розробляю цифрові проєкти, зокрема SPiEGAMI (зараз у тестовому режимі) — помічник, який пояснює італійські документи зрозумілою мовою, і тренажер для вивчення італійської. Подробиці з’являться пізніше.",
-        proj1_desc: "Цифровий помічник для новоприбулих в Італії: зрозумілі пояснення італійських документів, бюрократичних процедур та повсякденних правил простою мовою.",
+        proj1_desc: "Сфотографуй лист, штраф чи повідомлення з INPS — SPiEGAMI пояснить твоєю мовою, що це означає, що робити і до якого терміну.",
+        sp_f1: "📸 Фотографуєш документ або вставляєш текст",
+        sp_f2: "🗣 Отримуєш просте пояснення рідною мовою",
+        sp_f3: "📅 Бачиш, що робити і до якого терміну",
         proj2_title: "Scrivi bene",
         sb_status: "У тестуванні",
         sb_cta: "Хочеш протестувати? Напиши мені:",
@@ -1511,7 +1532,10 @@
         proj_tag: "Progetti digitali",
         proj_title: "Su cosa sto lavorando",
         proj_subtitle: "Sto sviluppando anche progetti digitali, tra cui SPiEGAMI (attualmente in fase di test) — un assistente che spiega i documenti italiani in modo semplice — e un eserciziario per imparare l’italiano. Maggiori dettagli a breve.",
-        proj1_desc: "Piattaforma digitale di orientamento per chi arriva in Italia: spiegazioni chiare dei documenti italiani e delle procedure quotidiane.",
+        proj1_desc: "Fotografa una lettera, una multa o una comunicazione INPS: SPiEGAMI ti spiega nella tua lingua cosa significa, cosa fare ed entro quando.",
+        sp_f1: "📸 Fotografi il documento o incolli il testo",
+        sp_f2: "🗣 Ricevi una spiegazione semplice nella tua lingua",
+        sp_f3: "📅 Vedi cosa fare ed entro quando",
         proj2_title: "Scrivi bene",
         sb_status: "In fase di test",
         sb_cta: "Vuoi provarlo? Scrivimi su:",

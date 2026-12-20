@@ -636,6 +636,17 @@
     .game-msg.bad { color: var(--terracotta); }
     .game-btns { display: flex; gap: 12px; justify-content: center; margin-top: 6px; }
 
+    /* Scrivi bene card */
+    .sb-card { display:flex; gap:26px; align-items:flex-start; max-width:820px; margin:0 auto; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:30px; box-shadow:var(--shadow); }
+    .sb-icon { width:96px; height:96px; border-radius:22px; flex:none; box-shadow:0 10px 24px rgba(20,30,90,.25); }
+    .sb-badge { display:inline-block; font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--terracotta); background:#FBE9E4; border-radius:999px; padding:4px 12px; margin-bottom:10px; }
+    .sb-card h3 { font-size:1.7rem; margin-bottom:8px; }
+    .sb-card p { color:var(--muted); font-size:.98rem; margin-bottom:14px; }
+    .sb-list { list-style:none; padding:0; margin:0 0 16px; display:grid; gap:8px; font-size:.95rem; }
+    .sb-cta { display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; font-weight:700; }
+    .sb-list li { background:var(--bg); border-radius:12px; padding:9px 14px; }
+    @media (max-width: 640px) { .sb-card { flex-direction:column; padding:24px; } .sb-icon { width:80px; height:80px; } }
+
     /* Digital Projects & Ecosystem */
     .cards-2 {
       display: grid;
@@ -1198,6 +1209,23 @@
         <h2 data-i18n="proj_title">Над чим я ще працюю</h2>
         <p data-i18n="proj_subtitle">Я також розробляю цифрові проєкти, зокрема SPiEGAMI (зараз у тестовому режимі) — помічник, який пояснює італійські документи зрозумілою мовою, і тренажер для вивчення італійської. Подробиці з’являться пізніше.</p>
       </div>
+      <div class="sb-card">
+        <img src="scrivi-bene-icon.png" alt="Scrivi bene" class="sb-icon" width="96" height="96">
+        <div class="sb-body">
+          <span class="sb-badge" data-i18n="sb_status">У тестуванні</span>
+          <h3 data-i18n="proj2_title">Scrivi bene</h3>
+          <p data-i18n="proj2_desc">Тренажер письмової італійської для тих, хто вже говорить: перевіряє твій текст і пояснює кожну помилку українською, а ще допомагає скласти лист лікарю, у школу чи в установу.</p>
+          <ul class="sb-list">
+            <li data-i18n="sb_f1">✍️ «Я вже написала» — виправлений текст і пояснення: було → стало і чому</li>
+            <li data-i18n="sb_f2">💬 «Я не знаю, як написати» — розповідаєш українською, отримуєш готовий лист італійською з перекладом</li>
+            <li data-i18n="sb_f3">📒 «Мої помилки», корисні фрази та диктування голосом</li>
+            <li data-i18n="sb_f4">📱 Працює на телефоні в браузері, нічого встановлювати не треба</li>
+          </ul>
+          <div class="sb-cta"><span data-i18n="sb_cta">Хочеш протестувати? Напиши мені:</span>
+            <a class="project-link" href="https://www.instagram.com/olga.pushkar" target="_blank" rel="noopener">Instagram →</a>
+            <a class="project-link" href="https://www.threads.net/@olga.pushkar" target="_blank" rel="noopener">Threads →</a></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1379,8 +1407,14 @@
         proj_title: "Над чим я ще працюю",
         proj_subtitle: "Я також розробляю цифрові проєкти, зокрема SPiEGAMI (зараз у тестовому режимі) — помічник, який пояснює італійські документи зрозумілою мовою, і тренажер для вивчення італійської. Подробиці з’являться пізніше.",
         proj1_desc: "Цифровий помічник для новоприбулих в Італії: зрозумілі пояснення італійських документів, бюрократичних процедур та повсякденних правил простою мовою.",
-        proj2_title: "Тренажер «Пиши правильно»",
-        proj2_desc: "Інтерактивний онлайн-тренажер для тих, хто вивчає італійську мову: відпрацювання правопису, граматичних конструкцій та уважності як чудове доповнення до уроків із книги.",
+        proj2_title: "Scrivi bene",
+        sb_status: "У тестуванні",
+        sb_cta: "Хочеш протестувати? Напиши мені:",
+        sb_f1: "✍️ «Я вже написала» — виправлений текст і пояснення: було → стало і чому",
+        sb_f2: "💬 «Я не знаю, як написати» — розповідаєш українською, отримуєш готовий лист італійською з перекладом",
+        sb_f3: "📒 «Мої помилки», корисні фрази та диктування голосом",
+        sb_f4: "📱 Працює на телефоні в браузері, нічого встановлювати не треба",
+        proj2_desc: "Тренажер письмової італійської для тих, хто вже говорить: перевіряє твій текст і пояснює кожну помилку українською, а ще допомагає скласти лист лікарю, у школу чи в установу.",
         proj_open: "Перейти на SPiEGAMI →",
         proj_try: "Відкрити тренажер →",
         about_tag: "Про авторку",
@@ -1478,8 +1512,14 @@
         proj_title: "Su cosa sto lavorando",
         proj_subtitle: "Sto sviluppando anche progetti digitali, tra cui SPiEGAMI (attualmente in fase di test) — un assistente che spiega i documenti italiani in modo semplice — e un eserciziario per imparare l’italiano. Maggiori dettagli a breve.",
         proj1_desc: "Piattaforma digitale di orientamento per chi arriva in Italia: spiegazioni chiare dei documenti italiani e delle procedure quotidiane.",
-        proj2_title: "Eserciziario «Scrivi bene»",
-        proj2_desc: "Strumento interattivo per esercitare l'ortografia e le strutture grammaticali dell'italiano in modo pratico.",
+        proj2_title: "Scrivi bene",
+        sb_status: "In fase di test",
+        sb_cta: "Vuoi provarlo? Scrivimi su:",
+        sb_f1: "✍️ «L'ho già scritto» — testo corretto e spiegazione: prima → dopo e perché",
+        sb_f2: "💬 «Non so come scriverlo» — racconti in ucraino e ricevi una lettera pronta in italiano con traduzione",
+        sb_f3: "📒 «I miei errori», frasi utili e dettatura vocale",
+        sb_f4: "📱 Funziona sul telefono nel browser, senza installare nulla",
+        proj2_desc: "Eserciziario di scrittura in italiano per chi parla già la lingua: corregge i tuoi testi, spiega ogni errore in ucraino e aiuta a scrivere lettere al medico, alla scuola o agli uffici.",
         proj_open: "Visita SPiEGAMI →",
         proj_try: "Apri l'eserciziario →",
         about_tag: "Chi sono",

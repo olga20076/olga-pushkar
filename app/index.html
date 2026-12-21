@@ -84,6 +84,10 @@ select{font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px
 .dayi .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--soft);color:var(--pri);font-weight:800;display:flex;align-items:center;justify-content:center}
 .dayi.done .n{background:var(--pri);color:#fff}.dayi.today{border:2px solid var(--pri)}.dayi .t{flex:1;font-size:15px}.dayi .go{font-size:14px;border:0;background:none;color:var(--pri);font-weight:700;cursor:pointer}
 .dayi input{width:22px;height:22px;flex:none}
+.book{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:14px;box-shadow:0 6px 20px #0000000d}
+.book img{width:78px;height:auto;border-radius:6px;box-shadow:0 6px 14px #0003;flex:none}
+.book b{display:block;font-size:16px}.book p{margin:4px 0 8px;color:var(--sub);font-size:14px}
+.book .btn{margin-top:6px;padding:10px;font-size:15px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -102,12 +106,12 @@ select{font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px
     <button class="tile" data-go="glo"><span class="e">📖</span><span><b>Слова з документів</b><span>Що означає raccomandata, ISEE, PEC…</span></span></button>
     <button class="tile" data-go="b1"><span class="e">🎓</span><span><b>Підготовка до B1</b><span>CILS B1 Cittadinanza: тест, усна, письмова</span></span></button>
   </div>
+  <div id="bookh"></div>
   <a class="tg" href="https://www.instagram.com/olga.pushkar" target="_blank" rel="noopener"><span class="e">📸</span><span><b>Більше порад — в Instagram</b><span>Підпишись на @olga.pushkar</span></span></a>
   <a class="tg" href="https://www.threads.net/@olga.pushkar" target="_blank" rel="noopener" style="margin-top:8px"><span class="e">🧵</span><span><b>І в Threads</b><span>Корисне про життя в Італії</span></span></a>
   <button class="btn alt" id="shapp">📤 Поділитися застосунком з подругою</button>
   <button class="btn alt" id="inst" hidden>📲 Встановити на телефон</button>
   <div class="note" id="insth" hidden></div>
-  <div class="box" style="margin-top:16px"><b>📘 Хочеш вчити системно?</b><p class="lead" style="margin:6px 0 0">Підручники «Italiano con Olga» — з поясненнями українською.</p><a class="btn alt" href="https://olga-pushkar.vercel.app" target="_blank" rel="noopener">Мої книги →</a></div>
 </section>
 
 <section id="phr" hidden>
@@ -195,6 +199,7 @@ select{font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px
   <div id="tpf"></div>
   <div class="letter" id="tpo"></div>
   <div class="row" style="margin-top:10px"><button class="btn" id="tpcopy">📋 Скопіювати</button><button class="btn alt" id="tpsay">🔊 Послухати</button></div>
+  <div id="booktpl"></div>
   <div class="note">✍️ Хочеш, щоб твій власний лист перевірили й пояснили помилки? Напиши мені в <a href="https://www.instagram.com/olga.pushkar" target="_blank" rel="noopener">Instagram</a> — розповім про Scrivi bene.</div>
 </section>
 
@@ -213,6 +218,7 @@ select{font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px
   <p class="lead">Одне коротке завдання на день. Познач галочкою, коли зробила.</p>
   <div class="prog" id="plp"></div><div class="bar"><i id="plb"></i></div>
   <div id="pll"></div>
+  <div id="bookpl"></div>
 </section>
 
 <section id="set" hidden>
@@ -437,6 +443,11 @@ function dkey(d){return d.toLocaleDateString("sv-SE")}
   var idx=Math.floor(new Date(today+"T12:00:00")/864e5)%ALL.length,p=ALL[idx];
   $("day").innerHTML='<small>Фраза дня</small><span class="it">'+esc(p[0])+'</span><span class="ua">'+esc(p[1])+'</span><div class="dr"><span class="streak">🔥 '+n+' '+(n%10===1&&n%100!==11?"день":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?"дні":"днів")+' поспіль</span><button class="say" id="dsay" aria-label="Послухати">🔊</button></div>';
   $("dsay").onclick=function(){say(p[0],$("dsay"))}})();
+/* 📘 Книга — головна мета тренажера */
+var AMZ="https://amzn.eu/d/00X3mM5B",SITE="https://olga-pushkar.vercel.app/#books";
+/* Переходи на Amazon рахуються окремо для кожного місця: /go/amz-<місце>/ (сторінки видно в статистиці Vercel) */
+function bookCTA(lead,src){return '<div class="book"><img src="../book-main.jpg" alt="Italiano con Olga"><div><b>'+(lead||"Хочеш вчити системно?")+'</b><p>Підручник «Italiano con Olga: Говоримо відразу» — з поясненнями українською.</p><a class="btn" href="../go/amz-'+(src||"app")+'/" target="_blank" rel="noopener">Купити на Amazon →</a><a class="btn alt" href="'+SITE+'" target="_blank" rel="noopener">Усі мої книги</a></div></div>'}
+$("bookh").innerHTML=bookCTA("📘 Хочеш вчити системно?","home");
 /* Розмовник */
 var PI=0;
 $("phc").innerHTML=PHR.map(function(c,i){return '<button class="chip" data-pc="'+i+'">'+c[0]+" "+esc(c[1])+"</button>"}).join("");
@@ -466,7 +477,7 @@ function misStart(){var K=known(),all=MIS.filter(function(m){return MC==="Усі
 function misDraw(){document.querySelectorAll("[data-mc]").forEach(function(b){b.classList.toggle("on",b.dataset.mc===MC)});
   if(!ML.length){misStart();return}
   var K=known(),n=ML.filter(function(m){return K[m[1]]}).length;
-  if(MI>=ML.length){$("mbox").innerHTML='<div class="box" style="text-align:center"><div style="font-size:44px">🎉</div><b>Готово!</b><p class="lead">Вивчено '+n+" з "+ML.length+'</p><button class="btn" id="mag">🔁 Ще раз</button></div>';$("mag").onclick=misStart;return}
+  if(MI>=ML.length){$("mbox").innerHTML='<div class="box" style="text-align:center"><div style="font-size:44px">🎉</div><b>Готово!</b><p class="lead">Вивчено '+n+" з "+ML.length+'</p><button class="btn" id="mag">🔁 Ще раз</button></div>'+bookCTA("Артиклі й прийменники пояснені в моїй книзі","cards");$("mag").onclick=misStart;return}
   var m=ML[MI];
   $("mbox").innerHTML='<div class="prog">'+(MI+1)+" з "+ML.length+" · вивчено "+n+'</div><div class="bar"><i style="width:'+Math.round(n/ML.length*100)+'%"></i></div>'+
   '<div class="card3d" id="c3"><div class="cin"><div class="face"><small>'+esc(m[0])+' · як правильно?</small><div class="w">'+esc(m[1])+'</div><em>Торкнись, щоб перевірити</em></div><div class="face back"><small>Правильно</small><div class="r">'+esc(m[2])+"</div><p>"+esc(m[3])+'</p></div></div></div>'+
@@ -480,7 +491,7 @@ var QS=null,QI=0,QOK=0;
 function quizStart(){QS=QUIZ.map(function(q){var o=q[1].map(function(t,i){return[t,i===q[2]]});for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=o[i];o[i]=o[j];o[j]=x}return{q:q[0],o:o,e:q[3]}});QI=0;QOK=0;quizDraw()}
 function quizDraw(){$("qp").textContent=QI<QS.length?"Питання "+(QI+1)+" з "+QS.length+" · правильно "+QOK:"";$("qb").style.width=Math.round(QI/QS.length*100)+"%";
   if(QI>=QS.length){var best=+(ls("io_best")||0);if(QOK>best)ls("io_best",QOK);
-    $("qbox").innerHTML='<div class="box" style="text-align:center"><div style="font-size:44px">'+(QOK>=16?"🏆":QOK>=12?"👍":"💪")+'</div><b>Результат: '+QOK+" з "+QS.length+'</b><p class="lead">'+(QOK>=16?"Чудово! Ти готова до цієї частини.":QOK>=12?"Добре! Повтори пояснення там, де помилилась.":"Не страшно — повтори «Типові помилки» і спробуй ще.")+"</p><p class=\"lead\">Найкращий результат: "+Math.max(best,QOK)+'</p><button class="btn" id="qsh">📤 Поділитися результатом</button><button class="btn alt" id="qag">🔁 Пройти ще раз</button></div>';$("qag").onclick=quizStart;var sc=QOK;$("qsh").onclick=function(){share("Я набрала "+sc+" з 20 у тесті до іспиту B1 для громадянства 🇮🇹 Спробуй і ти — безкоштовно:")};return}
+    $("qbox").innerHTML='<div class="box" style="text-align:center"><div style="font-size:44px">'+(QOK>=16?"🏆":QOK>=12?"👍":"💪")+'</div><b>Результат: '+QOK+" з "+QS.length+'</b><p class="lead">'+(QOK>=16?"Чудово! Ти готова до цієї частини.":QOK>=12?"Добре! Повтори пояснення там, де помилилась.":"Не страшно — повтори «Типові помилки» і спробуй ще.")+"</p><p class=\"lead\">Найкращий результат: "+Math.max(best,QOK)+'</p><button class="btn" id="qsh">📤 Поділитися результатом</button><button class="btn alt" id="qag">🔁 Пройти ще раз</button></div>'+bookCTA("Хочеш зміцнити граматичну базу? Почни з Italiano con Olga","quiz");$("qag").onclick=quizStart;var sc=QOK;$("qsh").onclick=function(){share("Я набрала "+sc+" з 20 у тесті до іспиту B1 для громадянства 🇮🇹 Спробуй і ти — безкоштовно:")};return}
   var q=QS[QI];
   $("qbox").innerHTML='<div class="q"><h3>'+esc(q.q)+"</h3>"+q.o.map(function(o,i){return '<button class="opt" data-o="'+i+'">'+esc(o[0])+"</button>"}).join("")+'<div id="qx"></div></div>';
   $("qbox").onclick=function(e){var b=e.target.closest("[data-o]");if(!b||q.done)return;q.done=1;var ok=q.o[+b.dataset.o][1];if(ok)QOK++;
@@ -501,7 +512,7 @@ function tplDraw(){document.querySelectorAll("[data-tc]").forEach(function(b){b.
   $("tpf").oninput=function(){$("tpo").textContent=tplText()};$("tpo").textContent=tplText()}
 $("tpcopy").onclick=function(){var t=tplText();try{navigator.clipboard.writeText(t)}catch(e){}$("tpcopy").textContent="Скопійовано ✓";setTimeout(function(){$("tpcopy").textContent="📋 Скопіювати"},1500)};
 $("tpsay").onclick=function(){say(tplText().replace(/\[[^\]]*\]/g,""),$("tpsay"))};
-tplDraw();
+tplDraw();$("booktpl").innerHTML=bookCTA("Хочеш писати такі листи сама?","tpl");
 /* 📖 Словничок */
 function gloDraw(){var q=($("gq").value||"").toLowerCase();$("gll").innerHTML=GLO.filter(function(g){return!q||g[0].toLowerCase().indexOf(q)>-1||g[1].toLowerCase().indexOf(q)>-1}).map(function(g){return '<div class="gl"><b>'+esc(g[0])+"</b><span>"+esc(g[1])+"</span></div>"}).join("")||'<p class="lead">Нічого не знайдено.</p>'}
 $("gq").oninput=gloDraw;gloDraw();
@@ -512,6 +523,7 @@ function planDraw(){var D=pdone(),n=Object.keys(D).length,next=PLAN.findIndex(fu
   if($("plan").hidden)return;
   $("plp").textContent="Зроблено "+n+" з 30";$("plb").style.width=Math.round(n/30*100)+"%";
   $("pll").innerHTML=PLAN.map(function(p,i){return '<div class="dayi'+(D[i]?" done":"")+(i===next?" today":"")+'"><span class="n">'+(i+1)+'</span><span class="t">'+esc(p[0])+'</span><button class="go" data-pg="'+i+'">Почати →</button><input type="checkbox" data-pd="'+i+'"'+(D[i]?" checked":"")+' aria-label="Зроблено"></div>'}).join("")}
+$("bookpl").innerHTML=bookCTA("Зміцни граматичну базу з Italiano con Olga","plan");
 $("pll").onclick=function(e){var c=e.target.closest("[data-pd]");if(c){var D=pdone();if(c.checked)D[c.dataset.pd]=1;else delete D[c.dataset.pd];ls("io_plan",JSON.stringify(D));planDraw();return}
   var g=e.target.closest("[data-pg]");if(!g)return;var to=PLAN[+g.dataset.pg][1].split(":");
   if(to[0]==="phr"){PI=+to[1];phDraw();show("phr")}else if(to[0]==="mis"){MC=to[1];show("mis");misStart()}else show(to[0])};

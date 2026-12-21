@@ -339,7 +339,7 @@ const MIS=[
 ["Слова й порядок","Sempre io bevo caffè","Bevo sempre il caffè","Sempre ставимо після дієслова."]];
 
 const QUIZ=[
-["Ieri io e Maria ___ al mercato.",["siamo andate","abbiamo andato","siamo andato"],0,"Andare — з essere; дві жінки → andate."],
+["Ieri Anna e Maria ___ al mercato.",["sono andate","hanno andato","sono andato"],0,"Andare — з essere; Anna e Maria — дві жінки → sono andate."],
 ["Vivo in Italia ___ tre anni.",["da","per","fra"],0,"Da — для того, що триває досі."],
 ["___ figlio va a scuola.",["Mio","Il mio","La mia"],0,"Mio + один родич — без артикля."],
 ["Mi ___ molto i libri.",["piacciono","piace","piaccio"],0,"I libri — множина, тому piacciono."],
@@ -377,14 +377,14 @@ const GLO=[
 ["ricetta","рецепт"],["impegnativa","направлення від лікаря"],["ticket","доплата за медичні послуги"],
 ["bolletta","рахунок за комунальні послуги"],["contratto di affitto","договір оренди"],["busta paga","розрахунковий листок (зарплата)"],
 ["Certificazione Unica (CU)","річна довідка про доходи"],["multa","штраф"],["cartella esattoriale","вимога сплатити борг (податки, штрафи)"],
-["PEC","електронна рекомендована пошта"],["SPID","цифрова особа для входу на державні сайти"],["INPS","Інститут соціального страхування"],
+["PEC","електронна рекомендована пошта"],["SPID","цифрова ідентифікація для входу на державні сайти"],["INPS","Інститут соціального страхування"],
 ["Agenzia delle Entrate","податкова служба"],["CAF","центр допомоги з податками й документами"],["marca da bollo","гербова марка (збір)"],
 ["autocertificazione","заява-самопосвідчення"],["delega","доручення"],["allegato","додаток, вкладення"],["firma","підпис"],
 ["ricevuta","квитанція"],["ufficio anagrafe","відділ реєстрації населення"]];
 
 const TPL=[
-["🩺","Лікарю: перенести візит",[["kom","Кому","dottor Rossi / dottoressa Bianchi"],["data","Дата візиту","martedì 12 marzo"],["nome","Твоє ім'я й прізвище","Olga Pushkar"]],
-"Gentile {kom},\n\nLe scrivo per chiedere di spostare la mia visita di {data}. Purtroppo quel giorno non posso venire per motivi di lavoro. Sarebbe possibile fissare un nuovo appuntamento la prossima settimana?\n\nLa ringrazio per la disponibilità.\nCordiali saluti,\n{nome}"],
+["🩺","Лікарю: перенести візит",[["kom","Кому","dottor Rossi / dottoressa Bianchi"],["data","Дата візиту","il 23 dicembre"],["mot","Причина (можна не писати)","per motivi di lavoro",1],["nome","Твоє ім'я й прізвище","Olga Pushkar"]],
+"Gentile {kom},\n\nLe scrivo per chiedere di spostare la visita prevista per {data}. Purtroppo quel giorno non posso venire {mot}. Sarebbe possibile fissare un nuovo appuntamento?\n\nLa ringrazio per la disponibilità.\nCordiali saluti,\n{nome}"],
 ["🏫","Школі: дитина не прийде",[["fig","Дитина","mio figlio Marco / mia figlia Anna"],["data","Коли","oggi / domani"],["nome","Твоє ім'я й прізвище","Olga Pushkar"]],
 "Gentile maestra,\n\nLe comunico che {fig} {data} non verrà a scuola perché non sta bene.\nPotrebbe gentilmente indicarmi i compiti da fare a casa?\n\nGrazie mille.\nCordiali saluti,\n{nome}"],
 ["💼","Роботодавцю: я захворіла",[["kom","Кому","signor Bianchi"],["data","Коли","oggi / domani"],["nome","Твоє ім'я й прізвище","Olga Pushkar"]],
@@ -495,7 +495,7 @@ document.querySelectorAll(".sayw").forEach(function(b){b.onclick=function(){say(
 var TI=0;
 $("tpc").innerHTML=TPL.map(function(t,i){return '<button class="chip" data-tc="'+i+'">'+t[0]+" "+esc(t[1])+"</button>"}).join("");
 $("tpc").onclick=function(e){var b=e.target.closest("[data-tc]");if(b){TI=+b.dataset.tc;tplDraw()}};
-function tplText(){var t=TPL[TI],txt=t[3];t[2].forEach(function(f){var v=($("f_"+f[0])||{}).value;txt=txt.split("{"+f[0]+"}").join(v&&v.trim()?v.trim():"["+f[1]+"]")});return txt}
+function tplText(){var t=TPL[TI],txt=t[3];t[2].forEach(function(f){var v=($("f_"+f[0])||{}).value;txt=txt.split("{"+f[0]+"}").join(v&&v.trim()?v.trim():(f[3]?"":"["+f[1]+"]"))});return txt.replace(/ +([.,])/g,"$1")}
 function tplDraw(){document.querySelectorAll("[data-tc]").forEach(function(b){b.classList.toggle("on",+b.dataset.tc===TI)});
   $("tpf").innerHTML=TPL[TI][2].map(function(f){return '<label class="fld"><span>'+esc(f[1])+'</span><input id="f_'+f[0]+'" placeholder="'+esc(f[2])+'"></label>'}).join("");
   $("tpf").oninput=function(){$("tpo").textContent=tplText()};$("tpo").textContent=tplText()}

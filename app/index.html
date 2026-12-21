@@ -197,9 +197,9 @@ summary .it{display:block;font-weight:500;margin-top:2px}
   <p>Іспит Університету для іноземців у Сієні (Università per Stranieri di Siena). Складається з чотирьох частин:</p>
   <ul><li><b>Аудіювання:</b> 2 завдання, близько 30 хвилин</li>
   <li><b>Читання й граматика:</b> 2 завдання, близько 40 хвилин</li>
-  <li><b>Письмо:</b> 1 завдання</li>
+  <li><b>Письмо:</b> 1 завдання, 40 хвилин. Обираєш одну з запропонованих тем і пишеш 80–120 слів</li>
   <li><b>Усна частина:</b> 1 завдання, близько 10 хвилин</li></ul></div>
-  <div class="box"><b><i data-i="euro"></i>Ціна й дати</b><p class="lead" style="margin:6px 0 0">Залежать від центру, де складаєш іспит. Уточнюй у своєму центрі CILS.</p></div>
+  <div class="box"><b><i data-i="euro"></i>Ціна й дати</b><p class="lead" style="margin:6px 0 0">CILS вказує збір 100 €. Деякі центри, наприклад за кордоном, беруть більше, тому суму й дату уточнюй у своєму центрі. Якщо одну частину не складено, перескладають увесь іспит.</p></div>
   <div class="box"><b><i data-i="folder"></i>Безкоштовні офіційні матеріали</b><p class="lead" style="margin:6px 0 8px">Тексти іспитів минулих сесій з аудіо є на сайті CILS.</p>
   <a class="btn alt" href="https://cils.unistrasi.it/1/89/382/Prove_Liv._B1_c.htm" target="_blank" rel="noopener">Відкрити матеріали CILS</a></div>
   <div class="box"><b><i data-i="bulb"></i>Поради</b><ul><li>Тренуй усну частину вголос: розкажи 2–3 хвилини на тему й запиши себе.</li><li>У читанні спершу прочитай увесь текст, потім кожне речення окремо.</li><li>Повтори типові помилки: артиклі, прийменники, essere/avere.</li></ul></div>
@@ -245,6 +245,7 @@ summary .it{display:block;font-weight:500;margin-top:2px}
   <div class="chips" id="tpc"></div>
   <div id="tpf"></div>
   <div class="letter" id="tpo"></div>
+  <div class="note" id="tpw" role="status" hidden></div>
   <div class="row" style="margin-top:10px"><button class="btn" id="tpcopy"><i data-i="copy"></i>Скопіювати</button><button class="btn alt" id="tpsay"><i data-i="vol"></i>Послухати</button></div>
   <div id="booktpl"></div>
   <div class="note">Хочеш, щоб твій власний лист перевірили й пояснили помилки? Напиши мені в <a href="https://www.instagram.com/olga.pushkar" target="_blank" rel="noopener">Instagram</a>, і я розповім про Scrivi bene.</div>
@@ -605,7 +606,7 @@ const ORAL=[
 const GLO=[
 ["raccomandata","рекомендований лист (вручають під підпис)"],["scadenza","кінцевий термін"],["codice fiscale","податковий код"],
 ["permesso di soggiorno","дозвіл на проживання"],["residenza","реєстрація місця проживання"],["carta d'identità","посвідчення особи"],
-["ISEE","довідка про доходи й майно сім'ї (для пільг)"],["tessera sanitaria","медична картка"],["medico di base","сімейний лікар"],
+["ISEE","показник економічного становища сім'ї: враховує доходи, майно і склад сім'ї. Потрібен для пільг"],["tessera sanitaria","медична картка"],["medico di base","сімейний лікар"],
 ["ricetta","рецепт"],["impegnativa","направлення від лікаря"],["ticket","доплата за медичні послуги"],
 ["bolletta","рахунок за комунальні послуги"],["contratto di affitto","договір оренди"],["busta paga","розрахунковий листок (зарплата)"],
 ["Certificazione Unica (CU)","річна довідка про доходи"],["multa","штраф"],["cartella esattoriale","вимога сплатити борг (податки, штрафи)"],
@@ -615,7 +616,7 @@ const GLO=[
 ["ricevuta","квитанція"],["ufficio anagrafe","відділ реєстрації населення"]];
 
 const TPL=[
-["🩺","Лікарю: перенести візит",[["kom","Кому","dottor Rossi / dottoressa Bianchi"],["data","Дата візиту","il 23 dicembre"],["mot","Причина (можна не писати)","per motivi di lavoro",1],["nome","Твоє ім'я й прізвище","Olga Pushkar"]],
+["🩺","Лікарю: перенести візит",[["kom","Кому","dottor Rossi / dottoressa Bianchi"],["data","Дата візиту","il 23 dicembre"],["mot","Причина (можна не писати)","un impegno di lavoro",1],["nome","Твоє ім'я й прізвище","Olga Pushkar"]],
 "Gentile {kom},\n\nLe scrivo per chiedere di spostare la visita prevista per {data}. Purtroppo quel giorno non posso venire {mot}. Sarebbe possibile fissare un nuovo appuntamento?\n\nLa ringrazio per la disponibilità.\nCordiali saluti,\n{nome}"],
 ["🏫","Школі: дитина не прийде",[["fig","Дитина","mio figlio Marco / mia figlia Anna"],["data","Коли","oggi / domani"],["nome","Твоє ім'я й прізвище","Olga Pushkar"]],
 "Gentile maestra,\n\nLe comunico che {fig} {data} non verrà a scuola perché non sta bene.\nPotrebbe gentilmente indicarmi i compiti da fare a casa?\n\nGrazie mille.\nCordiali saluti,\n{nome}"],
@@ -756,7 +757,7 @@ function quizDraw(){$("qp").textContent=QI<QS.length?"Питання "+(QI+1)+" 
     $("qbox").innerHTML='<div class="box" style="text-align:center"><div class="big">'+ic(QOK>=16?"trophy":QOK>=12?"check":"flame")+'</div><b>Результат: '+QOK+" з "+QS.length+'</b><p class="lead">'+(QOK>=16?"Чудово! Ти готова до цієї частини.":QOK>=12?"Добре! Повтори пояснення там, де помилилась.":"Не страшно. Повтори «Типові помилки» і спробуй ще.")+"</p><p class=\"lead\">Найкращий результат: "+Math.max(best,QOK)+'</p><button class="btn" id="qsh">'+ic("share")+'Поділитися результатом</button><button class="btn alt" id="qag">'+ic("repeat")+'Пройти ще раз</button></div>'+bookCTA("Хочеш зміцнити граматичну базу? Почни з Italiano con Olga","quiz");$("qag").onclick=quizStart;var sc=QOK;$("qsh").onclick=function(){share("Я набрала "+sc+" з 20 у тесті до іспиту B1 для громадянства Італії. Спробуй і ти, це безкоштовно:")};return}
   var q=QS[QI];
   $("qbox").innerHTML='<div class="q"><h3>'+esc(q.q)+"</h3>"+q.o.map(function(o,i){return '<button class="opt" data-o="'+i+'">'+esc(o[0])+"</button>"}).join("")+'<div id="qx"></div></div>';
-  $("qbox").onclick=function(e){var b=e.target.closest("[data-o]");if(!b||q.done)return;q.done=1;var ok=q.o[+b.dataset.o][1];if(ok)QOK++;
+  $("qbox").onclick=function(e){var b=e.target.closest("[data-o]");if(!b||q.done)return;q.done=1;var ok=q.o[+b.dataset.o][1];if(ok)QOK++;$("qp").textContent="Питання "+(QI+1)+" з "+QS.length+", правильно "+QOK;
     document.querySelectorAll("[data-o]").forEach(function(x){if(q.o[+x.dataset.o][1])x.classList.add("ok")});if(!ok)b.classList.add("no");
     $("qx").innerHTML='<div class="exp">'+(ok?'<b class="good">Правильно!</b> ':'<b class="bad">Не зовсім.</b> ')+esc(q.e)+'</div><button class="btn" id="qn">'+(QI<QS.length-1?"Далі":"Результат")+"</button>";
     $("qn").onclick=function(){QI++;quizDraw()}}}
@@ -765,14 +766,24 @@ $("ol").innerHTML=ORAL.map(function(t,i){return '<details class="box"><summary><
 $("ol").onclick=function(e){var b=e.target.closest("[data-os]");if(b)say(ORAL[+b.dataset.os][3],b)};
 document.querySelectorAll(".sayw").forEach(function(b){b.onclick=function(){say(b.previousElementSibling.innerText,b)}});
 /* Шаблони */
-var TI=0;
+var TI=0,TW=false;
 $("tpc").innerHTML=TPL.map(function(t,i){return '<button class="chip" data-tc="'+i+'">'+(t[0]?t[0]+" ":"")+esc(t[1])+"</button>"}).join("");
 $("tpc").onclick=function(e){var b=e.target.closest("[data-tc]");if(b){TI=+b.dataset.tc;tplDraw()}};
-function tplText(){var t=TPL[TI],txt=t[3];t[2].forEach(function(f){var v=($("f_"+f[0])||{}).value;txt=txt.split("{"+f[0]+"}").join(v&&v.trim()?v.trim():(f[3]?"":"["+f[1]+"]"))});return txt.replace(/ +([.,])/g,"$1")}
+function tplVal(f){var v=(($("f_"+f[0])||{}).value||"").trim().replace(/[.\s]+$/,"");if(!v)return "";
+  /* причина: «per un impegno», «perché sono malata»; дата: «il 23 dicembre» */
+  if(f[0]==="mot"&&!/^(per|perch[eé]|a causa|causa|dato che|siccome)(\s|$)/i.test(v))v=(/^(sono|ho|devo|sto|lavoro|parto|vado|non|c['’]è|è|mio|mia|i miei)(\s|$)/i.test(v)?"perché ":"per ")+v.charAt(0).toLowerCase()+v.slice(1);
+  if(f[0]==="data"&&/^\d/.test(v))v=(/^(8|11)(\D|$)/.test(v)?"l'":"il ")+v;
+  return v}
+function tplMiss(){return TPL[TI][2].filter(function(f){return !f[3]&&!tplVal(f)})}
+function tplText(){var t=TPL[TI],txt=t[3];t[2].forEach(function(f){txt=txt.split("{"+f[0]+"}").join(tplVal(f)||(f[3]?"":"["+f[1]+"]"))});return txt.replace(/ +([.,])/g,"$1")}
 function tplDraw(){document.querySelectorAll("[data-tc]").forEach(function(b){b.classList.toggle("on",+b.dataset.tc===TI)});
   $("tpf").innerHTML=TPL[TI][2].map(function(f){return '<label class="fld"><span>'+esc(f[1])+'</span><input id="f_'+f[0]+'" placeholder="'+esc(f[2])+'"></label>'}).join("");
-  $("tpf").oninput=function(){$("tpo").textContent=tplText()};$("tpo").textContent=tplText()}
-$("tpcopy").onclick=function(){var t=tplText();try{navigator.clipboard.writeText(t)}catch(e){}$("tpcopy").innerHTML=ic("tick")+"Скопійовано";setTimeout(function(){$("tpcopy").innerHTML=ic("copy")+"Скопіювати"},1500)};
+  TW=false;$("tpw").hidden=true;$("tpf").oninput=function(){TW=false;$("tpw").hidden=true;$("tpo").textContent=tplText()};$("tpo").textContent=tplText()}
+function tpNote(x){$("tpw").textContent=x;$("tpw").hidden=false}
+$("tpcopy").onclick=function(){var t=tplText(),m=tplMiss();
+  if(!TW&&(m.length||/[а-яіїєґ]/i.test(t.replace(/\[[^\]]*\]/g,"")))){TW=true;tpNote((m.length?"Заповни ще: "+m.map(function(f){return f[1].toLowerCase()}).join(", ")+".":"У листі є українські літери. Напиши це поле італійською.")+" Або натисни «Скопіювати» ще раз, щоб узяти лист як є.");if(m.length)$("f_"+m[0][0]).focus();return}
+  var ok=function(){TW=false;$("tpw").hidden=true;$("tpcopy").innerHTML=ic("tick")+"Скопійовано";setTimeout(function(){$("tpcopy").innerHTML=ic("copy")+"Скопіювати"},1500)},no=function(){tpNote("Не вдалося скопіювати. Виділи текст листа пальцем і скопіюй його.")};
+  try{navigator.clipboard.writeText(t).then(ok,no)}catch(e){no()}};
 $("tpsay").onclick=function(){say(tplText().replace(/\[[^\]]*\]/g,""),$("tpsay"))};
 tplDraw();$("booktpl").innerHTML=bookCTA("Хочеш писати такі листи сама?","tpl");
 /* Словничок */

@@ -75,6 +75,15 @@ select{font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px
 .day .say{background:#ffffff2e;color:#fff}.streak{font-weight:800;font-size:15px}
 .tg{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid #2AABEE;border-radius:18px;padding:14px;margin-top:14px;text-decoration:none;color:var(--ink)}
 .tg .e{font-size:28px}.tg b{display:block}.tg span{color:var(--sub);font-size:14px}
+.mic{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--acc);font-size:19px;cursor:pointer}.mic.on{background:var(--acc);color:#fff}
+.hear{font-size:14px;margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--soft)}
+.gl{display:flex;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}.gl b{color:var(--pri)}.gl span{color:var(--sub);text-align:right;font-size:15px}
+.fld{display:block;margin-bottom:10px}.fld span{display:block;font-size:14px;font-weight:700;margin-bottom:4px}.fld input{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px;padding:11px;background:var(--card);color:var(--ink)}
+.letter{white-space:pre-wrap;font-family:Georgia,serif;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;font-size:16px}
+.dayi{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
+.dayi .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--soft);color:var(--pri);font-weight:800;display:flex;align-items:center;justify-content:center}
+.dayi.done .n{background:var(--pri);color:#fff}.dayi.today{border:2px solid var(--pri)}.dayi .t{flex:1;font-size:15px}.dayi .go{font-size:14px;border:0;background:none;color:var(--pri);font-weight:700;cursor:pointer}
+.dayi input{width:22px;height:22px;flex:none}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -89,6 +98,8 @@ select{font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px
   <div class="tiles">
     <button class="tile" data-go="phr"><span class="e">🗣</span><span><b>Розмовник</b><span>Готові фрази з озвученням 🔊</span></span></button>
     <button class="tile" data-go="mis"><span class="e">🃏</span><span><b>Типові помилки</b><span>Картки: було → стало і чому</span></span></button>
+    <button class="tile" data-go="tpl"><span class="e">✉️</span><span><b>Шаблони листів</b><span>Лікар, школа, робота, житло, Comune</span></span></button>
+    <button class="tile" data-go="glo"><span class="e">📖</span><span><b>Слова з документів</b><span>Що означає raccomandata, ISEE, PEC…</span></span></button>
     <button class="tile" data-go="b1"><span class="e">🎓</span><span><b>Підготовка до B1</b><span>CILS B1 Cittadinanza: тест, усна, письмова</span></span></button>
   </div>
   <a class="tg" href="https://www.instagram.com/olga.pushkar" target="_blank" rel="noopener"><span class="e">📸</span><span><b>Більше порад — в Instagram</b><span>Підпишись на @olga.pushkar</span></span></a>
@@ -102,7 +113,7 @@ select{font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px
 <section id="phr" hidden>
   <button class="back" data-go="home">← Головна</button>
   <h1>Розмовник</h1>
-  <p class="lead">Натисни 🔊, щоб послухати. Фрази в жіночому роді, чоловічий — у дужках.</p>
+  <p class="lead">🔊 — послухати, 🎤 — повторити вголос і перевірити себе. Фрази в жіночому роді, чоловічий — у дужках.</p>
   <div class="chips" id="phc"></div>
   <div id="phl"></div>
 </section>
@@ -120,6 +131,7 @@ select{font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px
   <h1>Підготовка до B1</h1>
   <p class="lead">Іспит CILS B1 Cittadinanza — для громадянства Італії.</p>
   <div class="tiles">
+    <button class="tile hero" data-go="plan"><span class="e">📅</span><span><b>B1 за 30 днів</b><span id="planh">Одне завдання на день</span></span></button>
     <button class="tile" data-go="b1info"><span class="e">ℹ️</span><span><b>Як влаштований іспит</b><span>Частини, час, офіційні матеріали</span></span></button>
     <button class="tile" data-go="quiz"><span class="e">✅</span><span><b>Тест з граматики</b><span>20 питань з поясненнями</span></span></button>
     <button class="tile" data-go="oral"><span class="e">🎤</span><span><b>Усна частина</b><span>Теми, питання й зразки відповідей 🔊</span></span></button>
@@ -173,6 +185,34 @@ select{font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px
   <li><b>secondo me</b> — на мою думку</li>
   <li><b>per esempio</b> — наприклад</li></ul></div>
   <div class="box"><b>✅ Перевір себе</b><ul><li>Привітання і прощання відповідають адресату (Cara / Gentile…)?</li><li>Є всі пункти завдання?</li><li>Артиклі й прийменники на місці?</li></ul></div>
+</section>
+
+<section id="tpl" hidden>
+  <button class="back" data-go="home">← Головна</button>
+  <h1>Шаблони листів</h1>
+  <p class="lead">Обери ситуацію, впиши свої дані — і лист готовий.</p>
+  <div class="chips" id="tpc"></div>
+  <div id="tpf"></div>
+  <div class="letter" id="tpo"></div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="tpcopy">📋 Скопіювати</button><button class="btn alt" id="tpsay">🔊 Послухати</button></div>
+  <div class="note">✍️ Хочеш, щоб твій власний лист перевірили й пояснили помилки? Напиши мені в <a href="https://www.instagram.com/olga.pushkar" target="_blank" rel="noopener">Instagram</a> — розповім про Scrivi bene.</div>
+</section>
+
+<section id="glo" hidden>
+  <button class="back" data-go="home">← Головна</button>
+  <h1>Слова з документів</h1>
+  <p class="lead">Слова, які трапляються в листах з установ.</p>
+  <input id="gq" placeholder="🔎 Пошук слова" style="width:100%;font:inherit;border:1px solid var(--line);border-radius:12px;padding:11px;background:var(--card);color:var(--ink);margin-bottom:10px">
+  <div id="gll"></div>
+  <div class="box"><b>📩 Отримала лист і не розумієш, що робити?</b><p class="lead" style="margin:6px 0 8px">SPiEGAMI пояснить документ твоєю мовою: що це, що робити і до якого терміну.</p><a class="btn alt" href="https://spiegamiitalia.it" target="_blank" rel="noopener">Відкрити SPiEGAMI →</a></div>
+</section>
+
+<section id="plan" hidden>
+  <button class="back" data-go="b1">← B1</button>
+  <h1>B1 за 30 днів</h1>
+  <p class="lead">Одне коротке завдання на день. Познач галочкою, коли зробила.</p>
+  <div class="prog" id="plp"></div><div class="bar"><i id="plb"></i></div>
+  <div id="pll"></div>
 </section>
 
 <section id="set" hidden>
@@ -330,12 +370,48 @@ const ORAL=[
 ["Здоров'я","La salute.",["Che cosa fai per stare bene?","Come funziona il medico di base?","Cosa fai quando sei malata?"],"Per stare bene cammino ogni giorno. Quando sono malata chiamo il medico di base e prendo un appuntamento."],
 ["Покупки","Fare la spesa.",["Dove fai la spesa?","Con chi vai a fare la spesa?","Che cosa compri di solito?"],"Faccio la spesa al supermercato vicino a casa, di solito il sabato. Compro frutta, verdura e pane."]];
 
+const GLO=[
+["raccomandata","рекомендований лист (вручають під підпис)"],["scadenza","кінцевий термін"],["codice fiscale","податковий код"],
+["permesso di soggiorno","дозвіл на проживання"],["residenza","реєстрація місця проживання"],["carta d'identità","посвідчення особи"],
+["ISEE","довідка про доходи й майно сім'ї (для пільг)"],["tessera sanitaria","медична картка"],["medico di base","сімейний лікар"],
+["ricetta","рецепт"],["impegnativa","направлення від лікаря"],["ticket","доплата за медичні послуги"],
+["bolletta","рахунок за комунальні послуги"],["contratto di affitto","договір оренди"],["busta paga","розрахунковий листок (зарплата)"],
+["Certificazione Unica (CU)","річна довідка про доходи"],["multa","штраф"],["cartella esattoriale","вимога сплатити борг (податки, штрафи)"],
+["PEC","електронна рекомендована пошта"],["SPID","цифрова особа для входу на державні сайти"],["INPS","Інститут соціального страхування"],
+["Agenzia delle Entrate","податкова служба"],["CAF","центр допомоги з податками й документами"],["marca da bollo","гербова марка (збір)"],
+["autocertificazione","заява-самопосвідчення"],["delega","доручення"],["allegato","додаток, вкладення"],["firma","підпис"],
+["ricevuta","квитанція"],["ufficio anagrafe","відділ реєстрації населення"]];
+
+const TPL=[
+["🩺","Лікарю: перенести візит",[["kom","Кому","dottor Rossi / dottoressa Bianchi"],["data","Дата візиту","martedì 12 marzo"],["nome","Твоє ім'я й прізвище","Olga Pushkar"]],
+"Gentile {kom},\n\nLe scrivo per chiedere di spostare la mia visita di {data}. Purtroppo quel giorno non posso venire per motivi di lavoro. Sarebbe possibile fissare un nuovo appuntamento la prossima settimana?\n\nLa ringrazio per la disponibilità.\nCordiali saluti,\n{nome}"],
+["🏫","Школі: дитина не прийде",[["fig","Дитина","mio figlio Marco / mia figlia Anna"],["data","Коли","oggi / domani"],["nome","Твоє ім'я й прізвище","Olga Pushkar"]],
+"Gentile maestra,\n\nLe comunico che {fig} {data} non verrà a scuola perché non sta bene.\nPotrebbe gentilmente indicarmi i compiti da fare a casa?\n\nGrazie mille.\nCordiali saluti,\n{nome}"],
+["💼","Роботодавцю: я захворіла",[["kom","Кому","signor Bianchi"],["data","Коли","oggi / domani"],["nome","Твоє ім'я й прізвище","Olga Pushkar"]],
+"Buongiorno {kom},\n\nLe comunico che {data} non potrò venire al lavoro perché sono malata. Le invierò il certificato medico appena possibile.\nMi scuso per il disagio.\n\nCordiali saluti,\n{nome}"],
+["🏠","Власнику: щось зламалось",[["kom","Кому","signor Rossi"],["ind","Адреса квартири","via Roma 10"],["prob","Що сталося","il riscaldamento non funziona"],["nome","Твоє ім'я й прізвище","Olga Pushkar"]],
+"Gentile {kom},\n\nLe scrivo per segnalare un problema nell'appartamento di {ind}: {prob}. Potrebbe mandare un tecnico il prima possibile?\n\nResto in attesa di una Sua risposta.\nCordiali saluti,\n{nome}"],
+["🏛","Comune: записатися",[["serv","Для чого","la carta d'identità"],["nome","Твоє ім'я й прізвище","Olga Pushkar"],["tel","Телефон","333 1234567"]],
+"Spettabile Ufficio Anagrafe,\n\nvorrei prenotare un appuntamento per {serv}. Potreste indicarmi quali documenti devo portare?\n\nVi ringrazio per la disponibilità.\nCordiali saluti,\n{nome}\nTel. {tel}"]];
+
+const PLAN=[
+["Дізнайся, як влаштований іспит","b1info"],["Повтори вголос фрази «Щодня»","phr:8"],["Картки: Артиклі","mis:Артиклі"],
+["Усна тема «Розкажи про себе» — 2 хвилини вголос","oral"],["Пройди тест з граматики","quiz"],["Картки: Прийменники","mis:Прийменники"],
+["Напиши лист другові за зразком","writ"],["Розмовник: Лікар і аптека","phr:0"],["Усна тема «Сім'я»","oral"],
+["Картки: Дієслова","mis:Дієслова"],["Шаблон листа лікарю","tpl"],["Розмовник: Comune","phr:2"],
+["Усна тема «Робота»","oral"],["Тест ще раз — порівняй результат","quiz"],["Словничок слів з документів","glo"],
+["Картки: Ввічливість","mis:Ввічливість"],["Усна тема «Твоє місто»","oral"],["Напиши офіційний лист за зразком","writ"],
+["Розмовник: Questura","phr:3"],["Офіційні матеріали CILS: одне завдання з аудіювання","b1info"],["Картки: Слова й порядок","mis:Слова й порядок"],
+["Усна тема «Вільний час»","oral"],["Офіційні матеріали CILS: одне завдання з читання","b1info"],["Розмовник: Робота і Житло","phr:4"],
+["Усна тема «Свята й традиції»","oral"],["Тест — ціль 16 з 20","quiz"],["Напиши 8 речень про свій день і перевір прийменники","writ"],
+["Усні теми «Здоров'я» і «Покупки»","oral"],["Повтори всі картки, які позначила «Ще повторю»","mis:Усі"],["Пробний іспит з офіційних матеріалів CILS","b1info"]];
+
 (function(){
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-var SECS=["home","phr","mis","b1","b1info","quiz","oral","writ","set"],TAB={b1info:"b1",quiz:"b1",oral:"b1",writ:"b1"};
-function show(id){stop();SECS.forEach(function(s){$(s).hidden=s!==id});document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("on",t.dataset.go===(TAB[id]||id))});if(id==="mis")misDraw();if(id==="quiz"&&!QS)quizStart();scrollTo(0,0)}
+var SECS=["home","phr","mis","b1","b1info","quiz","oral","writ","set","tpl","glo","plan"],TAB={b1info:"b1",quiz:"b1",oral:"b1",writ:"b1",plan:"b1",tpl:"home",glo:"home"};
+function show(id){stop();SECS.forEach(function(s){$(s).hidden=s!==id});document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("on",t.dataset.go===(TAB[id]||id))});if(id==="mis")misDraw();if(id==="quiz"&&!QS)quizStart();if(id==="plan"||id==="b1")planDraw();scrollTo(0,0)}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(b)show(b.dataset.go)});
 /* 🔊 */
 var CUR=null;
@@ -365,9 +441,21 @@ function dkey(d){return d.toLocaleDateString("sv-SE")}
 var PI=0;
 $("phc").innerHTML=PHR.map(function(c,i){return '<button class="chip" data-pc="'+i+'">'+c[0]+" "+esc(c[1])+"</button>"}).join("");
 function phDraw(){document.querySelectorAll("[data-pc]").forEach(function(b){b.classList.toggle("on",+b.dataset.pc===PI)});
-  $("phl").innerHTML=PHR[PI][2].map(function(p,i){return '<div class="ph"><div class="t"><b>'+esc(p[0])+"</b><span>"+esc(p[1])+'</span></div><button class="say" data-say="'+i+'" aria-label="Послухати">🔊</button></div>'}).join("")}
+  $("phl").innerHTML=PHR[PI][2].map(function(p,i){return '<div class="ph"><div class="t"><b>'+esc(p[0])+"</b><span>"+esc(p[1])+'</span><div class="hear" id="h'+i+'" hidden></div></div><button class="mic" data-mic="'+i+'" aria-label="Повторити вголос">🎤</button><button class="say" data-say="'+i+'" aria-label="Послухати">🔊</button></div>'}).join("")}
 $("phc").onclick=function(e){var b=e.target.closest("[data-pc]");if(b){PI=+b.dataset.pc;phDraw()}};
-$("phl").onclick=function(e){var b=e.target.closest("[data-say]");if(b)say(PHR[PI][2][+b.dataset.say][0],b)};
+$("phl").onclick=function(e){var b=e.target.closest("[data-say]");if(b){say(PHR[PI][2][+b.dataset.say][0],b);return}var m=e.target.closest("[data-mic]");if(m)listen(PHR[PI][2][+m.dataset.mic][0],m,$("h"+m.dataset.mic))};
+/* 🎤 Повтори за мною */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,REC=null;
+function norm(t){return t.toLowerCase().replace(/\(.*?\)/g,"").replace(/[’']/g," ").replace(/[^\p{L}\s]/gu," ").split(/\s+/).filter(Boolean)}
+function listen(target,btn,out){out.hidden=false;
+  if(!SR){out.textContent="На цьому телефоні перевірка вимови не працює. Відкрий застосунок у Safari або Chrome.";return}
+  if(REC){try{REC.stop()}catch(e){}return}
+  stop();REC=new SR();REC.lang="it-IT";REC.interimResults=false;REC.maxAlternatives=3;btn.classList.add("on");out.textContent="🎤 Говори…";
+  REC.onresult=function(e){var best=0,heard="";for(var k=0;k<e.results[0].length;k++){var h=e.results[0][k].transcript,a=norm(target),b=norm(h),hit=a.filter(function(w){return b.indexOf(w)>-1}).length/a.length;if(hit>best||!heard){best=Math.max(best,hit);heard=heard||h}}
+    out.innerHTML=(best>=.85?"✅ Чудово! ":best>=.6?"👍 Майже! ":"🔁 Спробуй ще раз. ")+"<br>Почуто: «"+esc(heard)+"»"};
+  REC.onerror=function(e){out.textContent=e.error==="not-allowed"?"Дозволь доступ до мікрофона в налаштуваннях браузера.":"Не вдалося почути. Натисни 🎤 і скажи ще раз."};
+  REC.onend=function(){btn.classList.remove("on");REC=null};
+  try{REC.start()}catch(e){btn.classList.remove("on");REC=null}}
 phDraw();
 /* Типові помилки */
 var CATS=["Усі"].concat(MIS.map(function(m){return m[0]}).filter(function(x,i,a){return a.indexOf(x)===i})),MC="Усі",ML=[],MI=0;
@@ -403,11 +491,35 @@ function quizDraw(){$("qp").textContent=QI<QS.length?"Питання "+(QI+1)+" 
 $("ol").innerHTML=ORAL.map(function(t,i){return '<details class="box"><summary><b>'+esc(t[0])+"</b> · <span class=\"it\">"+esc(t[1])+'</span></summary><p><b>Питання екзаменатора:</b></p><ul>'+t[2].map(function(q){return '<li class="it">'+esc(q)+"</li>"}).join("")+'</ul><p><b>Зразок відповіді:</b></p><p class="it">'+esc(t[3])+'</p><button class="btn alt" data-os="'+i+'">🔊 Послухати зразок</button></details>'}).join("");
 $("ol").onclick=function(e){var b=e.target.closest("[data-os]");if(b)say(ORAL[+b.dataset.os][3],b)};
 document.querySelectorAll(".sayw").forEach(function(b){b.onclick=function(){say(b.previousElementSibling.innerText,b)}});
+/* ✉️ Шаблони */
+var TI=0;
+$("tpc").innerHTML=TPL.map(function(t,i){return '<button class="chip" data-tc="'+i+'">'+t[0]+" "+esc(t[1])+"</button>"}).join("");
+$("tpc").onclick=function(e){var b=e.target.closest("[data-tc]");if(b){TI=+b.dataset.tc;tplDraw()}};
+function tplText(){var t=TPL[TI],txt=t[3];t[2].forEach(function(f){var v=($("f_"+f[0])||{}).value;txt=txt.split("{"+f[0]+"}").join(v&&v.trim()?v.trim():"["+f[1]+"]")});return txt}
+function tplDraw(){document.querySelectorAll("[data-tc]").forEach(function(b){b.classList.toggle("on",+b.dataset.tc===TI)});
+  $("tpf").innerHTML=TPL[TI][2].map(function(f){return '<label class="fld"><span>'+esc(f[1])+'</span><input id="f_'+f[0]+'" placeholder="'+esc(f[2])+'"></label>'}).join("");
+  $("tpf").oninput=function(){$("tpo").textContent=tplText()};$("tpo").textContent=tplText()}
+$("tpcopy").onclick=function(){var t=tplText();try{navigator.clipboard.writeText(t)}catch(e){}$("tpcopy").textContent="Скопійовано ✓";setTimeout(function(){$("tpcopy").textContent="📋 Скопіювати"},1500)};
+$("tpsay").onclick=function(){say(tplText().replace(/\[[^\]]*\]/g,""),$("tpsay"))};
+tplDraw();
+/* 📖 Словничок */
+function gloDraw(){var q=($("gq").value||"").toLowerCase();$("gll").innerHTML=GLO.filter(function(g){return!q||g[0].toLowerCase().indexOf(q)>-1||g[1].toLowerCase().indexOf(q)>-1}).map(function(g){return '<div class="gl"><b>'+esc(g[0])+"</b><span>"+esc(g[1])+"</span></div>"}).join("")||'<p class="lead">Нічого не знайдено.</p>'}
+$("gq").oninput=gloDraw;gloDraw();
+/* 📅 B1 за 30 днів */
+function pdone(){try{return JSON.parse(ls("io_plan")||"{}")}catch(e){return{}}}
+function planDraw(){var D=pdone(),n=Object.keys(D).length,next=PLAN.findIndex(function(_,i){return!D[i]});
+  $("planh").textContent=n?("Зроблено "+n+" з 30"+(next>-1?" · сьогодні день "+(next+1):" 🎉")):"Одне завдання на день";
+  if($("plan").hidden)return;
+  $("plp").textContent="Зроблено "+n+" з 30";$("plb").style.width=Math.round(n/30*100)+"%";
+  $("pll").innerHTML=PLAN.map(function(p,i){return '<div class="dayi'+(D[i]?" done":"")+(i===next?" today":"")+'"><span class="n">'+(i+1)+'</span><span class="t">'+esc(p[0])+'</span><button class="go" data-pg="'+i+'">Почати →</button><input type="checkbox" data-pd="'+i+'"'+(D[i]?" checked":"")+' aria-label="Зроблено"></div>'}).join("")}
+$("pll").onclick=function(e){var c=e.target.closest("[data-pd]");if(c){var D=pdone();if(c.checked)D[c.dataset.pd]=1;else delete D[c.dataset.pd];ls("io_plan",JSON.stringify(D));planDraw();return}
+  var g=e.target.closest("[data-pg]");if(!g)return;var to=PLAN[+g.dataset.pg][1].split(":");
+  if(to[0]==="phr"){PI=+to[1];phDraw();show("phr")}else if(to[0]==="mis"){MC=to[1];show("mis");misStart()}else show(to[0])};
 /* Налаштування */
 function theme(){var t=ls("io_th")||"";if(t)document.documentElement.dataset.t=t;else delete document.documentElement.dataset.t}
 $("th").value=ls("io_th")||"";$("th").onchange=function(){ls("io_th",$("th").value);theme()};
 $("slow").checked=ls("slow")==="1";$("slow").onchange=function(){ls("slow",$("slow").checked?"1":"0")};
-var R=false;$("reset").onclick=function(){if(!R){R=true;$("reset").textContent="Точно?";return}ls("io_known","{}");ls("io_best","0");R=false;$("reset").textContent="Скинуто ✓"};
+var R=false;$("reset").onclick=function(){if(!R){R=true;$("reset").textContent="Точно?";return}ls("io_known","{}");ls("io_best","0");ls("io_plan","{}");R=false;$("reset").textContent="Скинуто ✓"};
 /* Встановити */
 var DP=null;addEventListener("beforeinstallprompt",function(e){e.preventDefault();DP=e;$("inst").hidden=false});
 if(!(navigator.standalone||matchMedia("(display-mode: standalone)").matches)&&/iPhone|iPad/.test(navigator.userAgent))$("inst").hidden=false;

@@ -88,6 +88,9 @@ select{font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px
 .book img{width:78px;height:auto;border-radius:6px;box-shadow:0 6px 14px #0003;flex:none}
 .book b{display:block;font-size:16px}.book p{margin:4px 0 8px;color:var(--sub);font-size:14px}
 .book .btn{margin-top:6px;padding:10px;font-size:15px}
+.cons{position:fixed;left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:9;max-width:600px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:0 8px 24px #0002;font-size:13px;color:var(--sub);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cons span{flex:1 1 180px}.cons a{color:var(--pri)}.cons button{border-radius:10px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer;border:1px solid var(--pri)}
+.cons .y{background:var(--pri);color:#fff}.cons .n{background:transparent;color:var(--pri)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -225,10 +228,13 @@ select{font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px
   <h1>Налаштування</h1>
   <div class="set"><b>🎨 Тема</b><select id="th"><option value="">Класична</option><option value="dark">Темна</option><option value="it">🇮🇹 Італія</option><option value="ua">🇺🇦 Україна</option><option value="pink">🌸 Рожева</option></select></div>
   <div class="set"><b>🐢 Озвучення повільніше</b><input type="checkbox" id="slow" style="width:24px;height:24px"></div>
+  <div class="set"><b>📊 Анонімна статистика</b><input type="checkbox" id="stat" style="width:24px;height:24px"></div>
+  <div class="box" id="privbox"><b>🔒 Приватність</b><p class="lead" style="margin:6px 0 0">Прогрес (вивчені картки, серія днів, налаштування) зберігається тільки на твоєму телефоні — він потрібен, щоб тренажер працював. Якщо ти погодишся на статистику, ми анонімно рахуємо відвідування сторінок (сервіс Vercel Web Analytics, без cookie), щоб знати, що корисне. Нічого з того, що ти вводиш у шаблони, нікуди не надсилається.</p></div>
   <div class="set"><b>🔄 Скинути прогрес</b><button class="chip" id="reset">Скинути</button></div>
   <div class="foot">Автор: Ольга Пушкар — мовна та культурна медіаторка, 25 років в Італії.<br><a href="https://www.instagram.com/olga.pushkar" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.threads.net/@olga.pushkar" target="_blank" rel="noopener">Threads</a> · <a href="https://olga-pushkar.vercel.app" target="_blank" rel="noopener">Книги</a><br><br>Усе працює на телефоні, нічого не надсилається на сервер.</div>
 </section>
 </main>
+<div class="cons" id="cons" hidden><span>Можна рахувати відвідування (анонімно, без cookie)? <a href="#" id="consmore">Детальніше</a></span><button class="n" id="consn">Ні</button><button class="y" id="consy">Так</button></div>
 <nav class="tabs">
   <button class="tab" data-go="home"><i>🏠</i>Головна</button>
   <button class="tab" data-go="phr"><i>🗣</i>Фрази</button>
@@ -527,6 +533,13 @@ $("bookpl").innerHTML=bookCTA("Зміцни граматичну базу з Ita
 $("pll").onclick=function(e){var c=e.target.closest("[data-pd]");if(c){var D=pdone();if(c.checked)D[c.dataset.pd]=1;else delete D[c.dataset.pd];ls("io_plan",JSON.stringify(D));planDraw();return}
   var g=e.target.closest("[data-pg]");if(!g)return;var to=PLAN[+g.dataset.pg][1].split(":");
   if(to[0]==="phr"){PI=+to[1];phDraw();show("phr")}else if(to[0]==="mis"){MC=to[1];show("mis");misStart()}else show(to[0])};
+/* 📊 Згода на статистику: скрипт вмикається тільки після «Так» */
+function loadStats(){if(window.__va)return;window.__va=1;var sc=document.createElement("script");sc.defer=true;sc.src="/_vercel/insights/script.js";document.head.appendChild(sc)}
+function consent(v){ls("io_consent",v);$("cons").hidden=true;$("stat").checked=v==="yes";if(v==="yes")loadStats()}
+(function(){var c=ls("io_consent");if(c==="yes")loadStats();else if(!c)$("cons").hidden=false;$("stat").checked=c==="yes"})();
+$("consy").onclick=function(){consent("yes")};$("consn").onclick=function(){consent("no")};
+$("consmore").onclick=function(e){e.preventDefault();show("set");setTimeout(function(){$("privbox").scrollIntoView({behavior:"smooth"})},50)};
+$("stat").onchange=function(){consent($("stat").checked?"yes":"no");if(!$("stat").checked)$("cons").hidden=true};
 /* Налаштування */
 function theme(){var t=ls("io_th")||"";if(t)document.documentElement.dataset.t=t;else delete document.documentElement.dataset.t}
 $("th").value=ls("io_th")||"";$("th").onchange=function(){ls("io_th",$("th").value);theme()};
@@ -540,6 +553,5 @@ theme();show("home");
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
 })();
 </script>
-<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

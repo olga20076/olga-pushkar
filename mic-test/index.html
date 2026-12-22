@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Italiano con Olga: розмовник, помилки, B1</title>
+<meta name="description" content="Безкоштовний тренажер італійської для українців в Італії: розмовник з озвученням, типові помилки, підготовка до CILS B1 Cittadinanza.">
+<meta name="theme-color" content="#2E5A3A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Italiano con Olga">
+<meta name="robots" content="noindex,nofollow">
+<link rel="apple-touch-icon" href="../app/icon-180.png">
+<link rel="icon" href="../app/icon-192.png">
+<style>
+:root{--bg:#F7F4EC;--card:#FFFFFF;--ink:#1F2A24;--sub:#5E6A62;--line:#E6DFCF;--pri:#2E5A3A;--pri2:#3F7A50;--acc:#C0552E;--soft:#EEF3EC;--ok:#1E7A4C;--bad:#B23A3A;--okbg:#E3F2E8;--badbg:#FBE9E7;color-scheme:light}
+:root[data-t=dark]{--bg:#12171A;--card:#1B2226;--ink:#EEF2EE;--sub:#A3B0A8;--line:#2C373C;--pri:#5FA877;--pri2:#77BE8E;--acc:#E0835F;--soft:#1F2B26;--ok:#7FD3A0;--bad:#FF9A9A;--okbg:#1E3326;--badbg:#3A2222;color-scheme:dark}
+:root[data-t=it]{--pri:#11804E;--pri2:#C9353F;--acc:#C9353F}
+:root[data-t=ua]{--pri:#1D5FD4;--pri2:#E0A800;--acc:#E0A800;--soft:#EAF1FD}
+:root[data-t=pink]{--bg:#FDF3F6;--pri:#C2457A;--pri2:#E27BA4;--acc:#C2457A;--soft:#FBE6EE;--line:#F2D7E1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+main{max-width:620px;margin:0 auto;padding:20px 16px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-family:Georgia,serif;font-size:20px}
+.brand b{display:block;font-family:Georgia,serif;font-size:21px;letter-spacing:-.01em}.brand small{color:var(--sub);font-size:13px}
+h1{font-family:Georgia,serif;font-size:30px;line-height:1.15;margin:6px 0 8px}
+h2{font-size:20px;margin:22px 0 8px}
+.lead{color:var(--sub);margin:0 0 16px}
+.tiles{display:grid;gap:12px}
+.tile{display:flex;align-items:center;gap:14px;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;cursor:pointer;color:var(--ink);box-shadow:0 6px 20px #0000000d}
+.tile .e{font-size:30px;width:52px;height:52px;border-radius:14px;background:var(--soft);display:flex;align-items:center;justify-content:center;flex:none}
+.tile b{display:block;font-size:18px}.tile span{color:var(--sub);font-size:14px}
+.tile.hero{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:0}.tile.hero span{color:#ffffffd9}.tile.hero .e{background:#ffffff26}
+.back{background:none;border:0;color:var(--pri);font-weight:700;padding:6px 0;margin-bottom:6px;cursor:pointer;font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;-webkit-overflow-scrolling:touch}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:15px;cursor:pointer}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.ph{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}
+.ph .t{flex:1;min-width:0}.ph b{display:block;font-size:17px}.ph span{color:var(--sub);font-size:14px}
+.say{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--pri);font-size:20px;cursor:pointer}
+.say.on{background:var(--pri);color:#fff}
+.ph{flex-wrap:wrap}.ph .bs{display:flex;flex-direction:column;gap:8px}.rp{flex-basis:100%;border-top:1px solid var(--line);padding-top:10px}.rp p{margin:0 0 8px;font-size:15px;line-height:1.4;color:var(--ink)}.rp p:empty,.rp .rb:empty{display:none}
+.rp .rb{display:flex;gap:8px;flex-wrap:wrap}.rp .rb button{flex:1 1 auto;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-weight:700;font-size:15px;padding:8px 12px;cursor:pointer}.rp .rb .st{background:#C62828;border-color:#C62828;color:#fff}.rp .rb .on{background:var(--pri);border-color:var(--pri);color:#fff}
+.rd{display:inline-block;width:11px;height:11px;border-radius:50%;background:#C62828;margin-right:7px;animation:rd 1s infinite alternate}@keyframes rd{to{opacity:.25}}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--pri);color:#fff;font-weight:700;font-size:17px;padding:14px;cursor:pointer;margin-top:10px;text-align:center;text-decoration:none}
+.btn.alt{background:transparent;color:var(--pri);border:1.5px solid var(--pri)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row .btn{margin-top:0}
+.card3d{perspective:1000px;cursor:pointer;margin:6px 0 12px}
+.cin{position:relative;min-height:240px;transition:transform .45s;transform-style:preserve-3d}
+.card3d.flip .cin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;border:1px solid var(--line);background:var(--card);padding:22px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 8px 26px #00000012}
+.face.back{transform:rotateY(180deg)}
+.face small{color:var(--acc);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px;margin-bottom:8px}
+.w{font-size:23px;color:var(--bad);text-decoration:line-through}.r{font-size:23px;color:var(--ok);font-weight:800}
+.face p{color:var(--sub);margin:10px 0 0;font-size:15px}.face em{color:var(--sub);font-size:13px;margin-top:14px;font-style:normal}
+.prog{text-align:center;color:var(--sub);font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:var(--pri)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.q h3{font-size:20px;margin:0 0 12px}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;font-size:17px;cursor:pointer;color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.no{border-color:var(--bad);background:var(--badbg)}
+.exp{margin-top:8px;padding:12px;border-radius:12px;background:var(--soft);font-size:15px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.box ul{margin:6px 0 0;padding-left:20px}.box li{margin-bottom:4px}
+.box .it{font-style:italic;color:var(--pri);font-weight:600}
+.tag{display:inline-block;background:var(--soft);color:var(--pri);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;margin-bottom:6px}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+.tab{background:none;border:0;color:var(--sub);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;min-width:64px}
+.tab i{font-style:normal;font-size:22px}.tab.on{color:var(--pri);font-weight:700}
+select{font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);color:var(--ink)}
+.set{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.foot{margin-top:28px;text-align:center;color:var(--sub);font-size:13px}.foot a{color:var(--pri)}
+.note{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px;margin:10px 0}
+.day{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 8px 24px #00000018}
+.day small{opacity:.85;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+.day .it{display:block;font-family:Georgia,serif;font-size:22px;margin:6px 0 2px}.day .ua{opacity:.9;font-size:15px}
+.day .dr{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:10px}
+.day .say{background:#ffffff2e;color:#fff}.streak{font-weight:800;font-size:15px}
+.tg{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 20px #0000000d;border-radius:18px;padding:14px;margin-top:14px;text-decoration:none;color:var(--ink)}
+.tg .e{font-size:28px}.tg b{display:block}.tg span{color:var(--sub);font-size:14px}
+.gl{display:flex;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}.gl b{color:var(--pri)}.gl span{color:var(--sub);text-align:right;font-size:15px}
+.fld{display:block;margin-bottom:10px}.fld span{display:block;font-size:14px;font-weight:700;margin-bottom:4px}.fld input{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px;padding:11px;background:var(--card);color:var(--ink)}
+.letter{white-space:pre-wrap;font-family:Georgia,serif;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;font-size:16px}
+.dayi{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
+.dayi .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--soft);color:var(--pri);font-weight:800;display:flex;align-items:center;justify-content:center}
+.dayi.done .n{background:var(--pri);color:#fff}.dayi.today{border:2px solid var(--pri)}.dayi .t{flex:1;font-size:15px}.dayi .go{font-size:14px;border:0;background:none;color:var(--pri);font-weight:700;cursor:pointer}
+.dayi input{width:22px;height:22px;flex:none}
+.book{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:14px;box-shadow:0 6px 20px #0000000d}
+.book img{width:78px;height:auto;border-radius:6px;box-shadow:0 6px 14px #0003;flex:none}
+.book b{display:block;font-size:16px}.book p{margin:4px 0 8px;color:var(--sub);font-size:14px}
+.book .btn{margin-top:6px;padding:10px;font-size:15px}
+.cons{position:fixed;left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:9;max-width:600px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:0 8px 24px #0002;font-size:13px;color:var(--sub);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cons span{flex:1 1 180px}.cons a{color:var(--pri)}.cons button{border-radius:10px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer;border:1px solid var(--pri)}
+.cons .y{background:var(--pri);color:#fff}.cons .n{background:transparent;color:var(--pri)}
+.ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.2em}
+.tile .e{color:var(--pri)}.tile .e .ic{width:27px;height:27px}.tile.hero .e{color:#fff}
+.tab .ic{width:24px;height:24px}
+.say,.mic{display:flex;align-items:center;justify-content:center}.say .ic,.mic .ic{width:21px;height:21px}
+.btn .ic{margin-right:6px}.back .ic{width:18px;height:18px;margin-right:2px;vertical-align:-.22em}
+.box>b .ic,.set b .ic{color:var(--pri);margin-right:6px}
+.tg .e{color:var(--pri);display:flex}.tg .e .ic{width:28px;height:28px}
+.big{color:var(--pri);margin-bottom:6px}.big .ic{width:54px;height:54px;stroke-width:1.6}
+.good{color:var(--ok)}.mid{color:var(--acc)}.bad{color:var(--bad)}
+.foot a{margin:0 8px}
+summary .it{display:block;font-weight:500;margin-top:2px}
+.i-chat,.e:has(.i-chat){--c:#2F6FD6}.i-cards,.e:has(.i-cards){--c:#D9662B}.i-mail,.e:has(.i-mail){--c:#7A4FD0}.i-book,.e:has(.i-book){--c:#138A8A}.i-cap,.e:has(.i-cap){--c:#2E7D4F}.i-cal,.e:has(.i-cal){--c:#2E7D4F}.i-check,.e:has(.i-check){--c:#1E8E5A}.i-mic,.e:has(.i-mic){--c:#C2457A}.i-pen,.e:has(.i-pen){--c:#B7791F}.i-info,.e:has(.i-info){--c:#2F6FD6}.i-insta,.e:has(.i-insta){--c:#D6336C}.i-at,.e:has(.i-at){--c:#1F2A24}.i-euro,.e:has(.i-euro){--c:#1E8E5A}.i-folder,.e:has(.i-folder){--c:#2F6FD6}.i-bulb,.e:has(.i-bulb){--c:#D99A00}.i-link,.e:has(.i-link){--c:#7A4FD0}.i-lock,.e:has(.i-lock){--c:#5E6A62}.i-palette,.e:has(.i-palette){--c:#C2457A}.i-clock,.e:has(.i-clock){--c:#138A8A}.i-chart,.e:has(.i-chart){--c:#2F6FD6}.i-repeat,.e:has(.i-repeat){--c:#D9662B}.i-trophy,.e:has(.i-trophy){--c:#D99A00}
+.tile .e,.tg .e{color:var(--c,var(--pri));background:color-mix(in srgb,var(--c,var(--pri)) 14%,var(--card))}.tg .e{width:48px;height:48px;border-radius:14px;align-items:center;justify-content:center;flex:none}
+.box>b .ic,.set b .ic,.big .ic{color:var(--c,var(--pri))}.streak .ic{color:#FFC46B}
+.tile.hero .e{color:#fff;background:#ffffff26}
+.tx,.tx .ft,.tx .pr{display:block}.ph .t .tx .ft{color:var(--ink);font-size:17px;line-height:1.35}
+.ph .t .tx .pr{color:var(--acc);font-size:15px;font-weight:500;line-height:1.35;margin:3px 0 5px}
+.day .tx .pr{font:500 16px/1.4 system-ui,-apple-system,sans-serif;color:#FFE2A8;margin:6px 0 8px}.res .pr{font-weight:500;font-size:15px;margin-top:3px;opacity:.9}
+.nopr .tx .pr{display:none}
+.sen{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px;display:flex;gap:10px;align-items:center}.sen>div{flex:1;min-width:0}.sen.on{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri) inset}
+.sen p{margin:0;font:19px/1.6 Georgia,serif}.sen small{display:block;color:var(--sub);font-size:15px;margin-top:4px}
+.gw{border-bottom:2px dotted var(--line);cursor:pointer;border-radius:3px}.gw.on{background:var(--pri);color:#fff}
+#wc{position:fixed;left:10px;right:10px;bottom:calc(78px + env(safe-area-inset-bottom,0px));max-width:600px;margin:0 auto;z-index:8;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 10px 34px #0004;display:flex;align-items:center;gap:12px}
+#wc>div{flex:1;min-width:0}#wc b{font:700 22px/1.2 Georgia,serif;display:block}#wc i{font-style:normal;color:var(--acc);font-weight:500}#wc span.u{display:block}
+.stool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.slot{display:flex;flex-wrap:wrap;gap:8px;min-height:68px;padding:10px 0;border-bottom:2px solid var(--line);align-content:flex-end}.pool{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.pool:empty{margin:0 0 14px}
+.wd{font:600 18px/1.2 system-ui,-apple-system,sans-serif;min-height:46px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.wd:disabled{border-color:var(--ok);background:var(--okbg);opacity:1}
+.res{border-radius:12px;padding:12px 14px;font-weight:600}.res.y{background:var(--okbg);color:var(--ok)}.res.n{background:var(--badbg);color:var(--bad)}
+.ic.em{display:inline-flex;align-items:center;justify-content:center;width:auto!important;height:auto!important;font-style:normal;line-height:1;vertical-align:-.08em;margin-right:4px}.tile .e .em{font-size:28px;margin:0}.tab .em{font-size:22px;margin:0}.say .em,.mic .em{font-size:19px;margin:0}.big .em{font-size:48px;margin:0}.tg .e .em{font-size:25px;margin:0}.streak .em{margin-right:2px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo">IO</div><div class="brand"><b>Italiano con Olga</b><small>ПРОБНА КОПІЯ: перевірка мікрофона</small></div></header>
+
+<section id="home">
+  <h1>Італійська для життя в Італії</h1>
+  <p class="lead">Фрази для лікаря, школи й Comune, типові помилки українців і підготовка до B1 для громадянства. Безкоштовно.</p>
+  <div class="day" id="day"></div>
+  <div class="tiles">
+    <button class="tile" data-go="phr"><span class="e"><i data-i="chat"></i></span><span><b>Розмовник</b><span>Готові фрази з озвученням</span></span></button>
+    <button class="tile" data-go="sto"><span class="e"><i data-i="story"></i></span><span><b>Історії</b><span>Читай, торкайся слів, слухай</span></span></button>
+    <button class="tile" data-go="bld"><span class="e"><i data-i="puzzle"></i></span><span><b>Склади речення</b><span>Постав слова в правильному порядку</span></span></button>
+    <button class="tile" data-go="mis"><span class="e"><i data-i="cards"></i></span><span><b>Типові помилки</b><span>Помилка, правильний варіант і пояснення</span></span></button>
+    <button class="tile" data-go="tpl"><span class="e"><i data-i="mail"></i></span><span><b>Шаблони листів</b><span>Лікар, школа, робота, житло, Comune</span></span></button>
+    <button class="tile" data-go="glo"><span class="e"><i data-i="book"></i></span><span><b>Слова з документів</b><span>Що означає raccomandata, ISEE, PEC…</span></span></button>
+    <button class="tile" data-go="b1"><span class="e"><i data-i="cap"></i></span><span><b>Підготовка до B1</b><span>CILS B1 Cittadinanza: тест, усна, письмова</span></span></button>
+  </div>
+  <div id="bookh"></div>
+  <a class="tg" href="https://www.instagram.com/olga.pushkar" target="_blank" rel="noopener"><span class="e"><i data-i="insta"></i></span><span><b>Більше порад в Instagram</b><span>Підпишись на @olga.pushkar</span></span></a>
+  <a class="tg" href="https://www.threads.net/@olga.pushkar" target="_blank" rel="noopener" style="margin-top:8px"><span class="e"><i data-i="at"></i></span><span><b>І в Threads</b><span>Корисне про життя в Італії</span></span></a>
+  <button class="btn alt" id="shapp"><i data-i="share"></i>Поділитися застосунком з подругою</button>
+  <div class="foot">© 2026 Ольга Пушкар. Можна безкоштовно вчитися й ділитися посиланням. Копіювати, змінювати чи продавати матеріали без письмового дозволу не можна. Листи з шаблонів можна копіювати й надсилати від свого імені.</div>
+  <button class="btn alt" id="inst" hidden><i data-i="phone"></i>Встановити на телефон</button>
+  <div class="note" id="insth" hidden></div>
+</section>
+
+<section id="phr" hidden>
+  <button class="back" data-go="home"><i data-i="back"></i>Головна</button>
+  <h1>Розмовник</h1>
+  <p class="lead">Натисни <i data-i="vol"></i>, щоб послухати. Натисни <i data-i="mic"></i>, щоб записати себе й порівняти. Фрази в жіночому роді, чоловічий варіант у дужках.</p>
+  <button class="chip" id="prt" style="margin-bottom:12px"></button>
+  <div class="chips" id="phc"></div>
+  <div id="phl"></div>
+</section>
+
+<section id="sto" hidden>
+  <button class="back" data-go="home"><i data-i="back"></i>Головна</button>
+  <div id="stb"></div>
+</section>
+<div id="wc" role="status" hidden></div>
+
+<section id="bld" hidden>
+  <button class="back" data-go="home"><i data-i="back"></i>Головна</button>
+  <h1>Склади речення</h1>
+  <p class="lead">Торкайся слів у правильному порядку.</p>
+  <div class="chips" id="blc"></div>
+  <div id="blb"></div>
+</section>
+
+<section id="mis" hidden>
+  <button class="back" data-go="home"><i data-i="back"></i>Головна</button>
+  <h1>Типові помилки</h1>
+  <p class="lead">Подивись на помилку, згадай, як правильно, і торкнись картки.</p>
+  <div class="chips" id="mic"></div>
+  <div id="mbox"></div>
+</section>
+
+<section id="b1" hidden>
+  <button class="back" data-go="home"><i data-i="back"></i>Головна</button>
+  <h1>Підготовка до B1</h1>
+  <p class="lead">Іспит CILS B1 Cittadinanza для громадянства Італії.</p>
+  <div class="tiles">
+    <button class="tile hero" data-go="plan"><span class="e"><i data-i="cal"></i></span><span><b>B1 за 30 днів</b><span id="planh">Одне завдання на день</span></span></button>
+    <button class="tile" data-go="b1info"><span class="e"><i data-i="info"></i></span><span><b>Як влаштований іспит</b><span>Частини, час, офіційні матеріали</span></span></button>
+    <button class="tile" data-go="quiz"><span class="e"><i data-i="check"></i></span><span><b>Тест з граматики</b><span>20 питань з поясненнями</span></span></button>
+    <button class="tile" data-go="oral"><span class="e"><i data-i="mic"></i></span><span><b>Усна частина</b><span>Теми, питання й зразки відповідей</span></span></button>
+    <button class="tile" data-go="writ"><span class="e"><i data-i="pen"></i></span><span><b>Письмова частина</b><span>Шаблони листів і корисні слова</span></span></button>
+  </div>
+</section>
+
+<section id="b1info" hidden>
+  <button class="back" data-go="b1"><i data-i="back"></i>B1</button>
+  <h1>Як влаштований іспит</h1>
+  <div class="box"><span class="tag">CILS B1 Cittadinanza</span>
+  <p>Іспит Університету для іноземців у Сієні (Università per Stranieri di Siena). Складається з чотирьох частин:</p>
+  <ul><li><b>Аудіювання:</b> 2 завдання, близько 30 хвилин</li>
+  <li><b>Читання й граматика:</b> 2 завдання, близько 40 хвилин</li>
+  <li><b>Письмо:</b> 1 завдання, 40 хвилин. Обираєш одну з запропонованих тем і пишеш 80–120 слів</li>
+  <li><b>Усна частина:</b> 1 завдання, близько 10 хвилин</li></ul></div>
+  <div class="box"><b><i data-i="euro"></i>Ціна й дати</b><p class="lead" style="margin:6px 0 0">CILS вказує збір 100 €. Деякі центри, наприклад за кордоном, беруть більше, тому суму й дату уточнюй у своєму центрі. Якщо одну частину не складено, перескладають увесь іспит.</p></div>
+  <div class="box"><b><i data-i="folder"></i>Безкоштовні офіційні матеріали</b><p class="lead" style="margin:6px 0 8px">Тексти іспитів минулих сесій з аудіо є на сайті CILS.</p>
+  <a class="btn alt" href="https://cils.unistrasi.it/1/89/382/Prove_Liv._B1_c.htm" target="_blank" rel="noopener">Відкрити матеріали CILS</a></div>
+  <div class="box"><b><i data-i="bulb"></i>Поради</b><ul><li>Тренуй усну частину вголос: розкажи 2–3 хвилини на тему й запиши себе.</li><li>У читанні спершу прочитай увесь текст, потім кожне речення окремо.</li><li>Повтори типові помилки: артиклі, прийменники, essere/avere.</li></ul></div>
+</section>
+
+<section id="quiz" hidden>
+  <button class="back" data-go="b1"><i data-i="back"></i>B1</button>
+  <h1>Тест з граматики</h1>
+  <div class="prog" id="qp"></div><div class="bar"><i id="qb"></i></div>
+  <div id="qbox"></div>
+</section>
+
+<section id="oral" hidden>
+  <button class="back" data-go="b1"><i data-i="back"></i>B1</button>
+  <h1>Усна частина</h1>
+  <p class="lead">Обери тему, відповідай вголос на питання, потім послухай зразок.</p>
+  <div id="ol"></div>
+</section>
+
+<section id="writ" hidden>
+  <button class="back" data-go="b1"><i data-i="back"></i>B1</button>
+  <h1>Письмова частина</h1>
+  <p class="lead">Зразки коротких листів і слова, які роблять текст зв'язним.</p>
+  <div class="box"><span class="tag">Неофіційний лист другові</span>
+  <p class="it">Cara Anna,<br>come stai? Ti scrivo per raccontarti una bella notizia: ho trovato un nuovo lavoro! Lavoro in un negozio vicino a casa, i colleghi sono simpatici e l'orario è comodo. Perché non vieni a trovarmi il prossimo fine settimana? Così ti racconto tutto.<br>Un abbraccio,<br>Olga</p>
+  <button class="btn alt sayw"><i data-i="vol"></i>Послухати</button></div>
+  <div class="box"><span class="tag">Офіційний лист</span>
+  <p class="it">Gentile Direttore,<br>Le scrivo per chiedere informazioni sul corso di italiano per adulti. Vorrei sapere quando inizia il corso, quanto costa e quali documenti servono per l'iscrizione. La ringrazio per la disponibilità.<br>Cordiali saluti,<br>Olga Pushkar</p>
+  <button class="btn alt sayw"><i data-i="vol"></i>Послухати</button></div>
+  <div class="box"><b><i data-i="link"></i>Слова-зв'язки</b><ul>
+  <li><b>prima, poi, alla fine:</b> спочатку, потім, наприкінці</li>
+  <li><b>perché:</b> тому що</li><li><b>quindi:</b> тож</li>
+  <li><b>ma, però:</b> але</li><li><b>anche:</b> також</li>
+  <li><b>secondo me:</b> на мою думку</li>
+  <li><b>per esempio:</b> наприклад</li></ul></div>
+  <div class="box"><b><i data-i="check"></i>Перевір себе</b><ul><li>Привітання і прощання відповідають адресату (Cara / Gentile…)?</li><li>Є всі пункти завдання?</li><li>Артиклі й прийменники на місці?</li></ul></div>
+</section>
+
+<section id="tpl" hidden>
+  <button class="back" data-go="home"><i data-i="back"></i>Головна</button>
+  <h1>Шаблони листів</h1>
+  <p class="lead">Обери ситуацію, впиши свої дані, і лист готовий.</p>
+  <div class="chips" id="tpc"></div>
+  <div id="tpf"></div>
+  <div class="letter" id="tpo"></div>
+  <div class="note" id="tpw" role="status" hidden></div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="tpcopy"><i data-i="copy"></i>Скопіювати</button><button class="btn alt" id="tpsay"><i data-i="vol"></i>Послухати</button></div>
+  <div id="booktpl"></div>
+  <div class="note">Хочеш, щоб твій власний лист перевірили й пояснили помилки? Напиши мені в <a href="https://www.instagram.com/olga.pushkar" target="_blank" rel="noopener">Instagram</a>, і я розповім про Scrivi bene.</div>
+</section>
+
+<section id="glo" hidden>
+  <button class="back" data-go="home"><i data-i="back"></i>Головна</button>
+  <h1>Слова з документів</h1>
+  <p class="lead">Слова, які трапляються в листах з установ.</p>
+  <input id="gq" placeholder="Пошук слова" style="width:100%;font:inherit;border:1px solid var(--line);border-radius:12px;padding:11px;background:var(--card);color:var(--ink);margin-bottom:10px">
+  <div id="gll"></div>
+  <div class="box"><b><i data-i="mail"></i>Отримала лист і не розумієш, що робити?</b><p class="lead" style="margin:6px 0 8px">SPiEGAMI пояснить документ твоєю мовою: що це, що робити і до якого терміну.</p><a class="btn alt" href="https://spiegamiitalia.it" target="_blank" rel="noopener">Відкрити SPiEGAMI</a></div>
+</section>
+
+<section id="plan" hidden>
+  <button class="back" data-go="b1"><i data-i="back"></i>B1</button>
+  <h1>B1 за 30 днів</h1>
+  <p class="lead">Одне коротке завдання на день. Познач галочкою, коли зробила.</p>
+  <div class="prog" id="plp"></div><div class="bar"><i id="plb"></i></div>
+  <div id="pll"></div>
+  <div id="bookpl"></div>
+</section>
+
+<section id="set" hidden>
+  <h1>Налаштування</h1>
+  <div class="set"><b><i data-i="palette"></i>Тема</b><select id="th"><option value="">Класична</option><option value="dark">Темна</option><option value="it">Італія</option><option value="ua">Україна</option><option value="pink">Рожева</option></select></div>
+  <div class="set"><b><i data-i="clock"></i>Озвучення повільніше</b><input type="checkbox" id="slow" style="width:24px;height:24px"></div>
+  <div class="set"><b><i data-i="chart"></i>Анонімна статистика</b><input type="checkbox" id="stat" style="width:24px;height:24px"></div>
+  <div class="box" id="privbox"><b><i data-i="lock"></i>Приватність</b><p class="lead" style="margin:6px 0 0">Прогрес (вивчені картки, серія днів, налаштування) зберігається тільки на твоєму телефоні: він потрібен, щоб тренажер працював. Якщо ти погодишся на статистику, ми анонімно рахуємо відвідування сторінок (сервіс Vercel Web Analytics, без cookie), щоб знати, що корисне. Запис голосу лишається на твоєму телефоні, нікуди не надсилається і зникає, коли закриєш сторінку. Нічого з того, що ти вводиш у шаблони, нікуди не надсилається.</p></div>
+  <div class="set"><b><i data-i="repeat"></i>Скинути прогрес</b><button class="chip" id="reset">Скинути</button></div>
+  <div class="foot">Автор: Ольга Пушкар, мовна та культурна медіаторка, 26 років в Італії.<br><a href="https://www.instagram.com/olga.pushkar" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@olga.pushkar" target="_blank" rel="noopener">Threads</a><a href="https://olga-pushkar.vercel.app" target="_blank" rel="noopener">Книги</a><br><br>Усе працює на телефоні, нічого не надсилається на сервер.<br><br>© 2026 Ольга Пушкар. Можна безкоштовно вчитися й ділитися посиланням. Копіювати, змінювати чи продавати матеріали без письмового дозволу не можна. Листи з шаблонів можна копіювати й надсилати від свого імені.</div>
+</section>
+<div class="foot" id="cpr" hidden>© 2026 Ольга Пушкар · Italiano con Olga</div>
+</main>
+<div class="cons" id="cons" hidden><span>Можна рахувати відвідування (анонімно, без cookie)? <a href="#" id="consmore">Детальніше</a></span><button class="n" id="consn">Ні</button><button class="y" id="consy">Так</button></div>
+<nav class="tabs">
+  <button class="tab" data-go="home"><i data-i="home"></i>Головна</button>
+  <button class="tab" data-go="phr"><i data-i="chat"></i>Фрази</button>
+  <button class="tab" data-go="mis"><i data-i="cards"></i>Помилки</button>
+  <button class="tab" data-go="b1"><i data-i="cap"></i>B1</button>
+  <button class="tab" data-go="set"><i data-i="more"></i>Ще</button>
+</nav>
+<script>
+const PHR=[
+["🩺","Лікар і аптека",[
+["Vorrei prenotare una visita.","Я хотіла б записатися на прийом."],
+["Ho la febbre da due giorni.","У мене температура вже два дні."],
+["Mi fa male la gola.","У мене болить горло."],
+["Mi fa male qui.","У мене болить ось тут."],
+["Sono allergica alla penicillina.","У мене алергія на пеніцилін. (ч. allergico)"],
+["Ho bisogno di una ricetta.","Мені потрібен рецепт."],
+["Quante volte al giorno devo prenderlo?","Скільки разів на день його приймати?"],
+["Mi può fare il certificato di malattia?","Можете дати мені лікарняний?"],
+["Avete qualcosa per il raffreddore?","У вас є щось від застуди? (в аптеці)"],
+["Quando sono pronti gli esiti degli esami?","Коли будуть готові результати аналізів?"],
+["Ho mal di testa.","У мене болить голова."],
+["Mi fa male la schiena.","У мене болить спина."],
+["Mi fa male la pancia.","У мене болить живіт."],
+["Ho la nausea.","Мене нудить."],
+["Ho la tosse da una settimana.","Я кашляю вже тиждень."],
+["Mi gira la testa.","У мене паморочиться голова."],
+["Ho la pressione alta.","У мене високий тиск."],
+["Ho il diabete.","У мене діабет."],
+["Non dormo bene.","Я погано сплю."],
+["Mi sento debole.","Я відчуваю слабкість."],
+["Sono incinta.","Я вагітна."],
+["Prendo questa medicina ogni giorno.","Я приймаю ці ліки щодня."],
+["Devo fare gli esami del sangue.","Мені треба здати аналіз крові."],
+["Devo essere a digiuno?","Треба бути натще?"],
+["Ho l'impegnativa del medico.","У мене є направлення від лікаря."],
+["Dove si paga il ticket?","Де оплатити тікет? (доплату за прийом)"],
+["Ecco la mia tessera sanitaria.","Ось моя медична картка."],
+["Vorrei cambiare medico di base.","Я хотіла б змінити сімейного лікаря."],
+["Devo spostare l'appuntamento.","Мені треба перенести запис."],
+["Quanto tempo devo aspettare?","Скільки часу чекати?"],
+["È una cosa grave?","Це щось серйозне?"],
+["Può scrivermi il nome della medicina?","Можете написати мені назву ліків?"],
+["Devo prenderlo prima o dopo i pasti?","Приймати до чи після їжі?"],
+["Ci sono effetti collaterali?","Чи є побічні дії?"],
+["Serve la ricetta per questa medicina?","На ці ліки потрібен рецепт?"],
+["C'è un farmaco generico?","Чи є дешевший аналог?"],
+["Dov'è il pronto soccorso?","Де відділення невідкладної допомоги?"],
+["Chiami un'ambulanza, per favore!","Викличте швидку, будь ласка!"],
+["Mia madre è caduta.","Моя мама впала."],
+["Non respira bene.","Він або вона погано дихає."]]],
+["🏫","Школа",[
+["Mio figlio oggi è assente perché è malato.","Мій син сьогодні відсутній, бо захворів."],
+["Vorrei parlare con la maestra.","Я хотіла б поговорити з учителькою."],
+["A che ora finiscono le lezioni?","О котрій закінчуються уроки?"],
+["Quali compiti deve fare?","Яке домашнє завдання йому зробити?"],
+["Posso venire a prenderlo prima?","Можна забрати його раніше?"],
+["Come si fa l'iscrizione alla mensa?","Як записатися на шкільне харчування?"],
+["Ecco l'autorizzazione firmata per la gita.","Ось підписаний дозвіл на екскурсію."],
+["Domani mia figlia entra più tardi.","Завтра моя донька прийде пізніше."],
+["Mio figlio non parla ancora bene l'italiano.","Мій син ще не дуже добре говорить італійською."],
+["C'è un corso di italiano per bambini stranieri?","Чи є курс італійської для дітей-іноземців?"]]],
+["🏛","Comune",[
+["Vorrei fare la carta d'identità.","Я хотіла б оформити посвідчення особи."],
+["Mi serve un certificato di residenza.","Мені потрібна довідка про місце проживання."],
+["Ho bisogno di un appuntamento.","Мені потрібен запис на прийом."],
+["Quali documenti devo portare?","Які документи мені принести?"],
+["Dove devo firmare?","Де мені підписати?"],
+["Quanto costa?","Скільки це коштує?"],
+["Può ripetere più lentamente, per favore?","Повторіть, будь ласка, повільніше."],
+["A che ora apre lo sportello?","О котрій відчиняється віконце?"],
+["Devo cambiare la residenza.","Мені треба змінити місце реєстрації."],
+["Mi può aiutare a compilare il modulo?","Можете допомогти мені заповнити бланк?"]]],
+["🛂","Questura",[
+["Devo rinnovare il permesso di soggiorno.","Мені треба продовжити дозвіл на проживання."],
+["Sono venuta per le impronte digitali.","Я прийшла здати відбитки пальців. (ч. venuto)"],
+["Quando sarà pronto il permesso?","Коли буде готовий дозвіл?"],
+["Ho la ricevuta delle Poste.","У мене є квитанція з пошти."],
+["Manca qualche documento?","Бракує якогось документа?"],
+["Ho la protezione temporanea.","У мене тимчасовий захист."],
+["Ho un appuntamento alle nove.","У мене запис на дев'яту."],
+["Ho portato le fotocopie e le fototessere.","Я принесла копії та фото на документи."],
+["Dove posso ritirare il permesso?","Де можна забрати дозвіл?"],
+["Posso avere un interprete?","Можна мені перекладача?"],
+["Dov'è l'ufficio immigrazione?","Де відділ імміграції?"],
+["È questa la fila per il permesso?","Це черга на дозвіл?"],
+["Chi è l'ultimo della fila?","Хто останній у черзі?"],
+["Devo prendere il numero?","Треба взяти талончик?"],
+["Vorrei chiedere il permesso di soggiorno.","Я хотіла б подати на дозвіл на проживання."],
+["È la prima volta che faccio la domanda.","Я подаю заяву вперше."],
+["Il mio permesso è scaduto.","Термін мого дозволу закінчився."],
+["Il mio permesso scade il mese prossimo.","Мій дозвіл закінчується наступного місяця."],
+["Ho perso il permesso di soggiorno.","Я загубила дозвіл на проживання."],
+["Mi hanno rubato i documenti.","У мене вкрали документи."],
+["Devo fare una denuncia.","Мені треба подати заяву в поліцію."],
+["Ecco il mio passaporto.","Ось мій паспорт."],
+["Il passaporto è scaduto.","Паспорт прострочений."],
+["C'è un errore nel cognome.","У прізвищі помилка."],
+["Questo nome è scritto male.","Це ім'я написано неправильно."],
+["Ho cambiato indirizzo.","Я змінила адресу."],
+["Vivo a casa di un'amica.","Я живу в подруги."],
+["Mio marito è ancora in Ucraina.","Мій чоловік ще в Україні."],
+["Sono qui con i miei figli.","Я тут зі своїми дітьми."],
+["Devo portare anche mio figlio?","Треба привести й сина?"],
+["Quanto costa la marca da bollo?","Скільки коштує гербова марка?"],
+["Dove compro la marca da bollo?","Де купити гербову марку?"],
+["Servono le foto?","Потрібні фотографії?"],
+["Può controllare la mia pratica?","Можете перевірити мою справу?"],
+["A che punto è la mia pratica?","На якому етапі моя справа?"],
+["Posso lavorare con questa ricevuta?","Чи можна працювати з цією квитанцією?"],
+["Posso viaggiare con questo documento?","Чи можна подорожувати з цим документом?"],
+["Può scriverlo su un foglio?","Можете написати це на папері?"],
+["Devo tornare un altro giorno?","Мені прийти іншого дня?"],
+["Grazie per l'aiuto.","Дякую за допомогу."]]],
+["💼","Робота",[
+["Sto cercando lavoro.","Я шукаю роботу."],
+["Ho esperienza come cuoca.","Маю досвід роботи кухаркою. (ч. cuoco)"],
+["Qual è l'orario di lavoro?","Який графік роботи?"],
+["Il contratto è a tempo determinato?","Договір на визначений термін?"],
+["Domani non posso venire perché sono malata.","Завтра не зможу прийти, бо хворію. (ч. malato)"],
+["Quando arriva lo stipendio?","Коли буде зарплата?"],
+["Posso avere un giorno di ferie?","Можна взяти день відпустки?"],
+["Quante ore al giorno devo lavorare?","Скільки годин на день треба працювати?"],
+["Quanto è la paga all'ora?","Яка оплата за годину?"],
+["Vorrei un contratto regolare.","Я хотіла б офіційний договір."],
+["Ho visto il vostro annuncio.","Я бачила ваше оголошення."],
+["Cercate ancora personale?","Ви ще шукаєте працівників?"],
+["Posso lasciare il curriculum?","Можна залишити резюме?"],
+["Posso cominciare subito.","Можу почати одразу."],
+["Posso fare un giorno di prova?","Можна попрацювати один день на пробу?"],
+["La prova è pagata?","Пробний день оплачується?"],
+["Cerco un lavoro part-time.","Шукаю роботу на неповний день."],
+["Posso lavorare solo la mattina.","Можу працювати лише зранку."],
+["Posso lavorare anche il sabato.","Можу працювати і в суботу."],
+["Ho lavorato come badante.","Я працювала доглядальницею."],
+["Ho già assistito una persona anziana.","Я вже доглядала літню людину."],
+["Ho la patente.","У мене є водійські права."],
+["Non ho la macchina.","У мене немає машини."],
+["Vitto e alloggio sono inclusi?","Харчування і житло включені?"],
+["Qual è il mio giorno libero?","Який у мене вихідний?"],
+["A che ora comincio?","О котрій я починаю?"],
+["A che ora finisco?","О котрій я закінчую?"],
+["Chi è il responsabile?","Хто відповідальний?"],
+["Può farmi vedere come si fa?","Можете показати, як це робити?"],
+["Ho finito. Cosa faccio adesso?","Я закінчила. Що робити тепер?"],
+["Dove sono i guanti?","Де рукавички?"],
+["Mi sono fatta male sul lavoro.","Я травмувалася на роботі. (ч. fatto)"],
+["Sono in ritardo, arrivo tra dieci minuti.","Я запізнююся, буду через десять хвилин."],
+["Posso uscire un'ora prima?","Можна піти на годину раніше?"],
+["Non ho ricevuto la busta paga.","Я не отримала розрахунковий лист."],
+["Mancano delle ore in busta paga.","У розрахунковому листі бракує годин."],
+["Gli straordinari sono pagati?","Понаднормові оплачуються?"],
+["Posso leggere il contratto a casa?","Можна прочитати договір удома?"],
+["Vorrei una copia del contratto.","Я хотіла б копію договору."],
+["Vorrei dare le dimissioni.","Я хотіла б звільнитися."]]],
+["🏠","Житло",[
+["Cerco un appartamento in affitto.","Шукаю квартиру в оренду."],
+["Quanto è l'affitto al mese?","Скільки коштує оренда на місяць?"],
+["Le spese condominiali sono incluse?","Витрати на утримання будинку включені?"],
+["Quanto è la caparra?","Яка застава?"],
+["Il riscaldamento non funziona.","Опалення не працює."],
+["C'è una perdita d'acqua in bagno.","У ванній протікає вода."],
+["Quando può venire il tecnico?","Коли може прийти майстер?"],
+["Posso vedere l'appartamento?","Можна подивитися квартиру?"],
+["L'appartamento è arredato?","Квартира з меблями?"],
+["Da quando è libero l'appartamento?","З якого часу вільна квартира?"],
+["Chiamo per l'annuncio della casa.","Я телефоную щодо оголошення про квартиру."],
+["L'appartamento è ancora disponibile?","Квартира ще вільна?"],
+["Quante stanze ci sono?","Скільки кімнат?"],
+["A che piano è?","На якому це поверсі?"],
+["C'è l'ascensore?","Чи є ліфт?"],
+["C'è il balcone?","Чи є балкон?"],
+["C'è la lavatrice?","Чи є пральна машина?"],
+["Il riscaldamento è autonomo?","Опалення автономне?"],
+["Quanto si spende per le bollette?","Скільки виходить за комунальні?"],
+["Cerco una stanza per una persona.","Шукаю кімнату на одну людину."],
+["Siamo in tre: io e due figli.","Нас троє: я і двоє дітей."],
+["Posso tenere un gatto?","Можна тримати кота?"],
+["Il contratto è registrato?","Договір зареєстрований?"],
+["Quanto dura il contratto?","На скільки часу договір?"],
+["Posso prendere la residenza qui?","Можна тут оформити місце проживання?"],
+["Quanti mesi di caparra?","За скільки місяців застава?"],
+["Quando mi restituisce la caparra?","Коли ви повернете мені заставу?"],
+["Come devo pagare l'affitto?","Як мені платити за оренду?"],
+["Può darmi la ricevuta?","Можете дати мені квитанцію?"],
+["Posso pagare la settimana prossima?","Можна заплатити наступного тижня?"],
+["Non c'è acqua calda.","Немає гарячої води."],
+["È andata via la luce.","Зникло світло."],
+["La porta non si chiude.","Двері не зачиняються."],
+["Ho perso le chiavi.","Я загубила ключі."],
+["Il lavandino è intasato.","Раковина забилася."],
+["C'è la muffa sul muro.","На стіні пліснява."],
+["I vicini fanno rumore di notte.","Сусіди шумлять уночі."],
+["Dove si butta la spazzatura?","Де викидати сміття?"],
+["Quando passa la raccolta della carta?","Коли забирають папір?"],
+["Vorrei lasciare l'appartamento a giugno.","Я хотіла б з'їхати в червні."]]],
+["🛒","Магазин, пошта, банк",[
+["Posso pagare con la carta?","Можна оплатити карткою?"],
+["Vorrei restituire questo prodotto.","Я хотіла б повернути цей товар."],
+["Ha lo scontrino?","У вас є чек?"],
+["Vorrei aprire un conto corrente.","Я хотіла б відкрити рахунок."],
+["Vorrei spedire un pacco in Ucraina.","Я хотіла б надіслати посилку в Україну."],
+["Dove posso pagare questa bolletta?","Де можна оплатити цей рахунок?"],
+["Quanto viene in tutto?","Скільки виходить разом?"],
+["Posso provarlo?","Можна приміряти?"],
+["Avete una taglia più grande?","У вас є більший розмір?"],
+["Mi può dare un sacchetto?","Можете дати мені пакет?"]]],
+["🚆","Транспорт",[
+["Un biglietto per Milano, per favore.","Один квиток до Мілана, будь ласка."],
+["Da quale binario parte il treno?","З якої колії відправляється поїзд?"],
+["A che ora parte il prossimo autobus?","О котрій наступний автобус?"],
+["Devo cambiare?","Мені треба робити пересадку?"],
+["Dove si timbra il biglietto?","Де прокомпостувати квиток?"],
+["Questo autobus va in centro?","Цей автобус їде в центр?"],
+["Dov'è la fermata più vicina?","Де найближча зупинка?"],
+["A che fermata devo scendere?","На якій зупинці мені виходити?"],
+["Il treno è in ritardo?","Поїзд запізнюється?"],
+["Vorrei un biglietto di andata e ritorno.","Я хотіла б квиток туди й назад."]]],
+["💬","Щодня",[
+["Piacere, mi chiamo Olga.","Приємно, мене звати Ольга."],
+["Vivo in Italia da due anni.","Я живу в Італії два роки."],
+["Scusi, non ho capito.","Вибачте, я не зрозуміла. (ч. так само: capito)"],
+["Come si dice «дякую» in italiano?","Як сказати «дякую» італійською?"],
+["Può scriverlo, per favore?","Можете це написати, будь ласка?"],
+["Grazie mille, molto gentile.","Дуже дякую, ви дуже люб'язні."],
+["Sto imparando l'italiano.","Я вчу італійську."],
+["Che cosa significa questa parola?","Що означає це слово?"],
+["Dov'è il bagno, per favore?","Скажіть, будь ласка, де туалет?"],
+["Va bene, ci vediamo domani.","Добре, побачимося завтра."]]]];
+
+/* Транскрипція до фраз: слово → як читати. Велика літера = наголос. Виправлене тут зміниться всюди. */
+/* Слова з уроків книги */
+const PRB={"vorrei":"воррЕй","prenotare":"пренотАре","una":"Уна","ho":"о","la":"ла","febbre":"фЕббре","da":"да","due":"дУе","mi":"мі","fa":"фа","male":"мАле","gola":"ґОла","qui":"кві","sono":"сОно","bisogno":"бізОньо","di":"ді","ricetta":"річЕтта","al":"аль","giorno":"джОрно","devo":"дЕво","può":"пуО","il":"іль","per":"пер","mio":"мІо","figlio":"фІльо","oggi":"Одджі","è":"е","perché":"перкЕ","parlare":"парлАре","con":"кон","maestra":"маЕстра","a":"а","che":"ке","ora":"Ора","le":"ле","compiti":"кОмпіті","posso":"пОссо","prima":"прІма","come":"кОме","si":"сі","ecco":"Екко","carta":"кАрта","d’identità":"д’ ідентітА","un":"ун","residenza":"резідЕнца","appuntamento":"аппунтамЕнто","dove":"дОве","quanto":"квАнто","costa":"кОста","ripetere":"ріпЕтере","più":"пью","favore":"фавОре","permesso":"пермЕссо","soggiorno":"содджОрно","quando":"квАндо","pronto":"прОнто","ricevuta":"річевУта","documento":"докумЕнто","sto":"сто","lavoro":"лавОро","esperienza":"есперьЄнца","cuoca":"куОка","l’orario":"л’ орАрьо","contratto":"контрАтто","tempo":"тЕмпо","domani":"домАні","non":"нон","arriva":"аррІва","lo":"ло","stipendio":"стіпЕндьо","cerco":"чЕрко","appartamento":"аппартамЕнто","in":"ін","l’affitto":"л’ аффІтто","c’è":"че","d’acqua":"д’ Акква","bagno":"бАньо","pagare":"паґАре","questo":"квЕсто","ha":"а","conto":"кОнто","pacco":"пАкко","ucraina":"украЇна","biglietto":"більЄтто","quale":"квАле","binario":"бінАрьо","parte":"пАрте","treno":"трЕно","piacere":"пьячЕре","chiamo":"кьЯмо","olga":"Ольга","italia":"ітАлья","anni":"Анні","scusi":"скУзі","capito":"капІто","italiano":"італьЯно","grazie":"ґрАцьє","mille":"мІлле","molto":"мОльто","mia":"мІа","figlia":"фІлья","tardi":"тАрді","ancora":"анкОра","bene":"бЕне","l’italiano":"л’ італьЯно","sportello":"спортЕлло","aiutare":"айутАре","modulo":"мОдуло","alle":"Алле","nove":"нОве","e":"е","ore":"Оре","lavorare":"лаворАре","l’appartamento":"л’ аппартамЕнто","libero":"лІберо","tutto":"тУтто","grande":"ґрАнде","sacchetto":"саккЕтто","va":"ва","dov’è":"довЕ","fermata":"фермАта","ritardo":"рітАрдо","cosa":"кОза","ci":"чі","testa":"тЕста","schiena":"скьЄна","settimana":"сеттімАна","del":"дель","medico":"мЕдіко","tessera":"тЕссера","sanitaria":"санітАрья","l’appuntamento":"л’ аппунтамЕнто","o":"о","dopo":"дОпо","i":"і","madre":"мАдре","casa":"кАза","posta":"пОста","ma":"ма","lei":"лей","dieci":"дьЄчі","numero":"нУмеро","buongiorno":"буонджОрно","sette":"сЕтте","giovedì":"джоведІ","sei":"сей","chi":"кі","io":"Іо","scrive":"скрІве","uno":"Уно","tre":"тре","farmacia":"фармачІя","l’ufficio":"л’ уффІчо","domanda":"домАнда","passaporto":"пассапОрто","marito":"марІто","altro":"Альтро","curriculum":"куррІкулум","subito":"сУбіто","solo":"сОло","mattina":"маттІна","sabato":"сАбато","lavorato":"лаворАто","badante":"бадАнте","adesso":"адЕссо","tra":"тра","minuti":"мінУті","leggere":"лЕдджере","copia":"кОпья","disponibile":"діспонІбіле","piano":"пьЯно","stanza":"стАнца","quanti":"квАнті","porta":"пОрта","chiavi":"кьЯві","fanno":"фАнно","notte":"нОтте","otto":"Отто","gente":"джЕнте","preoccupata":"преоккупАта","no":"но","vicino":"вічІно","stazione":"стацьОне","venti":"вЕнті","po’":"по","certo":"чЕрто","sera":"сЕра","stanca":"стАнка","contenta":"контЕнта","terzo":"тЕрцо","cucina":"кучІна","piccola":"пІккола","euro":"Еуро"};
+/* Нові слова: перевірити вимову */
+const PRN={"visita":"вІзіта","giorni":"джОрні","allergica":"аллЕрджіка","alla":"Алла","penicillina":"пенічіллІна","quante":"квАнте","volte":"вОльте","prenderlo":"прЕндерло","fare":"фАре","certificato":"чертіфікАто","malattia":"малаттІа","avete":"авЕте","qualcosa":"квалькОза","raffreddore":"раффреддОре","assente":"ассЕнте","malato":"малАто","finiscono":"фінІсконо","lezioni":"лецьОні","quali":"квАлі","deve":"дЕве","venire":"венІре","l’iscrizione":"л’ іскріцьОне","mensa":"мЕнса","l’autorizzazione":"л’ ауторіддзацьОне","firmata":"фірмАта","gita":"джІта","serve":"сЕрве","documenti":"докумЕнті","portare":"портАре","firmare":"фірмАре","lentamente":"лентамЕнте","rinnovare":"рінновАре","venuta":"венУта","impronte":"імпрОнте","digitali":"діджітАлі","sarà":"сарА","delle":"дЕлле","poste":"пОсте","manca":"мАнка","qualche":"квАльке","protezione":"протецьОне","temporanea":"темпорАнеа","cercando":"черкАндо","qual":"квАль","determinato":"детермінАто","malata":"малАта","avere":"авЕре","ferie":"фЕрьє","affitto":"аффІтто","mese":"мЕзе","spese":"спЕзе","condominiali":"кондоміньЯлі","incluse":"інклУзе","caparra":"капАрра","riscaldamento":"ріскальдамЕнто","funziona":"фунцьОна","perdita":"пЕрдіта","tecnico":"тЕкніко","restituire":"рестітуІре","prodotto":"продОтто","scontrino":"сконтрІно","aprire":"апрІре","corrente":"коррЕнте","spedire":"спедІре","questa":"квЕста","bolletta":"боллЕтта","milano":"мілАно","prossimo":"прОссімо","autobus":"Аутобус","cambiare":"камбьЯре","timbra":"тІмбра","vivo":"вІво","dice":"дІче","scriverlo":"скрІверло","gentile":"джентІле","pronti":"прОнті","gli":"льі","esiti":"Езіті","degli":"дЕльі","esami":"езАмі","entra":"Ентра","parla":"пАрла","corso":"кОрсо","bambini":"бамбІні","stranieri":"страньЄрі","apre":"Апре","compilare":"компілАре","portato":"портАто","fotocopie":"фотокОпьє","fototessere":"фототЕссере","ritirare":"рітірАре","interprete":"інтЕрпрете","paga":"пАґа","all’ora":"алл’ Ора","regolare":"реґолАре","vedere":"ведЕре","arredato":"арредАто","viene":"вьЄне","provarlo":"провАрло","taglia":"тАлья","dare":"дАре","centro":"чЕнтро","vicina":"вічІна","scendere":"шЕндере","andata":"андАта","ritorno":"рітОрно","imparando":"імпарАндо","significa":"сіньіфІка","parola":"парОла","vediamo":"ведьЯмо","mal":"маль","pancia":"пАнча","nausea":"нАузеа","tosse":"тОссе","gira":"джІра","pressione":"прессьОне","alta":"Альта","diabete":"дьябЕте","dormo":"дОрмо","sento":"сЕнто","debole":"дЕболе","incinta":"інчІнта","prendo":"прЕндо","medicina":"медічІна","ogni":"Оньі","sangue":"сАнґуе","essere":"Ессере","digiuno":"діджУно","l’impegnativa":"л’ імпеньятІва","ticket":"тІкет","base":"бАзе","spostare":"спостАре","aspettare":"аспеттАре","grave":"ґрАве","scrivermi":"скрІвермі","nome":"нОме","della":"дЕлла","pasti":"пАсті","effetti":"еффЕтті","collaterali":"коллатерАлі","farmaco":"фАрмако","generico":"дженЕріко","soccorso":"соккОрсо","chiami":"кьЯмі","un’ambulanza":"ун’ амбулАнца","caduta":"кадУта","respira":"респІра","oksana":"Оксана","torna":"тОрна","trova":"трОва","foglietto":"фольЄтто","nella":"нЕлла","cassetta":"кассЕтта","postino":"постІно","passato":"пассАто","era":"Ера","sul":"суль","scritto":"скрІтто","prende":"прЕнде","aspetta":"аспЕтта","borsa":"бОрса","l’impiegata":"л’ імпьєґАта","sorride":"соррІде","nessun":"нессУн","problema":"проблЕма","siamo":"сьЯмо","aperti":"апЕрті","fino":"фІно","halyna":"Галина","telefona":"телЕфона","prenota":"пренОта","sala":"сАла","d’attesa":"д’ аттЕза","persone":"персОне","l’ultimo":"л’ Ультімо","chiede":"кьЄде","risponde":"ріспОнде","signore":"сіньОре","mezz’ora":"меддз’ Ора","nello":"нЕлло","studio":"стУдьо","respiri":"респІрі","profondamente":"профондамЕнте","dottore":"доттОре","sciroppo":"шірОппо","mostra":"мОстра","dal":"даль","immigrazione":"імміграцьОне","fila":"фІла","prendere":"прЕндере","chiedere":"кьЄдере","volta":"вОльта","faccio":"фАччо","scaduto":"скадУто","scade":"скАде","perso":"пЕрсо","hanno":"Анно","rubato":"рубАто","denuncia":"денУнча","errore":"еррОре","nel":"нель","cognome":"коньОме","cambiato":"камбьЯто","indirizzo":"індірІццо","un’amica":"ун’ амІка","miei":"мьЄй","figli":"фІльі","anche":"Анке","marca":"мАрка","bollo":"бОлло","compro":"кОмпро","servono":"сЕрвоно","foto":"фОто","controllare":"контроллАре","pratica":"прАтіка","punto":"пУнто","viaggiare":"вьядджАре","su":"су","foglio":"фОльо","tornare":"торнАре","l’aiuto":"л’ айУто","visto":"вІсто","vostro":"вОстро","annuncio":"аннУнчо","cercate":"черкАте","personale":"персонАле","lasciare":"лашАре","cominciare":"комінчАре","prova":"прОва","pagata":"паґАта","parttime":"парт-тАйм","già":"джа","assistito":"ассістІто","persona":"персОна","anziana":"анцьЯна","patente":"патЕнте","macchina":"мАккіна","vitto":"вІтто","alloggio":"аллОдджо","inclusi":"інклУзі","comincio":"комІнчо","finisco":"фінІско","responsabile":"респонсАбіле","farmi":"фАрмі","finito":"фінІто","guanti":"ґуАнті","fatta":"фАтта","arrivo":"аррІво","uscire":"ушІре","un’ora":"ун’ Ора","ricevuto":"річевУто","busta":"бУста","mancano":"мАнкано","straordinari":"страордінАрі","pagati":"паґАті","dimissioni":"діміссьОні","l’annuncio":"л’ аннУнчо","stanze":"стАнце","l’ascensore":"л’ ашенсОре","balcone":"балькОне","lavatrice":"лаватрІче","autonomo":"аутОномо","spende":"спЕнде","bollette":"боллЕтте","tenere":"тенЕре","gatto":"ґАтто","registrato":"реджістрАто","dura":"дУра","mesi":"мЕзі","restituisce":"рестітуІше","darmi":"дАрмі","prossima":"прОссіма","acqua":"Акква","calda":"кАльда","via":"вІа","luce":"лУче","chiude":"кьЮде","lavandino":"лавандІно","intasato":"інтазАто","muffa":"мУффа","muro":"мУро","vicini":"вічІні","rumore":"румОре","butta":"бУтта","spazzatura":"спаццатУра","passa":"пАсса","raccolta":"раккОльта","giugno":"джУньо","questura":"квестУра","iryna":"Ірина","mezza":"мЕддза","molta":"мОльта","allo":"Алло","l’impiegato":"л’ імпьєґАто","controlla":"контрОлла","fototessera":"фототЕссера","signora":"сіньОра","macchinetta":"маккінЕтта","corre":"кОрре","perfetto":"перфЕтто","posto":"пОсто","primo":"прІмо","natalia":"Наталія","comincia":"комІнча","ristorante":"рісторАнте","nervosa":"нервОза","capisce":"капІше","cuoco":"куОко","veloce":"велОче","prendi":"прЕнді","pentola":"пЕнтола","padella":"падЕлла","ride":"рІде","quella":"квЕлла","impariamo":"імпарьЯмо","tutti":"тУтті","imparato":"імпарАто","parole":"парОле","nuove":"нуОве","nuova":"нуОва","svitlana":"Світлана","cerca":"чЕрка","vede":"вЕде","cinquecento":"чінкуечЕнто","proprietario":"пропрьєтАрьо","facciamo":"фаччАмо","regola":"рЕґола","legge":"лЕддже"};
+/* Історії: t назва, u переклад назви, s речення [італійською, українською], g слова історії, q запитання (перша відповідь правильна) */
+const ST=[{"t":"Il pacco","u":"Посилка","e":"📦","d":"Оксана йде на пошту й дещо забуває",
+"s":[["Oksana torna a casa e trova un foglietto nella cassetta della posta.","Оксана повертається додому й знаходить папірець у поштовій скриньці."],["Il postino è passato, ma lei era al lavoro.","Листоноша приходив, але вона була на роботі."],["Sul foglietto c'è scritto: «Può ritirare il pacco domani, dopo le dieci».","На папірці написано: «Ви можете забрати посилку завтра, після десятої»."],["Il giorno dopo Oksana va alla posta.","Наступного дня Оксана йде на пошту."],["Prende il numero e aspetta.","Вона бере талончик і чекає."],["— Buongiorno, devo ritirare un pacco.","— Добрий день, мені треба забрати посилку."],["— Ha un documento?","— У вас є документ?"],["Oksana apre la borsa. Il documento è a casa!","Оксана відкриває сумку. Документ удома!"],["L'impiegata sorride: — Nessun problema. Siamo aperti fino alle sette.","Працівниця усміхається: — Нічого страшного. Ми працюємо до сьомої."]],
+"g":{"oksana":"Оксана (ім’я)","torna":"повертається","a":"до / у","casa":"дім","e":"і","trova":"знаходить","un":"один, якийсь","foglietto":"папірець","nella":"у (in + la)","cassetta":"скринька","della":"(чого?) від di + la","posta":"пошта","il":"артикль чоловічого роду","postino":"листоноша","è":"є; у минулому часі не перекладаємо","passato":"проходив, приходив","ma":"але","lei":"вона","era":"була","al":"на, до (a + il)","lavoro":"робота","sul":"на (su + il)","c’è":"є","scritto":"написано","può":"можете (Ви)","ritirare":"забрати","pacco":"посилка","domani":"завтра","dopo":"після; наступний","le":"артикль множини","dieci":"десять","giorno":"день","va":"іде","alla":"до (a + la)","prende":"бере","numero":"номер, талончик","aspetta":"чекає","buongiorno":"добрий день","devo":"мені треба, я мушу","ha":"маєте (Ви)","documento":"документ","apre":"відкриває","la":"артикль жіночого роду","borsa":"сумка","l’impiegata":"працівниця","sorride":"усміхається","nessun":"жодний","problema":"проблема","siamo":"ми є","aperti":"відчинені","fino":"аж до","alle":"о, до (котрої)","sette":"сім"},
+"q":[["Де була Оксана, коли приходив листоноша?",["На роботі","Удома","На пошті"]],["Що вона забула вдома?",["Документ","Талончик","Сумку"]],["До котрої працює пошта?",["До сьомої","До десятої","До шостої"]]]},
+{"t":"Dal medico","u":"У лікаря","e":"🩺","d":"Галина тиждень кашляє й записується на прийом",
+"s":[["Halyna ha la tosse da una settimana.","Галина кашляє вже тиждень."],["Telefona al medico e prenota una visita per giovedì.","Вона телефонує лікареві й записується на четвер."],["Nella sala d'attesa ci sono sei persone.","У залі очікування шестеро людей."],["— Chi è l'ultimo? — chiede Halyna. — Sono io — risponde un signore.","— Хто останній? — питає Галина. — Я, — відповідає пан."],["Dopo mezz'ora Halyna entra nello studio.","Через пів години Галина заходить до кабінету."],["— Respiri profondamente. Da quanto tempo ha la tosse?","— Дихайте глибоко. Як давно у вас кашель?"],["— Da una settimana, dottore, ma non ho la febbre.","— Тиждень, лікарю, але температури немає."],["Il medico scrive la ricetta: uno sciroppo, tre volte al giorno.","Лікар виписує рецепт: сироп, тричі на день."],["In farmacia Halyna mostra la tessera sanitaria e torna a casa con lo sciroppo.","В аптеці Галина показує медичну картку й повертається додому із сиропом."]],
+"g":{"halyna":"Галина (ім’я)","ha":"має; маєте (Ви)","la":"артикль жіночого роду","tosse":"кашель","da":"від, уже (скільки часу)","una":"одна, якась","settimana":"тиждень","telefona":"телефонує","al":"до, на (a + il)","medico":"лікар","e":"і","prenota":"записується, бронює","visita":"прийом, огляд","per":"на, для","giovedì":"четвер","nella":"у (in + la)","sala":"зал","d’attesa":"очікування","ci":"тут, там","sono":"є (вони); я є","sei":"шість","persone":"люди","chi":"хто","è":"є","l’ultimo":"останній","chiede":"питає","io":"я","risponde":"відповідає","un":"один, якийсь","signore":"пан","dopo":"після, через","mezz’ora":"пів години","entra":"заходить","nello":"у (in + lo)","studio":"кабінет лікаря","respiri":"дихайте (Ви)","profondamente":"глибоко","quanto":"скільки","tempo":"час","dottore":"лікарю (звертання)","ma":"але","non":"не","ho":"я маю","febbre":"температура","il":"артикль чоловічого роду","scrive":"пише","ricetta":"рецепт","uno":"один, якийсь","sciroppo":"сироп","tre":"три","volte":"рази","giorno":"день","in":"в, у","farmacia":"аптека","mostra":"показує","tessera":"картка","sanitaria":"медична","torna":"повертається","a":"до, у","casa":"дім","con":"з, із","lo":"артикль чоловічого роду"},
+"q":[["Скільки часу Галина кашляє?",["Тиждень","Два дні","Місяць"]],["Чи має вона температуру?",["Ні","Так, високу","Так, невелику"]],["Скільки разів на день пити сироп?",["Тричі","Двічі","Один раз"]]]},
+{"t":"In Questura","u":"У Questura","e":"🛂","d":"Ірині бракує одного документа",
+"s":[["Iryna ha un appuntamento in Questura alle nove.","Ірина має запис у Questura на дев'яту."],["Arriva alle otto e mezza, ma c'è già molta gente.","Вона приходить о пів на дев'яту, але там уже багато людей."],["Allo sportello l'impiegato controlla i documenti.","Біля віконця працівник перевіряє документи."],["— Manca una fototessera, signora.","— Бракує одного фото, пані."],["Iryna è preoccupata: — Devo tornare un altro giorno?","Ірина хвилюється: — Мені прийти іншого дня?"],["— No, c'è una macchinetta vicino alla stazione.","— Ні, біля вокзалу є фотоавтомат."],["Iryna corre, fa le foto e torna dopo venti minuti.","Ірина біжить, робить фото й повертається через двадцять хвилин."],["— Perfetto, adesso è tutto a posto. Ecco la ricevuta.","— Чудово, тепер усе гаразд. Ось квитанція."]],
+"g":{"iryna":"Ірина (ім’я)","ha":"має","un":"один, якийсь","appuntamento":"запис, зустріч","in":"в, у","questura":"квестура, управління поліції","alle":"о, на (котру)","nove":"дев’ять","arriva":"приходить","otto":"вісім","e":"і","mezza":"половина","ma":"але","c’è":"є","già":"уже","molta":"багато","gente":"люди","allo":"біля, до (a + lo)","sportello":"віконце","l’impiegato":"працівник","controlla":"перевіряє","i":"артикль множини","documenti":"документи","manca":"бракує","una":"одна, якась","fototessera":"фото на документи","signora":"пані","è":"є","preoccupata":"стурбована","devo":"мені треба, я мушу","tornare":"повернутися","altro":"інший","giorno":"день","no":"ні","macchinetta":"автомат","vicino":"близько, біля","alla":"до (a + la)","stazione":"вокзал","corre":"біжить","fa":"робить","le":"артикль множини","foto":"фотографії","torna":"повертається","dopo":"після, через","venti":"двадцять","minuti":"хвилини","perfetto":"чудово","adesso":"тепер","tutto":"усе","a":"до, у","posto":"місце (a posto ","ecco":"ось","la":"артикль жіночого роду","ricevuta":"квитанція"},
+"q":[["На котру в Ірини запис?",["На дев'яту","На восьму","На десяту"]],["Чого бракувало?",["Фото","Паспорта","Квитанції"]],["Де фотоавтомат?",["Біля вокзалу","Біля пошти","У Questura"]]]},
+{"t":"Il primo giorno di lavoro","u":"Перший робочий день","e":"👩‍🍳","d":"Наталія плутає каструлю зі сковорідкою",
+"s":[["Oggi Natalia comincia a lavorare in un ristorante.","Сьогодні Наталія починає працювати в ресторані."],["È un po' nervosa, perché non capisce tutto.","Вона трохи хвилюється, бо не все розуміє."],["Il cuoco parla veloce: — Prendi la pentola grande!","Кухар говорить швидко: — Візьми велику каструлю!"],["Natalia prende una padella.","Наталія бере сковорідку."],["Il cuoco ride: — No, quella è la padella. La pentola è questa.","Кухар сміється: — Ні, то сковорідка. Каструля ось ця."],["— Scusi, può parlare più piano?","— Перепрошую, можете говорити повільніше?"],["— Certo! Qui impariamo tutti.","— Звісно! Тут ми всі вчимося."],["La sera Natalia è stanca, ma contenta.","Увечері Наталія втомлена, але задоволена."],["Ha imparato dieci parole nuove.","Вона вивчила десять нових слів."]],
+"g":{"oggi":"сьогодні","natalia":"Наталія (ім’я)","comincia":"починає","a":"до, у","lavorare":"працювати","in":"в, у","un":"один, якийсь (un po’ ","ristorante":"ресторан","è":"є","po’":"трохи","nervosa":"знервована","perché":"бо, тому що","non":"не","capisce":"розуміє","tutto":"усе","il":"артикль чоловічого роду","cuoco":"кухар","parla":"говорить","veloce":"швидко","prendi":"візьми","la":"артикль жіночого роду","pentola":"каструля","grande":"велика","prende":"бере","una":"одна, якась","padella":"сковорідка","ride":"сміється","no":"ні","quella":"та","questa":"ця","scusi":"перепрошую","può":"можете (Ви)","parlare":"говорити","più":"більше, більш","piano":"повільно, тихо","certo":"звісно","qui":"тут","impariamo":"ми вчимося","tutti":"усі","sera":"вечір","stanca":"втомлена","ma":"але","contenta":"задоволена","ha":"має; у минулому часі не перекладаємо","imparato":"вивчила","dieci":"десять","parole":"слова","nuove":"нові"},
+"q":[["Де починає працювати Наталія?",["У ресторані","У магазині","У готелі"]],["Що вона взяла замість каструлі?",["Сковорідку","Тарілку","Ніж"]],["Скільки нових слів вона вивчила?",["Десять","П'ять","Двадцять"]]]},
+{"t":"La casa nuova","u":"Нова квартира","e":"🏠","d":"Світлана шукає житло й читає договір",
+"s":[["Svitlana cerca casa da due mesi.","Світлана шукає житло вже два місяці."],["Oggi vede un appartamento al terzo piano.","Сьогодні вона дивиться квартиру на третьому поверсі (по-нашому це четвертий)."],["La cucina è piccola, ma il balcone è grande e c'è molta luce.","Кухня маленька, але балкон великий і багато світла."],["— Quanto è l'affitto? — chiede Svitlana.","— Скільки коштує оренда? — питає Світлана."],["— Cinquecento euro al mese, più le spese — risponde il proprietario.","— П'ятсот євро на місяць плюс витрати на будинок, — відповідає власник."],["— Il contratto è registrato?","— Договір зареєстрований?"],["— Certo, signora. Facciamo tutto in regola.","— Звісно, пані. Робимо все за правилами."],["Svitlana legge bene il contratto prima di firmare.","Світлана уважно читає договір, перш ніж підписати."],["Dopo una settimana ha le chiavi della casa nuova.","Через тиждень у неї вже є ключі від нової квартири."]],
+"g":{"svitlana":"Світлана (ім’я)","cerca":"шукає","casa":"дім, житло","da":"від, уже (скільки часу)","due":"два","mesi":"місяці","oggi":"сьогодні","vede":"бачить, дивиться","un":"один, якийсь","appartamento":"квартира","al":"на, у (a + il)","terzo":"третій","piano":"поверх. Перший в Італії називають piano terra, тому terzo piano — це наш четвертий","la":"артикль жіночого роду","cucina":"кухня","è":"є","piccola":"маленька","ma":"але","il":"артикль чоловічого роду","balcone":"балкон","grande":"великий","e":"і","c’è":"є","molta":"багато","luce":"світло","quanto":"скільки","l’affitto":"оренда","chiede":"питає","cinquecento":"п’ятсот","euro":"євро","mese":"місяць","più":"плюс, більше","le":"артикль множини","spese":"витрати","risponde":"відповідає","proprietario":"власник","contratto":"договір","registrato":"зареєстрований","certo":"звісно","signora":"пані","facciamo":"робимо","tutto":"усе","in":"в, у","regola":"правило (in regola ","legge":"читає","bene":"добре","prima":"перед, спершу","di":"прийменник (кого? чого?)","firmare":"підписати","dopo":"після, через","una":"одна, якась","settimana":"тиждень","ha":"має","chiavi":"ключі","della":"(чого?) від di + la","nuova":"нова"},
+"q":[["Скільки Світлана шукає житло?",["Два місяці","Тиждень","Рік"]],["Що в квартирі велике?",["Балкон","Кухня","Ванна"]],["Що вона робить перед підписом?",["Уважно читає договір","Платить пів року","Телефонує подрузі"]]]}];
+const MIS=[
+["Артиклі","Ho febbre","Ho la febbre","Про температуру італійці кажуть з артиклем: avere la febbre."],
+["Артиклі","Il mio figlio","Mio figlio","Перед mio/mia + один родич в однині артикль не ставлять. Але: i miei figli."],
+["Артиклі","per sua disponibilità","per la sua disponibilità","Перед присвійними (mio, suo…) з предметами потрібен артикль."],
+["Артиклі","Mi piace pizza","Mi piace la pizza","Коли говоримо про річ загалом, ставимо артикль."],
+["Прийменники","Vado a dottore","Vado dal dottore","До людини йдемо з da: dal medico, dalla parrucchiera."],
+["Прийменники","Vado in Milano","Vado a Milano","З містами вживаємо a: a Roma, a Torino."],
+["Прийменники","Abito a Italia","Abito in Italia","З країнами вживаємо in: in Italia, in Ucraina."],
+["Прийменники","Aspetto per l'autobus","Aspetto l'autobus","Aspettare вживаємо без прийменника (не калькуємо «чекати на»)."],
+["Прийменники","Ho bisogno un medico","Ho bisogno di un medico","Avere bisogno завжди з di."],
+["Прийменники","Dipende di te","Dipende da te","Dipendere вживаємо з da."],
+["Прийменники","Sono in Italia per due anni","Sono in Italia da due anni","Da вживаємо для того, що триває досі: «уже два роки»."],
+["Дієслова","Ho andato","Sono andata","Дієслова руху (andare, venire, partire) у минулому утворюються з essere. Чоловік: sono andato."],
+["Дієслова","Ho nato in Ucraina","Sono nata in Ucraina","Nascere утворює минулий час з essere. Чоловік: sono nato."],
+["Дієслова","Mi piace i fiori","Mi piacciono i fiori","Якщо подобається кілька речей, кажемо piacciono."],
+["Дієслова","Sono quarant'anni","Ho quarant'anni","Вік кажемо з avere: ho 40 anni."],
+["Дієслова","Sono freddo","Ho freddo","Холодно, голодно, спрага кажемо з avere: ho freddo, ho fame, ho sete."],
+["Дієслова","Ieri vado al lavoro","Ieri sono andata al lavoro","Про вчора кажемо в минулому часі (passato prossimo)."],
+["Дієслова","Devo di lavorare","Devo lavorare","Після dovere, potere, volere одразу йде інфінітив, без di."],
+["Дієслова","Conosco che domani piove","So che domani piove","Sapere: знати факт; conoscere: знати людину чи місце."],
+["Дієслова","Chiedo una domanda","Faccio una domanda","Питання «роблять»: fare una domanda."],
+["Ввічливість","Ciao dottore","Buongiorno dottore","Ciao кажемо тільки друзям і знайомим."],
+["Ввічливість","Puoi aiutarmi?","Può aiutarmi?","До незнайомих звертаємося на Lei (Ви), дієслово в 3-й особі."],
+["Ввічливість","Voglio un caffè","Vorrei un caffè","Vorrei («я б хотіла») звучить ввічливо, voglio звучить різко."],
+["Ввічливість","Grazie, ciao","La ringrazio. Cordiali saluti","Так завершують офіційний лист."],
+["Слова й порядок","La gente sono gentili","La gente è gentile","Gente вживається в однині: la gente è."],
+["Слова й порядок","Molto grazie","Grazie mille","Кажуть grazie mille або molte grazie."],
+["Слова й порядок","Più meglio","Meglio","Meglio вже означає «краще», più не потрібне."],
+["Слова й порядок","Mi chiamo è Olga","Mi chiamo Olga","Mi chiamo вже означає «мене звати», è зайве."],
+["Слова й порядок","Ho fame molto","Ho molta fame","Fame є іменником, тому molta (а не molto) і перед ним."],
+["Слова й порядок","Sono le una","È l'una","Одна година вживається в однині: è l'una."],
+["Слова й порядок","Il problema è risolta","Il problema è risolto","Problema чоловічого роду, хоч і закінчується на -a."],
+["Слова й порядок","I mani","Le mani","Mano жіночого роду: la mano, le mani."],
+["Слова й порядок","Ho niente","Non ho niente","В італійській подвійне заперечення: non… niente."],
+["Слова й порядок","Sempre io bevo caffè","Bevo sempre il caffè","Sempre ставимо після дієслова."]];
+
+const QUIZ=[
+["Ieri Anna e Maria ___ al mercato.",["sono andate","hanno andato","sono andato"],0,"Andare утворює минулий час з essere. Anna e Maria це дві жінки, тому sono andate."],
+["Vivo in Italia ___ tre anni.",["da","per","fra"],0,"Da вживаємо для того, що триває досі."],
+["___ figlio va a scuola.",["Mio","Il mio","La mia"],0,"Mio + один родич вживається без артикля."],
+["Mi ___ molto i libri.",["piacciono","piace","piaccio"],0,"I libri у множині, тому piacciono."],
+["Non trovo ___ chiavi.",["le","i","gli"],0,"Chiavi жіночого роду, множина, тому le."],
+["Abito ___ Torino.",["a","in","da"],0,"З містами вживаємо a."],
+["Quando ero piccola, ___ ogni estate al mare.",["andavo","sono andata","andrò"],0,"Звичка в минулому: imperfetto."],
+["Se avessi tempo, ___ un corso.",["farei","faccio","farò"],0,"Після se + congiuntivo imperfetto йде condizionale."],
+["Signora, ___ sedersi qui.",["può","puoi","potete"],0,"До пані на Lei: può."],
+["Ho bisogno ___ un certificato.",["di","a","per"],0,"Avere bisogno di."],
+["Il pane? ___ ho comprato ieri.",["L'","La","Gli"],0,"Lo + ho = l'ho (pane чоловічого роду)."],
+["Domani, se fa bel tempo, ___ al parco.",["andremo","andremmo","siamo andati"],0,"Після se + теперішній час йде майбутній: andremo."],
+["È importante che tu ___ i documenti.",["porti","portato","portare"],0,"Після è importante che йде congiuntivo."],
+["Il treno parte ___ binario 3.",["dal","al","nel"],0,"Partire da: dal binario."],
+["Questa casa è ___ grande di quella.",["più","molto","tanto"],0,"Порівняння: più … di."],
+["Ci sono ___ persone in fila.",["molte","molto","molta"],0,"Persone жіночого роду, множина, тому molte."],
+["___ anni hai?",["Quanti","Quanto","Quale"],0,"Anni чоловічого роду, множина, тому quanti."],
+["Ho telefonato ___ mia madre.",["a","per","da"],0,"Telefonare a qualcuno."],
+["Mentre ___ la cena, è arrivato mio marito.",["preparavo","ho preparato","preparerò"],0,"Тривала дія на фоні: imperfetto."],
+["Domani ___ dal medico alle nove.",["vado","andato","andare"],0,"Для плану на завтра теж підходить теперішній час: vado."]];
+
+const ORAL=[
+["Розкажи про себе","Parla di te.",["Come ti chiami?","Da dove vieni?","Da quanto tempo vivi in Italia?"],"Mi chiamo Olga, sono ucraina. Vivo in Italia da tre anni, abito a Vercelli con la mia famiglia."],
+["Сім'я","La tua famiglia.",["Com'è composta la tua famiglia?","Che cosa fate insieme?","Dove vivono i tuoi parenti?"],"La mia famiglia è piccola: ci sono io, mio marito e nostra figlia. La domenica facciamo una passeggiata insieme."],
+["Робота","Il lavoro.",["Che lavoro fai?","Ti piace il tuo lavoro?","Che lavoro facevi in Ucraina?"],"Lavoro come assistente in una casa di riposo. Mi piace perché aiuto le persone. In Ucraina facevo l'insegnante."],
+["Твоє місто","La tua città.",["Dove abiti?","Che cosa ti piace della tua città?","Che cosa manca?"],"Abito in una piccola città. Mi piace perché è tranquilla e ci sono molti parchi, ma mancano i trasporti la sera."],
+["Вільний час","Il tempo libero.",["Che cosa fai nel tempo libero?","Hai un hobby?","Cosa hai fatto lo scorso fine settimana?"],"Nel tempo libero leggo e cucino. Lo scorso fine settimana sono andata al mare con le amiche."],
+["Свята й традиції","Feste e tradizioni.",["Qual è la tua festa preferita?","Come si festeggia in Ucraina?","Quali feste italiane conosci?"],"La mia festa preferita è il Natale. In Ucraina prepariamo dodici piatti. In Italia mi piace il panettone."],
+["Здоров'я","La salute.",["Che cosa fai per stare bene?","Come funziona il medico di base?","Cosa fai quando sei malata?"],"Per stare bene cammino ogni giorno. Quando sono malata chiamo il medico di base e prendo un appuntamento."],
+["Покупки","Fare la spesa.",["Dove fai la spesa?","Con chi vai a fare la spesa?","Che cosa compri di solito?"],"Faccio la spesa al supermercato vicino a casa, di solito il sabato. Compro frutta, verdura e pane."]];
+
+const GLO=[
+["raccomandata","рекомендований лист (вручають під підпис)"],["scadenza","кінцевий термін"],["codice fiscale","податковий код"],
+["permesso di soggiorno","дозвіл на проживання"],["residenza","реєстрація місця проживання"],["carta d'identità","посвідчення особи"],
+["ISEE","показник економічного становища сім'ї: враховує доходи, майно і склад сім'ї. Потрібен для пільг"],["tessera sanitaria","медична картка"],["medico di base","сімейний лікар"],
+["ricetta","рецепт"],["impegnativa","направлення від лікаря"],["ticket","доплата за медичні послуги"],
+["bolletta","рахунок за комунальні послуги"],["contratto di affitto","договір оренди"],["busta paga","розрахунковий листок (зарплата)"],
+["Certificazione Unica (CU)","річна довідка про доходи"],["multa","штраф"],["cartella esattoriale","вимога сплатити борг (податки, штрафи)"],
+["PEC","електронна рекомендована пошта"],["SPID","цифрова ідентифікація для входу на державні сайти"],["INPS","Інститут соціального страхування"],
+["Agenzia delle Entrate","податкова служба"],["CAF","центр допомоги з податками й документами"],["marca da bollo","гербова марка (збір)"],
+["autocertificazione","заява-самопосвідчення"],["delega","доручення"],["allegato","додаток, вкладення"],["firma","підпис"],
+["ricevuta","квитанція"],["ufficio anagrafe","відділ реєстрації населення"]];
+
+const TPL=[
+["🩺","Лікарю: перенести візит",[["kom","Кому","dottor Rossi / dottoressa Bianchi"],["data","Дата візиту","il 23 dicembre"],["mot","Причина (можна не писати)","un impegno di lavoro",1],["nome","Твоє ім'я й прізвище","Olga Pushkar"]],
+"Gentile {kom},\n\nLe scrivo per chiedere di spostare la visita prevista per {data}. Purtroppo quel giorno non posso venire {mot}. Sarebbe possibile fissare un nuovo appuntamento?\n\nLa ringrazio per la disponibilità.\nCordiali saluti,\n{nome}"],
+["🏫","Школі: дитина не прийде",[["fig","Дитина","mio figlio Marco / mia figlia Anna"],["data","Коли","oggi / domani"],["nome","Твоє ім'я й прізвище","Olga Pushkar"]],
+"Gentile maestra,\n\nLe comunico che {fig} {data} non verrà a scuola perché non sta bene.\nPotrebbe gentilmente indicarmi i compiti da fare a casa?\n\nGrazie mille.\nCordiali saluti,\n{nome}"],
+["💼","Роботодавцю: я захворіла",[["kom","Кому","signor Bianchi"],["data","Коли","oggi / domani"],["nome","Твоє ім'я й прізвище","Olga Pushkar"]],
+"Buongiorno {kom},\n\nLe comunico che {data} non potrò venire al lavoro perché sono malata. Le invierò il certificato medico appena possibile.\nMi scuso per il disagio.\n\nCordiali saluti,\n{nome}"],
+["🏠","Власнику: щось зламалось",[["kom","Кому","signor Rossi"],["ind","Адреса квартири","via Roma 10"],["prob","Що сталося","il riscaldamento non funziona"],["nome","Твоє ім'я й прізвище","Olga Pushkar"]],
+"Gentile {kom},\n\nLe scrivo per segnalare un problema nell'appartamento di {ind}: {prob}. Potrebbe mandare un tecnico il prima possibile?\n\nResto in attesa di una Sua risposta.\nCordiali saluti,\n{nome}"],
+["🏛","Comune: записатися",[["serv","Для чого","la carta d'identità"],["nome","Твоє ім'я й прізвище","Olga Pushkar"],["tel","Телефон","333 1234567"]],
+"Spettabile Ufficio Anagrafe,\n\nvorrei prenotare un appuntamento per {serv}. Potreste indicarmi quali documenti devo portare?\n\nVi ringrazio per la disponibilità.\nCordiali saluti,\n{nome}\nTel. {tel}"]];
+
+const PLAN=[
+["Дізнайся, як влаштований іспит","b1info"],["Повтори вголос фрази «Щодня»","phr:8"],["Картки: Артиклі","mis:Артиклі"],
+["Усна тема «Розкажи про себе»: 2 хвилини вголос","oral"],["Пройди тест з граматики","quiz"],["Картки: Прийменники","mis:Прийменники"],
+["Напиши лист другові за зразком","writ"],["Розмовник: Лікар і аптека","phr:0"],["Усна тема «Сім'я»","oral"],
+["Картки: Дієслова","mis:Дієслова"],["Шаблон листа лікарю","tpl"],["Розмовник: Comune","phr:2"],
+["Усна тема «Робота»","oral"],["Тест ще раз, порівняй результат","quiz"],["Словничок слів з документів","glo"],
+["Картки: Ввічливість","mis:Ввічливість"],["Усна тема «Твоє місто»","oral"],["Напиши офіційний лист за зразком","writ"],
+["Розмовник: Questura","phr:3"],["Офіційні матеріали CILS: одне завдання з аудіювання","b1info"],["Картки: Слова й порядок","mis:Слова й порядок"],
+["Усна тема «Вільний час»","oral"],["Офіційні матеріали CILS: одне завдання з читання","b1info"],["Розмовник: Робота і Житло","phr:4"],
+["Усна тема «Свята й традиції»","oral"],["Тест: ціль 16 з 20","quiz"],["Напиши 8 речень про свій день і перевір прийменники","writ"],
+["Усні теми «Здоров'я» і «Покупки»","oral"],["Повтори всі картки, які позначила «Ще повторю»","mis:Усі"],["Пробний іспит з офіційних матеріалів CILS","b1info"]];
+
+(function(){
+var $=function(i){return document.getElementById(i)};
+var IC={chat:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',cards:'<rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>',mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',book:'<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',cap:'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',check:'<circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/>',tick:'<path d="M20 6 9 17l-5-5"/>',mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/>',pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',home:'<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',more:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',insta:'<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/>',at:'<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>',share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',phone:'<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',vol:'<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.3.3 1.6 1.5 2.8 2.5 2.8z"/>',trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1 1.2C7.8 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.2.6 2 2 2 3.8M18 2H6v7a6 6 0 0 0 12 0z"/>',link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',bulb:'<path d="M9 18h6M10 22h4"/><path d="M15 14c.2-1 .7-1.7 1.5-2.5A6 6 0 1 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>',euro:'<path d="M4 10h12M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/>',folder:'<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/>',lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',palette:'<circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 0 0 20z" fill="currentColor"/>',clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',chart:'<path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/>',repeat:'<path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/>',copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',back:'<path d="m15 18-6-6 6-6"/>'};
+var EM={chat:"🗣",puzzle:"🧩",story:"📚",cards:"🃏",mail:"✉️",book:"📖",cap:"🎓",cal:"📅",check:"✅",mic:"🎤",pen:"✍️",home:"🏠",more:"⚙️",insta:"📸",at:"🧵",share:"📤",phone:"📲",vol:"🔊",flame:"🔥",trophy:"🏆",link:"🔗",bulb:"💡",euro:"💶",folder:"📂",lock:"🔒",palette:"🎨",clock:"🐢",chart:"📊",repeat:"🔁",copy:"📋",info:"ℹ️"};
+function ic(n){if(EM[n])return '<span class="ic em i-'+n+'">'+EM[n]+'</span>';return '<svg class="ic i-'+n+'" viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+"</svg>"}
+document.querySelectorAll("[data-i]").forEach(function(e){e.outerHTML=ic(e.dataset.i)});
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var SECS=["home","phr","sto","bld","mis","b1","b1info","quiz","oral","writ","set","tpl","glo","plan"],TAB={sto:"home",bld:"home",b1info:"b1",quiz:"b1",oral:"b1",writ:"b1",plan:"b1",tpl:"home",glo:"home"};
+function show(id){SP++;stop();SECS.forEach(function(s){$(s).hidden=s!==id});document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("on",t.dataset.go===(TAB[id]||id))});if(id==="mis")misDraw();$("cpr").hidden=id==="home"||id==="set";$("wc").hidden=true;if(id==="sto")stoList();if(id==="bld"&&!BL)bldStart();if(id==="quiz"&&!QS)quizStart();if(id==="plan"||id==="b1")planDraw();scrollTo(0,0)}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(b)show(b.dataset.go)});
+/* Озвучення */
+var CUR=null;
+function stop(){recOff();try{speechSynthesis.cancel()}catch(e){}if(CUR){CUR.classList.remove("on");CUR=null}}
+function voice(){try{var v=speechSynthesis.getVoices();return v.find(function(x){return/^it[-_]IT/i.test(x.lang)&&/Alice|Federica|Emma|Google/i.test(x.name)})||v.find(function(x){return/^it/i.test(x.lang)})||null}catch(e){return null}}
+function say(t,btn){if(!("speechSynthesis" in window))return;if(CUR===btn){stop();return}stop();
+  var u=new SpeechSynthesisUtterance(t.replace(/«[^»]*»/g,"").replace(/\(.*?\)/g,""));u.lang="it-IT";u.rate=ls("slow")==="1"?.7:.92;var v=voice();if(v)u.voice=v;
+  u.onend=u.onerror=function(){if(CUR===btn)stop()};if(btn){CUR=btn;btn.classList.add("on")}speechSynthesis.speak(u)}
+try{speechSynthesis.getVoices()}catch(e){}
+/* Налаштування авторки */
+var APPURL="https://olga-pushkar.vercel.app/app/";
+
+/* Транскрипція українськими літерами над словами */
+function tx(s){var q=s.split(/\s+/).map(function(w){var k=w.replace(/'/g,"’").toLowerCase().replace(/[^a-zà-ÿ’]/g,"");return PRB[k]||PRN[k]||w.replace(/[?!.,]/g,"")}).join(" ");return '<span class="tx"><span class="ft" lang="it">'+esc(s)+'</span><span class="pr">'+esc(q)+"</span></span>"}
+function prSet(){var h=ls("io_pr")==="0";document.body.classList.toggle("nopr",h);$("prt").textContent=h?"Показати транскрипцію":"Сховати транскрипцію"}
+$("prt").onclick=function(){ls("io_pr",ls("io_pr")==="0"?"1":"0");prSet()};prSet();
+/* Поділитися */
+function share(text){var full=text+"\n"+APPURL;if(navigator.share){navigator.share({text:text,url:APPURL}).catch(function(){});return}
+  try{navigator.clipboard.writeText(full)}catch(e){}alert("Посилання скопійовано. Встав його в повідомлення подрузі.")}
+$("shapp").onclick=function(){share("Знайшла безкоштовний тренажер італійської для українців: розмовник з озвученням, типові помилки й підготовка до B1.")};
+/* Фраза дня + серія днів */
+var ALL=[];PHR.forEach(function(c){c[2].forEach(function(p){ALL.push(p)})});
+function dkey(d){return d.toLocaleDateString("sv-SE")}
+(function(){var now=new Date(),today=dkey(now),yest=dkey(new Date(now-864e5));
+  var last=ls("io_last"),n=+(ls("io_streak")||0);
+  if(last!==today){n=(last===yest)?n+1:1;ls("io_streak",n);ls("io_last",today)}
+  var idx=Math.floor(new Date(today+"T12:00:00")/864e5)%ALL.length,p=ALL[idx];
+  $("day").innerHTML='<small>Фраза дня</small><span class="it">'+tx(p[0])+'</span><span class="ua">'+esc(p[1])+'</span><div class="dr"><span class="streak">'+ic("flame")+" "+n+' '+(n%10===1&&n%100!==11?"день":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?"дні":"днів")+' поспіль</span><button class="say" id="dsay" aria-label="Послухати">'+ic("vol")+'</button></div>';
+  $("dsay").onclick=function(){say(p[0],$("dsay"))}})();
+/* Книга: головна мета тренажера */
+var AMZ="https://amzn.eu/d/00X3mM5B",SITE="https://olga-pushkar.vercel.app/#books";
+/* Переходи на Amazon рахуються окремо для кожного місця: /go/amz-<місце>/ (сторінки видно в статистиці Vercel) */
+function bookCTA(lead,src){return '<div class="book"><img src="../book-main.jpg" alt="Italiano con Olga"><div><b>'+(lead||"Хочеш вчити системно?")+'</b><p>Підручник «Italiano con Olga: Говоримо відразу» з поясненнями українською.</p><a class="btn" href="../go/amz-'+(src||"app")+'/" target="_blank" rel="noopener">Купити на Amazon</a><a class="btn alt" href="'+SITE+'" target="_blank" rel="noopener">Усі мої книги</a></div></div>'}
+$("bookh").innerHTML=bookCTA("Хочеш вчити системно?","home");
+/* Розмовник */
+var PI=0;
+$("phc").innerHTML=PHR.map(function(c,i){return '<button class="chip" data-pc="'+i+'">'+(c[0]?c[0]+" ":"")+esc(c[1])+"</button>"}).join("");
+function phDraw(){document.querySelectorAll("[data-pc]").forEach(function(b){b.classList.toggle("on",+b.dataset.pc===PI)});
+  $("phl").innerHTML=PHR[PI][2].map(function(p,i){return '<div class="ph"><div class="t"><b>'+tx(p[0])+"</b><span>"+esc(p[1])+'</span></div><div class="bs"><button class="say" data-say="'+i+'" aria-label="Послухати">'+ic("vol")+'</button><button class="say" data-rec="'+i+'" aria-label="Записати себе">'+ic("mic")+'</button></div></div>'}).join("")}
+$("phc").onclick=function(e){var b=e.target.closest("[data-pc]");if(b){stop();PI=+b.dataset.pc;phDraw()}};
+$("phl").onclick=function(e){var b=e.target.closest("[data-say]");if(b){say(PHR[PI][2][+b.dataset.say][0],b);return}
+  b=e.target.closest("[data-rec]");if(b){if(R&&R.i===+b.dataset.rec&&R.mr)recEnd();else recStart(+b.dataset.rec);return}
+  b=e.target.closest("[data-ra]");if(!b||!R)return;var a=b.dataset.ra;
+  if(a==="stop")recEnd();else if(a==="again")recStart(R.i);else if(a==="me")recPlay(b);else if(a==="it")say(PHR[PI][2][R.i][0],b)};
+/* Запис свого голосу: лише на телефоні, без розпізнавання і без сервера */
+var R=null,AU=null;
+function aSes(t){try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}}
+function recFree(r){clearTimeout(r.t);if(r.st){r.st.getTracks().forEach(function(x){x.onended=null;x.stop()});r.st=null}aSes("playback")}
+function recBtn(i,on){var b=document.querySelector('[data-rec="'+i+'"]');if(b)b.classList.toggle("on",on)}
+function recUI(txt,btns){document.querySelectorAll(".rp").forEach(function(x){if(+x.dataset.i!==R.i)x.remove()});
+  var ph=document.querySelector('[data-rec="'+R.i+'"]').closest(".ph"),x=ph.querySelector(".rp");if(!x){x=document.createElement("div");x.className="rp";x.dataset.i=R.i;ph.appendChild(x)}
+  x.innerHTML='<p role="status">'+txt+'</p><div class="rb">'+btns+"</div>"}
+var RAG='<button data-ra="again">🎤 Ще раз</button>';
+/* викликає stop(): перервати запис або програвання */
+function recOff(){if(AU)AU.pause();if(R&&(R.mr||R.wait)){var r=R,m=r.mr;r.dead=true;r.mr=null;r.wait=false;if(m&&m.state!=="inactive")try{m.stop()}catch(e){}recFree(r);recBtn(r.i,false);if(document.querySelector('[data-rec="'+r.i+'"]'))recUI("Запис скасовано.",RAG)}}
+function recErr(e){var n=e&&e.name;
+  if(n==="NotAllowedError"||n==="SecurityError")return "Телефон не дає доступу до мікрофона. На iPhone: «Параметри» → «Програми» → Safari → «Мікрофон» → «Запитувати» або «Дозволити». Потім онови сторінку.";
+  if(n==="NotFoundError")return "Мікрофон не знайдено на цьому пристрої.";
+  if(n==="NotReadableError"||n==="AbortError")return "Мікрофон зайнятий іншою програмою. Заверши дзвінок чи запис і спробуй ще раз.";
+  return "Тут запис не працює. Відкрий тренажер у Safari або Chrome."}
+function recStart(i){stop();if(R&&R.url)URL.revokeObjectURL(R.url);var r=R={i:i,wait:true};
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){r.wait=false;recUI(recErr(),"");return}
+  recUI("Дозволь доступ до мікрофона, якщо телефон запитає.","");aSes("play-and-record");
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){r.st=st;if(r.dead){recFree(r);return}
+    var ty=["audio/mp4","audio/webm;codecs=opus","audio/webm"].find(function(x){try{return MediaRecorder.isTypeSupported(x)}catch(e){return false}}),m=ty?new MediaRecorder(st,{mimeType:ty}):new MediaRecorder(st),ch=[];
+    m.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data)};
+    m.onerror=function(){if(r.dead)return;r.dead=true;r.mr=null;recFree(r);recBtn(i,false);recUI("Запис перервався. Спробуй ще раз.",RAG)};
+    m.onstop=function(){if(r.dead)return;r.mr=null;recFree(r);recBtn(i,false);var bl=new Blob(ch,{type:m.mimeType||ty||"audio/mp4"});
+      if(!bl.size){recUI("Нічого не записалося. Спробуй ще раз.",RAG);return}
+      r.url=URL.createObjectURL(bl);recDone("");quiet(bl,function(q){if(q&&R===r&&!r.mr&&!r.wait)recDone("Голосу майже не чути. Говори ближче до телефона. ")})};
+    st.getAudioTracks()[0].onended=function(){recEnd()};
+    r.wait=false;r.mr=m;m.start();recBtn(i,true);recUI('<span class="rd"></span>Говори: <b style="display:inline" lang="it">'+esc(PHR[PI][2][i][0])+"</b>",'<button class="st" data-ra="stop">⏹ Готово</button>');
+    r.t=setTimeout(recEnd,15000)
+  }).catch(function(e){if(r.dead)return;r.wait=false;r.mr=null;recFree(r);recBtn(i,false);recUI(recErr(e),RAG)})}
+function recEnd(){if(R&&R.mr&&R.mr.state!=="inactive"){clearTimeout(R.t);R.mr.stop()}}
+function recDone(w){recUI(w+"Послухай зразок, потім себе.",'<button data-ra="it">🔊 Зразок</button><button data-ra="me">▶ Мій запис</button>'+RAG)}
+function recPlay(b){if(CUR===b){stop();return}stop();if(!AU){AU=new Audio();AU.setAttribute("playsinline","")}
+  AU.src=R.url;CUR=b;b.classList.add("on");AU.onended=function(){if(CUR===b)stop()};
+  AU.play().catch(function(e){if(e.name==="AbortError")return;if(CUR===b)stop();recUI("Не вдалося відтворити запис. Спробуй записати ще раз.",RAG)})}
+/* чи є голос у записі */
+function quiet(bl,cb){try{var O=window.OfflineAudioContext||window.webkitOfflineAudioContext,f=new FileReader();f.onload=function(){try{var p=new O(1,1,44100).decodeAudioData(f.result,function(a){var d=a.getChannelData(0),m=0;for(var k=0;k<d.length;k+=4){var v=Math.abs(d[k]);if(v>m)m=v}cb(m<.02)},function(){});if(p&&p.catch)p.catch(function(){})}catch(e){}};f.readAsArrayBuffer(bl)}catch(e){}}
+/* Історії */
+var SI=0,SU=false,SP=0,SA={};
+function key(w){return w.replace(/'/g,"’").toLowerCase().replace(/[^a-zà-ÿ’]/g,"")}
+function stoStop(){SP++;stop();document.querySelectorAll(".sen.on").forEach(function(x){x.classList.remove("on")});if($("sta"))$("sta").textContent="▶ Слухати всю"}
+function stoList(){stoStop();$("stb").innerHTML='<h1>Історії</h1><p class="lead">Коротко про життя в Італії. Торкнись слова, щоб побачити переклад.</p><div class="tiles">'+ST.map(function(S,i){return '<button class="tile" data-st="'+i+'"><span class="e">'+S.e+"</span><span><b>"+esc(S.t)+" · "+esc(S.u)+"</b><span>"+esc(S.d)+"</span></span></button>"}).join("")+"</div>"}
+function stoDraw(){var S=ST[SI];$("wc").hidden=true;
+  $("stb").innerHTML='<h1 lang="it">'+esc(S.t)+'</h1><p class="lead">'+esc(S.u)+'</p><div class="stool"><button class="chip" id="sta">▶ Слухати всю</button><button class="chip'+(SU?" on":"")+'" id="stu">'+(SU?"Сховати переклад":"Показати переклад")+"</button></div>"
+  +S.s.map(function(p,i){return '<div class="sen" id="sn'+i+'"><div><p lang="it">'+p[0].split(" ").map(function(w){var k=key(w);return k?'<span class="gw" role="button" tabindex="0" data-w="'+esc(k)+'">'+esc(w)+"</span>":esc(w)}).join(" ")+"</p>"+(SU?"<small>"+esc(p[1])+"</small>":"")+'</div><button class="say" data-sl="'+i+'" aria-label="Послухати речення">'+ic("vol")+"</button></div>"}).join("")
+  +"<h2>Що ти зрозуміла?</h2>"+S.q.map(function(q,i){var a=SA[SI+"_"+i];return '<div class="q" style="margin-bottom:10px"><h3>'+esc(q[0])+"</h3>"+S.o[i].map(function(t){return '<button class="opt'+(a!==undefined?(t===q[1][0]?" ok":t===a?" no":""):"")+'" data-q="'+i+'"'+(a!==undefined?" disabled":"")+">"+esc(t)+"</button>"}).join("")+"</div>"}).join("")
+  +'<button class="btn alt" id="stl">Усі історії</button>'+bookCTA();
+  $("stl").onclick=function(){stoList();scrollTo(0,0)};$("stu").onclick=function(){stoStop();SU=!SU;var y=scrollY;stoDraw();scrollTo(0,y)};
+  $("sta").onclick=function(){if(this.textContent[0]==="⏹"){stoStop();return}stoStop();this.textContent="⏹ Зупинити";stoPlay(0,SP)}}
+function stoPlay(i,id){if(id!==SP)return;var S=ST[SI];document.querySelectorAll(".sen.on").forEach(function(x){x.classList.remove("on")});if(i>=S.s.length){stoStop();return}
+  var el=$("sn"+i);el.classList.add("on");el.scrollIntoView({block:"center",behavior:"smooth"});var u=new SpeechSynthesisUtterance(S.s[i][0].replace(/[«»—]/g," "));u.lang="it-IT";u.rate=ls("slow")==="1"?.7:.88;var v=voice();if(v)u.voice=v;
+  u.onend=function(){setTimeout(function(){stoPlay(i+1,id)},350)};u.onerror=function(){if(id===SP)stoStop()};speechSynthesis.speak(u)}
+$("stb").onclick=function(e){var c=e.target.closest("[data-st]"),w=e.target.closest(".gw"),l=e.target.closest("[data-sl]"),q=e.target.closest("[data-q]"),S=ST[SI];
+  if(c){SI=+c.dataset.st;SU=false;S=ST[SI];S.o=S.q.map(function(x){return mix(x[1])});S.q.forEach(function(_,i){delete SA[SI+"_"+i]});stoDraw();scrollTo(0,0);return}
+  if(w){document.querySelectorAll(".gw.on").forEach(function(x){x.classList.remove("on")});w.classList.add("on");var k=w.dataset.w,p=PRB[k]||PRN[k]||"",word=w.textContent.replace(/[.,:;!?«»]/g,"");
+    $("wc").innerHTML='<div><b lang="it">'+esc(word)+"</b>"+(p?"<i>"+esc(p)+"</i>":"")+'<span class="u">'+esc(S.g[k]||"")+'</span></div><button class="say" aria-label="Послухати слово">'+ic("vol")+'</button><button class="chip" aria-label="Закрити">✕</button>';$("wc").hidden=false;
+    var b=$("wc").querySelectorAll("button");b[0].onclick=function(){stoStop();say(word,b[0])};b[1].onclick=function(){$("wc").hidden=true;w.classList.remove("on")};return}
+  if(l){var bt=l;SP++;document.querySelectorAll(".sen.on").forEach(function(x){x.classList.remove("on")});$("sta").textContent="▶ Слухати всю";say(S.s[+l.dataset.sl][0].replace(/[«»—]/g," "),bt);return}
+  if(q){SA[SI+"_"+q.dataset.q]=q.textContent;var y=scrollY;stoDraw();scrollTo(0,y)}};
+$("stb").onkeydown=function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("gw")){e.preventDefault();e.target.click()}};
+/* Склади речення: беруться фрази розмовника */
+var BC=-1,BL=null;
+$("blc").innerHTML='<button class="chip" data-bc="-1">Усі теми</button>'+PHR.map(function(c,i){return '<button class="chip" data-bc="'+i+'">'+c[0]+" "+esc(c[1])+"</button>"}).join("");
+$("blc").onclick=function(e){var b=e.target.closest("[data-bc]");if(b){stop();BC=+b.dataset.bc;bldStart()}};
+function mix(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+function bldStart(){document.querySelectorAll("[data-bc]").forEach(function(b){b.classList.toggle("on",+b.dataset.bc===BC)});
+  var a=(BC<0?ALL:PHR[BC][2]).filter(function(p){return p[0].split(" ").length>2&&p[0].indexOf("«")<0});BL={a:mix(a).slice(0,6),i:0,ok:0};bldNext()}
+function bldNext(){var p=BL.a[BL.i];BL.st="";BL.miss=false;BL.pick=[];
+  if(p){BL.w=p[0].split(" ").map(function(w,i){w=w.replace(/[.,?!]/g,"");return i?w:w.charAt(0).toLowerCase()+w.slice(1)});do{BL.o=mix(BL.w.map(function(_,i){return i}))}while(BL.o.every(function(x,i){return BL.w[x]===BL.w[i]}))}bldDraw()}
+function bldDraw(){var p=BL.a[BL.i],n=BL.a.length;
+  if(!p){$("blb").innerHTML='<div class="q"><h3>Готово!</h3><p>З першої спроби: '+BL.ok+" з "+n+'</p><button class="btn" id="blr">Ще 6 фраз</button></div>'+bookCTA();$("blr").onclick=bldStart;return}
+  var wb=function(x,a){return '<button class="wd" '+a+'="'+x+'"'+(BL.st==="y"?" disabled":"")+">"+esc(BL.w[a==="data-bx"?BL.pick[x]:x])+"</button>"};
+  $("blb").innerHTML='<p class="prog">'+(BL.i+1)+" з "+n+'</p><div class="bar"><i style="width:'+BL.i/n*100+'%"></i></div><div class="q"><h3>'+esc(p[1].replace(/\s*\(.*?\)/g,""))+'</h3><div class="slot">'+BL.pick.map(function(_,k){return wb(k,"data-bx")}).join("")+'</div><div class="pool">'+BL.o.filter(function(x){return BL.pick.indexOf(x)<0}).map(function(x){return wb(x,"data-bw")}).join("")+'</div><div role="status">'+(BL.st==="y"?'<div class="res y">Правильно!'+tx(p[0])+"</div>":BL.st==="n"?'<div class="res n">У цій фразі порядок інший. Торкнись слова вгорі, щоб повернути його.</div>':"")+"</div>"+(BL.st==="y"?'<div class="row" style="margin-top:12px"><button class="btn alt" id="bls">'+ic("vol")+'Послухати</button><button class="btn" id="bln">Далі</button></div>':BL.miss?'<button class="btn alt" id="blh">Показати відповідь</button>':"")+"</div>";
+  if($("bln"))$("bln").onclick=function(){stop();BL.i++;bldNext()};if($("bls"))$("bls").onclick=function(){say(p[0],$("bls"))};
+  if($("blh"))$("blh").onclick=function(){BL.pick=BL.w.map(function(_,i){return i});BL.st="y";bldDraw()}}
+$("blb").onclick=function(e){var a=e.target.closest("[data-bw]"),b=e.target.closest("[data-bx]");if(!a&&!b)return;
+  if(b){BL.pick.splice(+b.dataset.bx,1);BL.st=""}else{BL.pick.push(+a.dataset.bw);if(BL.pick.length===BL.w.length){var ok=BL.pick.every(function(x,i){return BL.w[x]===BL.w[i]});BL.st=ok?"y":"n";if(ok&&!BL.miss)BL.ok++;if(!ok)BL.miss=true}}bldDraw()};
+phDraw();
+/* Типові помилки */
+var CATS=["Усі"].concat(MIS.map(function(m){return m[0]}).filter(function(x,i,a){return a.indexOf(x)===i})),MC="Усі",ML=[],MI=0;
+function known(){try{return JSON.parse(ls("io_known")||"{}")}catch(e){return{}}}
+$("mic").innerHTML=CATS.map(function(c){return '<button class="chip" data-mc="'+esc(c)+'">'+esc(c)+"</button>"}).join("");
+$("mic").onclick=function(e){var b=e.target.closest("[data-mc]");if(b){MC=b.dataset.mc;misStart()}};
+function misStart(){var K=known(),all=MIS.filter(function(m){return MC==="Усі"||m[0]===MC});ML=all.filter(function(m){return!K[m[1]]}).concat(all.filter(function(m){return K[m[1]]}));MI=0;misDraw()}
+function misDraw(){document.querySelectorAll("[data-mc]").forEach(function(b){b.classList.toggle("on",b.dataset.mc===MC)});
+  if(!ML.length){misStart();return}
+  var K=known(),n=ML.filter(function(m){return K[m[1]]}).length;
+  if(MI>=ML.length){$("mbox").innerHTML='<div class="box" style="text-align:center"><div class="big">'+ic("trophy")+'</div><b>Готово!</b><p class="lead">Вивчено '+n+" з "+ML.length+'</p><button class="btn" id="mag">'+ic("repeat")+'Ще раз</button></div>'+bookCTA("Артиклі й прийменники пояснені в моїй книзі","cards");$("mag").onclick=misStart;return}
+  var m=ML[MI];
+  $("mbox").innerHTML='<div class="prog">'+(MI+1)+" з "+ML.length+", вивчено "+n+'</div><div class="bar"><i style="width:'+Math.round(n/ML.length*100)+'%"></i></div>'+
+  '<div class="card3d" id="c3"><div class="cin"><div class="face"><small>'+esc(m[0])+': як правильно?</small><div class="w">'+esc(m[1])+'</div><em>Торкнись, щоб перевірити</em></div><div class="face back"><small>Правильно</small><div class="r">'+esc(m[2])+"</div><p>"+esc(m[3])+'</p></div></div></div>'+
+  '<div class="row"><button class="btn alt" id="mno">'+ic("repeat")+'Ще повторю</button><button class="btn" id="myes">'+ic("tick")+'Знаю</button></div><button class="btn alt" id="msay">'+ic("vol")+'Послухати правильно</button>';
+  $("c3").onclick=function(){$("c3").classList.toggle("flip")};
+  $("msay").onclick=function(){say(m[2],$("msay"))};
+  function mark(v){var K=known();if(v)K[m[1]]=1;else delete K[m[1]];ls("io_known",JSON.stringify(K));MI++;misDraw()}
+  $("myes").onclick=function(){mark(true)};$("mno").onclick=function(){mark(false)}}
+/* Тест */
+var QS=null,QI=0,QOK=0;
+function quizStart(){QS=QUIZ.map(function(q){var o=q[1].map(function(t,i){return[t,i===q[2]]});for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=o[i];o[i]=o[j];o[j]=x}return{q:q[0],o:o,e:q[3]}});QI=0;QOK=0;quizDraw()}
+function quizDraw(){$("qp").textContent=QI<QS.length?"Питання "+(QI+1)+" з "+QS.length+", правильно "+QOK:"";$("qb").style.width=Math.round(QI/QS.length*100)+"%";
+  if(QI>=QS.length){var best=+(ls("io_best")||0);if(QOK>best)ls("io_best",QOK);
+    $("qbox").innerHTML='<div class="box" style="text-align:center"><div class="big">'+ic(QOK>=16?"trophy":QOK>=12?"check":"flame")+'</div><b>Результат: '+QOK+" з "+QS.length+'</b><p class="lead">'+(QOK>=16?"Чудово! Ти готова до цієї частини.":QOK>=12?"Добре! Повтори пояснення там, де помилилась.":"Не страшно. Повтори «Типові помилки» і спробуй ще.")+"</p><p class=\"lead\">Найкращий результат: "+Math.max(best,QOK)+'</p><button class="btn" id="qsh">'+ic("share")+'Поділитися результатом</button><button class="btn alt" id="qag">'+ic("repeat")+'Пройти ще раз</button></div>'+bookCTA("Хочеш зміцнити граматичну базу? Почни з Italiano con Olga","quiz");$("qag").onclick=quizStart;var sc=QOK;$("qsh").onclick=function(){share("Я набрала "+sc+" з 20 у тесті до іспиту B1 для громадянства Італії. Спробуй і ти, це безкоштовно:")};return}
+  var q=QS[QI];
+  $("qbox").innerHTML='<div class="q"><h3>'+esc(q.q)+"</h3>"+q.o.map(function(o,i){return '<button class="opt" data-o="'+i+'">'+esc(o[0])+"</button>"}).join("")+'<div id="qx"></div></div>';
+  $("qbox").onclick=function(e){var b=e.target.closest("[data-o]");if(!b||q.done)return;q.done=1;var ok=q.o[+b.dataset.o][1];if(ok)QOK++;$("qp").textContent="Питання "+(QI+1)+" з "+QS.length+", правильно "+QOK;
+    document.querySelectorAll("[data-o]").forEach(function(x){if(q.o[+x.dataset.o][1])x.classList.add("ok")});if(!ok)b.classList.add("no");
+    $("qx").innerHTML='<div class="exp">'+(ok?'<b class="good">Правильно!</b> ':'<b class="bad">Не зовсім.</b> ')+esc(q.e)+'</div><button class="btn" id="qn">'+(QI<QS.length-1?"Далі":"Результат")+"</button>";
+    $("qn").onclick=function(){QI++;quizDraw()}}}
+/* Усна */
+$("ol").innerHTML=ORAL.map(function(t,i){return '<details class="box"><summary><b>'+esc(t[0])+"</b><span class=\"it\">"+esc(t[1])+'</span></summary><p><b>Питання екзаменатора:</b></p><ul>'+t[2].map(function(q){return '<li class="it">'+esc(q)+"</li>"}).join("")+'</ul><p><b>Зразок відповіді:</b></p><p class="it">'+esc(t[3])+'</p><button class="btn alt" data-os="'+i+'">'+ic("vol")+'Послухати зразок</button></details>'}).join("");
+$("ol").onclick=function(e){var b=e.target.closest("[data-os]");if(b)say(ORAL[+b.dataset.os][3],b)};
+document.querySelectorAll(".sayw").forEach(function(b){b.onclick=function(){say(b.previousElementSibling.innerText,b)}});
+/* Шаблони */
+var TI=0,TW=false;
+$("tpc").innerHTML=TPL.map(function(t,i){return '<button class="chip" data-tc="'+i+'">'+(t[0]?t[0]+" ":"")+esc(t[1])+"</button>"}).join("");
+$("tpc").onclick=function(e){var b=e.target.closest("[data-tc]");if(b){TI=+b.dataset.tc;tplDraw()}};
+function tplVal(f){var v=(($("f_"+f[0])||{}).value||"").trim().replace(/[.\s]+$/,"");if(!v)return "";
+  /* причина: «per un impegno», «perché sono malata»; дата: «il 23 dicembre» */
+  if(f[0]==="mot"&&!/^(per|perch[eé]|a causa|causa|dato che|siccome)(\s|$)/i.test(v))v=(/^(sono|ho|devo|sto|lavoro|parto|vado|non|c['’]è|è|mio|mia|i miei)(\s|$)/i.test(v)?"perché ":"per ")+v.charAt(0).toLowerCase()+v.slice(1);
+  if(f[0]==="data"&&/^\d/.test(v))v=(/^(8|11)(\D|$)/.test(v)?"l'":"il ")+v;
+  return v}
+function tplMiss(){return TPL[TI][2].filter(function(f){return !f[3]&&!tplVal(f)})}
+function tplText(){var t=TPL[TI],txt=t[3];t[2].forEach(function(f){txt=txt.split("{"+f[0]+"}").join(tplVal(f)||(f[3]?"":"["+f[1]+"]"))});return txt.replace(/ +([.,])/g,"$1")}
+function tplDraw(){document.querySelectorAll("[data-tc]").forEach(function(b){b.classList.toggle("on",+b.dataset.tc===TI)});
+  $("tpf").innerHTML=TPL[TI][2].map(function(f){return '<label class="fld"><span>'+esc(f[1])+'</span><input id="f_'+f[0]+'" placeholder="'+esc(f[2])+'"></label>'}).join("");
+  TW=false;$("tpw").hidden=true;$("tpf").oninput=function(){TW=false;$("tpw").hidden=true;$("tpo").textContent=tplText()};$("tpo").textContent=tplText()}
+function tpNote(x){$("tpw").textContent=x;$("tpw").hidden=false}
+$("tpcopy").onclick=function(){var t=tplText(),m=tplMiss();
+  if(!TW&&(m.length||/[а-яіїєґ]/i.test(t.replace(/\[[^\]]*\]/g,"")))){TW=true;tpNote((m.length?"Заповни ще: "+m.map(function(f){return f[1].toLowerCase()}).join(", ")+".":"У листі є українські літери. Напиши це поле італійською.")+" Або натисни «Скопіювати» ще раз, щоб узяти лист як є.");if(m.length)$("f_"+m[0][0]).focus();return}
+  var ok=function(){TW=false;$("tpw").hidden=true;$("tpcopy").innerHTML=ic("tick")+"Скопійовано";setTimeout(function(){$("tpcopy").innerHTML=ic("copy")+"Скопіювати"},1500)},no=function(){tpNote("Не вдалося скопіювати. Виділи текст листа пальцем і скопіюй його.")};
+  try{navigator.clipboard.writeText(t).then(ok,no)}catch(e){no()}};
+$("tpsay").onclick=function(){say(tplText().replace(/\[[^\]]*\]/g,""),$("tpsay"))};
+tplDraw();$("booktpl").innerHTML=bookCTA("Хочеш писати такі листи сама?","tpl");
+/* Словничок */
+function gloDraw(){var q=($("gq").value||"").toLowerCase();$("gll").innerHTML=GLO.filter(function(g){return!q||g[0].toLowerCase().indexOf(q)>-1||g[1].toLowerCase().indexOf(q)>-1}).map(function(g){return '<div class="gl"><b>'+esc(g[0])+"</b><span>"+esc(g[1])+"</span></div>"}).join("")||'<p class="lead">Нічого не знайдено.</p>'}
+$("gq").oninput=gloDraw;gloDraw();
+/* B1 за 30 днів */
+function pdone(){try{return JSON.parse(ls("io_plan")||"{}")}catch(e){return{}}}
+function planDraw(){var D=pdone(),n=Object.keys(D).length,next=PLAN.findIndex(function(_,i){return!D[i]});
+  $("planh").textContent=n?("Зроблено "+n+" з 30"+(next>-1?", сьогодні день "+(next+1):". Вітаю!")):"Одне завдання на день";
+  if($("plan").hidden)return;
+  $("plp").textContent="Зроблено "+n+" з 30";$("plb").style.width=Math.round(n/30*100)+"%";
+  $("pll").innerHTML=PLAN.map(function(p,i){return '<div class="dayi'+(D[i]?" done":"")+(i===next?" today":"")+'"><span class="n">'+(i+1)+'</span><span class="t">'+esc(p[0])+'</span><button class="go" data-pg="'+i+'">Почати</button><input type="checkbox" data-pd="'+i+'"'+(D[i]?" checked":"")+' aria-label="Зроблено"></div>'}).join("")}
+$("bookpl").innerHTML=bookCTA("Зміцни граматичну базу з Italiano con Olga","plan");
+$("pll").onclick=function(e){var c=e.target.closest("[data-pd]");if(c){var D=pdone();if(c.checked)D[c.dataset.pd]=1;else delete D[c.dataset.pd];ls("io_plan",JSON.stringify(D));planDraw();return}
+  var g=e.target.closest("[data-pg]");if(!g)return;var to=PLAN[+g.dataset.pg][1].split(":");
+  if(to[0]==="phr"){PI=+to[1];phDraw();show("phr")}else if(to[0]==="mis"){MC=to[1];show("mis");misStart()}else show(to[0])};
+/* Згода на статистику: скрипт вмикається тільки після «Так» */
+function loadStats(){if(window.__va)return;window.__va=1;var sc=document.createElement("script");sc.defer=true;sc.src="/_vercel/insights/script.js";document.head.appendChild(sc)}
+function consent(v){ls("io_consent",v);$("cons").hidden=true;$("stat").checked=v==="yes";if(v==="yes")loadStats()}
+(function(){var c=ls("io_consent");if(c==="yes")loadStats();else if(!c)$("cons").hidden=false;$("stat").checked=c==="yes"})();
+$("consy").onclick=function(){consent("yes")};$("consn").onclick=function(){consent("no")};
+$("consmore").onclick=function(e){e.preventDefault();show("set");setTimeout(function(){$("privbox").scrollIntoView({behavior:"smooth"})},50)};
+$("stat").onchange=function(){consent($("stat").checked?"yes":"no");if(!$("stat").checked)$("cons").hidden=true};
+/* Налаштування */
+function theme(){var t=ls("io_th")||"";if(t)document.documentElement.dataset.t=t;else delete document.documentElement.dataset.t}
+$("th").value=ls("io_th")||"";$("th").onchange=function(){ls("io_th",$("th").value);theme()};
+$("slow").checked=ls("slow")==="1";$("slow").onchange=function(){ls("slow",$("slow").checked?"1":"0")};
+var R=false;$("reset").onclick=function(){if(!R){R=true;$("reset").textContent="Точно?";return}ls("io_known","{}");ls("io_best","0");ls("io_plan","{}");R=false;$("reset").textContent="Скинуто"};
+/* Встановити */
+var DP=null;addEventListener("beforeinstallprompt",function(e){e.preventDefault();DP=e;$("inst").hidden=false});
+if(!(navigator.standalone||matchMedia("(display-mode: standalone)").matches)&&/iPhone|iPad/.test(navigator.userAgent))$("inst").hidden=false;
+$("inst").onclick=function(){if(DP){DP.prompt();DP=null;return}$("insth").hidden=!$("insth").hidden;$("insth").innerHTML="<b>iPhone:</b> у Safari натисни «Поділитися», потім «На екран Додому» і «Додати».<br><b>Android:</b> відкрий меню Chrome і вибери «Встановити застосунок»."};
+theme();show("home");
+
+})();
+</script>
+</body>
+</html>

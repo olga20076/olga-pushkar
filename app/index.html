@@ -279,6 +279,7 @@ summary .it{display:block;font-weight:500;margin-top:2px}
   <div class="set"><b><i data-i="repeat"></i>Скинути прогрес</b><button class="chip" id="reset">Скинути</button></div>
   <div class="foot">Автор: Ольга Пушкар, мовна та культурна медіаторка, 26 років в Італії.<br><a href="https://www.instagram.com/olga.pushkar" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@olga.pushkar" target="_blank" rel="noopener">Threads</a><a href="https://olga-pushkar.vercel.app" target="_blank" rel="noopener">Книги</a><br><br>Усе працює на телефоні, нічого не надсилається на сервер.<br><br>© 2026 Ольга Пушкар. Можна безкоштовно вчитися й ділитися посиланням. Копіювати, змінювати чи продавати матеріали без письмового дозволу не можна. Листи з шаблонів можна копіювати й надсилати від свого імені.</div>
 </section>
+<div class="foot" id="cpr" hidden>© 2026 Ольга Пушкар · Italiano con Olga</div>
 </main>
 <div class="cons" id="cons" hidden><span>Можна рахувати відвідування (анонімно, без cookie)? <a href="#" id="consmore">Детальніше</a></span><button class="n" id="consn">Ні</button><button class="y" id="consy">Так</button></div>
 <nav class="tabs">
@@ -649,7 +650,7 @@ document.querySelectorAll("[data-i]").forEach(function(e){e.outerHTML=ic(e.datas
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 var SECS=["home","phr","sto","bld","mis","b1","b1info","quiz","oral","writ","set","tpl","glo","plan"],TAB={sto:"home",bld:"home",b1info:"b1",quiz:"b1",oral:"b1",writ:"b1",plan:"b1",tpl:"home",glo:"home"};
-function show(id){SP++;stop();SECS.forEach(function(s){$(s).hidden=s!==id});document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("on",t.dataset.go===(TAB[id]||id))});if(id==="mis")misDraw();$("wc").hidden=true;if(id==="sto")stoList();if(id==="bld"&&!BL)bldStart();if(id==="quiz"&&!QS)quizStart();if(id==="plan"||id==="b1")planDraw();scrollTo(0,0)}
+function show(id){SP++;stop();SECS.forEach(function(s){$(s).hidden=s!==id});document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("on",t.dataset.go===(TAB[id]||id))});if(id==="mis")misDraw();$("cpr").hidden=id==="home"||id==="set";$("wc").hidden=true;if(id==="sto")stoList();if(id==="bld"&&!BL)bldStart();if(id==="quiz"&&!QS)quizStart();if(id==="plan"||id==="b1")planDraw();scrollTo(0,0)}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(b)show(b.dataset.go)});
 /* Озвучення */
 var CUR=null;

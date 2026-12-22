@@ -61,6 +61,7 @@ h2{font-size:20px;margin:22px 0 8px}
 .opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.no{border-color:var(--bad);background:var(--badbg)}
 .exp{margin-top:8px;padding:12px;border-radius:12px;background:var(--soft);font-size:15px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.howb{margin:0 0 14px}.hw p,.hw ol{margin:6px 0 0;font-size:16px;line-height:1.5}.hw ol{padding-left:22px}.hw li{margin-bottom:6px}.hw>b{font-size:17px}.hw .btn{font-size:16px;padding:11px}
 .box ul{margin:6px 0 0;padding-left:20px}.box li{margin-bottom:4px}
 .box .it{font-style:italic;color:var(--pri);font-weight:600}
 .tag{display:inline-block;background:var(--soft);color:var(--pri);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;margin-bottom:6px}
@@ -132,6 +133,7 @@ summary .it{display:block;font-weight:500;margin-top:2px}
   <h1>Італійська для життя в Італії</h1>
   <p class="lead">Фрази для лікаря, школи й Comune, типові помилки українців і підготовка до B1 для громадянства. Безкоштовно.</p>
   <div class="day" id="day"></div>
+  <button class="btn alt howb" data-go="how">❓ Як користуватися</button>
   <div class="tiles">
     <button class="tile" data-go="phr"><span class="e"><i data-i="chat"></i></span><span><b>Розмовник</b><span>Готові фрази з озвученням</span></span></button>
     <button class="tile" data-go="sto"><span class="e"><i data-i="story"></i></span><span><b>Історії</b><span>Читай, торкайся слів, слухай</span></span></button>
@@ -148,6 +150,22 @@ summary .it{display:block;font-weight:500;margin-top:2px}
   <div class="foot">© 2026 Ольга Пушкар. Можна безкоштовно вчитися й ділитися посиланням. Копіювати, змінювати чи продавати матеріали без письмового дозволу не можна. Листи з шаблонів можна копіювати й надсилати від свого імені.</div>
   <button class="btn alt" id="inst" hidden><i data-i="phone"></i>Встановити на телефон</button>
   <div class="note" id="insth" hidden></div>
+</section>
+
+<section id="how" hidden>
+  <button class="back" data-go="home"><i data-i="back"></i>Головна</button>
+  <h1>Як користуватися</h1>
+  <p class="lead">Усе безкоштовно, без реєстрації. Для початку досить 10 хвилин на день.</p>
+  <div class="box hw"><b>👉 З чого почати</b><ol><li>Відкрий «Розмовник» і обери тему, наприклад «Лікар і аптека».</li><li>Натисни 🔊 і послухай фразу.</li><li>Натисни 🎤, скажи фразу вголос і натисни «Готово».</li><li>Послухай «Зразок», потім «Мій запис» і порівняй.</li></ol><button class="btn alt" data-go="phr">Почати з розмовника</button></div>
+  <div class="box hw"><b>🔤 Як читати транскрипцію</b><p>Під італійською фразою написано, як її вимовляти, українськими літерами. <b>Велика літера</b> показує наголос: <span lang="it">visita</span> читаємо «вІзіта». Дві однакові літери вимовляємо довше: <span lang="it">febbre</span>, «фЕббре». Якщо транскрипція заважає, натисни «Сховати транскрипцію».</p></div>
+  <div class="box hw"><b>📚 Історії</b><p>Читай коротку історію. Торкнись слова, щоб побачити переклад. Можна послухати всю історію, а в кінці відповісти на 3 запитання.</p><button class="btn alt" data-go="sto">Відкрити</button></div>
+  <div class="box hw"><b>🧩 Склади речення</b><p>Прочитай українською, що треба сказати, і торкайся італійських слів у правильному порядку.</p><button class="btn alt" data-go="bld">Відкрити</button></div>
+  <div class="box hw"><b>🃏 Типові помилки</b><p>На картці речення з помилкою. Згадай, як правильно, і торкнись картки: побачиш відповідь і пояснення. «Знаю» позначає картку вивченою, «Ще повторю» залишає її на потім.</p><button class="btn alt" data-go="mis">Відкрити</button></div>
+  <div class="box hw"><b>✉️ Шаблони листів</b><p>Обери ситуацію, впиши свої дані <b>латинськими літерами</b> й натисни «Скопіювати». Потім встав лист у пошту чи повідомлення.</p><button class="btn alt" data-go="tpl">Відкрити</button></div>
+  <div class="box hw"><b>📖 Слова з документів</b><p>Прийшов лист з установи? Знайди тут незрозуміле слово.</p><button class="btn alt" data-go="glo">Відкрити</button></div>
+  <div class="box hw"><b>🎓 Підготовка до B1</b><p>Для тих, хто готується до іспиту на громадянство. Почни з плану «B1 за 30 днів»: одне коротке завдання на день.</p><button class="btn alt" data-go="b1">Відкрити</button></div>
+  <div class="box hw"><b>📲 Щоб тренажер був під рукою</b><p><b>iPhone:</b> відкрий у Safari, натисни «Поділитися» і вибери додавання на початковий екран (якщо телефон італійською, шукай <span lang="it">schermata Home</span>).</p><p><b>Android:</b> відкрий у Chrome, натисни меню ⋮, потім «Додати на головний екран».</p><p>Після першого відкриття тренажер працює і без інтернету.</p></div>
+  <div class="box hw"><b>💬 Часті питання</b><p><b>Немає звуку?</b> Збільш гучність і вимкни беззвучний режим.</p><p><b>Не працює мікрофон?</b> Відкрий тренажер у Safari або Chrome й дозволь доступ до мікрофона.</p><p><b>Хто чує мій запис?</b> Тільки ти. Він лишається в твоєму телефоні й зникає, коли закриєш сторінку.</p><p><b>Зашвидко говорить?</b> У розділі «Ще» увімкни «Озвучення повільніше».</p><p><b>Чи оцінює тренажер вимову?</b> Ні, ти порівнюєш себе зі зразком на слух.</p></div>
 </section>
 
 <section id="phr" hidden>
@@ -652,7 +670,7 @@ function ic(n){if(EM[n])return '<span class="ic em i-'+n+'">'+EM[n]+'</span>';re
 document.querySelectorAll("[data-i]").forEach(function(e){e.outerHTML=ic(e.dataset.i)});
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-var SECS=["home","phr","sto","bld","mis","b1","b1info","quiz","oral","writ","set","tpl","glo","plan"],TAB={sto:"home",bld:"home",b1info:"b1",quiz:"b1",oral:"b1",writ:"b1",plan:"b1",tpl:"home",glo:"home"};
+var SECS=["home","how","phr","sto","bld","mis","b1","b1info","quiz","oral","writ","set","tpl","glo","plan"],TAB={how:"home",sto:"home",bld:"home",b1info:"b1",quiz:"b1",oral:"b1",writ:"b1",plan:"b1",tpl:"home",glo:"home"};
 function show(id){SP++;stop();SECS.forEach(function(s){$(s).hidden=s!==id});document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("on",t.dataset.go===(TAB[id]||id))});if(id==="mis")misDraw();$("cpr").hidden=id==="home"||id==="set";$("wc").hidden=true;if(id==="sto")stoList();if(id==="bld"&&!BL)bldStart();if(id==="quiz"&&!QS)quizStart();if(id==="plan"||id==="b1")planDraw();scrollTo(0,0)}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(b)show(b.dataset.go)});
 /* Озвучення */

@@ -39,6 +39,9 @@ h2{font-size:20px;margin:22px 0 8px}
 .ph .t{flex:1;min-width:0}.ph b{display:block;font-size:17px}.ph span{color:var(--sub);font-size:14px}
 .say{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--pri);font-size:20px;cursor:pointer}
 .say.on{background:var(--pri);color:#fff}
+.ph{flex-wrap:wrap}.ph .bs{display:flex;flex-direction:column;gap:8px}.rp{flex-basis:100%;border-top:1px solid var(--line);padding-top:10px}.rp p{margin:0 0 8px;font-size:15px;line-height:1.4;color:var(--ink)}.rp p:empty,.rp .rb:empty{display:none}
+.rp .rb{display:flex;gap:8px;flex-wrap:wrap}.rp .rb button{flex:1 1 auto;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-weight:700;font-size:15px;padding:8px 12px;cursor:pointer}.rp .rb .st{background:#C62828;border-color:#C62828;color:#fff}.rp .rb .on{background:var(--pri);border-color:var(--pri);color:#fff}
+.rd{display:inline-block;width:11px;height:11px;border-radius:50%;background:#C62828;margin-right:7px;animation:rd 1s infinite alternate}@keyframes rd{to{opacity:.25}}
 .btn{display:block;width:100%;border:0;border-radius:14px;background:var(--pri);color:#fff;font-weight:700;font-size:17px;padding:14px;cursor:pointer;margin-top:10px;text-align:center;text-decoration:none}
 .btn.alt{background:transparent;color:var(--pri);border:1.5px solid var(--pri)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row .btn{margin-top:0}
@@ -149,7 +152,7 @@ summary .it{display:block;font-weight:500;margin-top:2px}
 <section id="phr" hidden>
   <button class="back" data-go="home"><i data-i="back"></i>Головна</button>
   <h1>Розмовник</h1>
-  <p class="lead">Натисни <i data-i="vol"></i>, щоб послухати, і повтори вголос. Фрази в жіночому роді, чоловічий варіант у дужках.</p>
+  <p class="lead">Натисни <i data-i="vol"></i>, щоб послухати. Натисни <i data-i="mic"></i>, щоб записати себе й порівняти. Фрази в жіночому роді, чоловічий варіант у дужках.</p>
   <button class="chip" id="prt" style="margin-bottom:12px"></button>
   <div class="chips" id="phc"></div>
   <div id="phl"></div>
@@ -274,7 +277,7 @@ summary .it{display:block;font-weight:500;margin-top:2px}
   <div class="set"><b><i data-i="palette"></i>Тема</b><select id="th"><option value="">Класична</option><option value="dark">Темна</option><option value="it">Італія</option><option value="ua">Україна</option><option value="pink">Рожева</option></select></div>
   <div class="set"><b><i data-i="clock"></i>Озвучення повільніше</b><input type="checkbox" id="slow" style="width:24px;height:24px"></div>
   <div class="set"><b><i data-i="chart"></i>Анонімна статистика</b><input type="checkbox" id="stat" style="width:24px;height:24px"></div>
-  <div class="box" id="privbox"><b><i data-i="lock"></i>Приватність</b><p class="lead" style="margin:6px 0 0">Прогрес (вивчені картки, серія днів, налаштування) зберігається тільки на твоєму телефоні: він потрібен, щоб тренажер працював. Якщо ти погодишся на статистику, ми анонімно рахуємо відвідування сторінок (сервіс Vercel Web Analytics, без cookie), щоб знати, що корисне. Нічого з того, що ти вводиш у шаблони, нікуди не надсилається.</p></div>
+  <div class="box" id="privbox"><b><i data-i="lock"></i>Приватність</b><p class="lead" style="margin:6px 0 0">Прогрес (вивчені картки, серія днів, налаштування) зберігається тільки на твоєму телефоні: він потрібен, щоб тренажер працював. Якщо ти погодишся на статистику, ми анонімно рахуємо відвідування сторінок (сервіс Vercel Web Analytics, без cookie), щоб знати, що корисне. Запис голосу лишається на твоєму телефоні, нікуди не надсилається і зникає, коли закриєш сторінку. Нічого з того, що ти вводиш у шаблони, нікуди не надсилається.</p></div>
   <div class="set"><b><i data-i="repeat"></i>Скинути прогрес</b><button class="chip" id="reset">Скинути</button></div>
   <div class="foot">Автор: Ольга Пушкар, мовна та культурна медіаторка, 26 років в Італії.<br><a href="https://www.instagram.com/olga.pushkar" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@olga.pushkar" target="_blank" rel="noopener">Threads</a><a href="https://olga-pushkar.vercel.app" target="_blank" rel="noopener">Книги</a><br><br>Усе працює на телефоні, нічого не надсилається на сервер.</div>
 </section>
@@ -652,7 +655,7 @@ function show(id){SP++;stop();SECS.forEach(function(s){$(s).hidden=s!==id});docu
 document.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(b)show(b.dataset.go)});
 /* Озвучення */
 var CUR=null;
-function stop(){try{speechSynthesis.cancel()}catch(e){}if(CUR){CUR.classList.remove("on");CUR=null}}
+function stop(){recOff();try{speechSynthesis.cancel()}catch(e){}if(CUR){CUR.classList.remove("on");CUR=null}}
 function voice(){try{var v=speechSynthesis.getVoices();return v.find(function(x){return/^it[-_]IT/i.test(x.lang)&&/Alice|Federica|Emma|Google/i.test(x.name)})||v.find(function(x){return/^it/i.test(x.lang)})||null}catch(e){return null}}
 function say(t,btn){if(!("speechSynthesis" in window))return;if(CUR===btn){stop();return}stop();
   var u=new SpeechSynthesisUtterance(t.replace(/«[^»]*»/g,"").replace(/\(.*?\)/g,""));u.lang="it-IT";u.rate=ls("slow")==="1"?.7:.92;var v=voice();if(v)u.voice=v;
@@ -687,9 +690,49 @@ $("bookh").innerHTML=bookCTA("Хочеш вчити системно?","home");
 var PI=0;
 $("phc").innerHTML=PHR.map(function(c,i){return '<button class="chip" data-pc="'+i+'">'+(c[0]?c[0]+" ":"")+esc(c[1])+"</button>"}).join("");
 function phDraw(){document.querySelectorAll("[data-pc]").forEach(function(b){b.classList.toggle("on",+b.dataset.pc===PI)});
-  $("phl").innerHTML=PHR[PI][2].map(function(p,i){return '<div class="ph"><div class="t"><b>'+tx(p[0])+"</b><span>"+esc(p[1])+'</span></div><button class="say" data-say="'+i+'" aria-label="Послухати">'+ic("vol")+'</button></div>'}).join("")}
+  $("phl").innerHTML=PHR[PI][2].map(function(p,i){return '<div class="ph"><div class="t"><b>'+tx(p[0])+"</b><span>"+esc(p[1])+'</span></div><div class="bs"><button class="say" data-say="'+i+'" aria-label="Послухати">'+ic("vol")+'</button><button class="say" data-rec="'+i+'" aria-label="Записати себе">'+ic("mic")+'</button></div></div>'}).join("")}
 $("phc").onclick=function(e){var b=e.target.closest("[data-pc]");if(b){stop();PI=+b.dataset.pc;phDraw()}};
-$("phl").onclick=function(e){var b=e.target.closest("[data-say]");if(b){say(PHR[PI][2][+b.dataset.say][0],b);}};
+$("phl").onclick=function(e){var b=e.target.closest("[data-say]");if(b){say(PHR[PI][2][+b.dataset.say][0],b);return}
+  b=e.target.closest("[data-rec]");if(b){if(R&&R.i===+b.dataset.rec&&R.mr)recEnd();else recStart(+b.dataset.rec);return}
+  b=e.target.closest("[data-ra]");if(!b||!R)return;var a=b.dataset.ra;
+  if(a==="stop")recEnd();else if(a==="again")recStart(R.i);else if(a==="me")recPlay(b);else if(a==="it")say(PHR[PI][2][R.i][0],b)};
+/* Запис свого голосу: лише на телефоні, без розпізнавання і без сервера */
+var R=null,AU=null;
+function aSes(t){try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}}
+function recFree(r){clearTimeout(r.t);if(r.st){r.st.getTracks().forEach(function(x){x.onended=null;x.stop()});r.st=null}aSes("playback")}
+function recBtn(i,on){var b=document.querySelector('[data-rec="'+i+'"]');if(b)b.classList.toggle("on",on)}
+function recUI(txt,btns){document.querySelectorAll(".rp").forEach(function(x){if(+x.dataset.i!==R.i)x.remove()});
+  var ph=document.querySelector('[data-rec="'+R.i+'"]').closest(".ph"),x=ph.querySelector(".rp");if(!x){x=document.createElement("div");x.className="rp";x.dataset.i=R.i;ph.appendChild(x)}
+  x.innerHTML='<p role="status">'+txt+'</p><div class="rb">'+btns+"</div>"}
+var RAG='<button data-ra="again">🎤 Ще раз</button>';
+/* викликає stop(): перервати запис або програвання */
+function recOff(){if(AU)AU.pause();if(R&&(R.mr||R.wait)){var r=R,m=r.mr;r.dead=true;r.mr=null;r.wait=false;if(m&&m.state!=="inactive")try{m.stop()}catch(e){}recFree(r);recBtn(r.i,false);if(document.querySelector('[data-rec="'+r.i+'"]'))recUI("Запис скасовано.",RAG)}}
+function recErr(e){var n=e&&e.name;
+  if(n==="NotAllowedError"||n==="SecurityError")return "Телефон не дає доступу до мікрофона. На iPhone: «Параметри» → «Програми» → Safari → «Мікрофон» → «Запитувати» або «Дозволити». Потім онови сторінку.";
+  if(n==="NotFoundError")return "Мікрофон не знайдено на цьому пристрої.";
+  if(n==="NotReadableError"||n==="AbortError")return "Мікрофон зайнятий іншою програмою. Заверши дзвінок чи запис і спробуй ще раз.";
+  return "Тут запис не працює. Відкрий тренажер у Safari або Chrome."}
+function recStart(i){stop();if(R&&R.url)URL.revokeObjectURL(R.url);var r=R={i:i,wait:true};
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){r.wait=false;recUI(recErr(),"");return}
+  recUI("Дозволь доступ до мікрофона, якщо телефон запитає.","");aSes("play-and-record");
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){r.st=st;if(r.dead){recFree(r);return}
+    var ty=["audio/mp4","audio/webm;codecs=opus","audio/webm"].find(function(x){try{return MediaRecorder.isTypeSupported(x)}catch(e){return false}}),m=ty?new MediaRecorder(st,{mimeType:ty}):new MediaRecorder(st),ch=[];
+    m.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data)};
+    m.onerror=function(){if(r.dead)return;r.dead=true;r.mr=null;recFree(r);recBtn(i,false);recUI("Запис перервався. Спробуй ще раз.",RAG)};
+    m.onstop=function(){if(r.dead)return;r.mr=null;recFree(r);recBtn(i,false);var bl=new Blob(ch,{type:m.mimeType||ty||"audio/mp4"});
+      if(!bl.size){recUI("Нічого не записалося. Спробуй ще раз.",RAG);return}
+      r.url=URL.createObjectURL(bl);recDone("");quiet(bl,function(q){if(q&&R===r&&!r.mr&&!r.wait)recDone("Голосу майже не чути. Говори ближче до телефона. ")})};
+    st.getAudioTracks()[0].onended=function(){recEnd()};
+    r.wait=false;r.mr=m;m.start();recBtn(i,true);recUI('<span class="rd"></span>Говори: <b style="display:inline" lang="it">'+esc(PHR[PI][2][i][0])+"</b>",'<button class="st" data-ra="stop">⏹ Готово</button>');
+    r.t=setTimeout(recEnd,15000)
+  }).catch(function(e){if(r.dead)return;r.wait=false;r.mr=null;recFree(r);recBtn(i,false);recUI(recErr(e),RAG)})}
+function recEnd(){if(R&&R.mr&&R.mr.state!=="inactive"){clearTimeout(R.t);R.mr.stop()}}
+function recDone(w){recUI(w+"Послухай зразок, потім себе.",'<button data-ra="it">🔊 Зразок</button><button data-ra="me">▶ Мій запис</button>'+RAG)}
+function recPlay(b){if(CUR===b){stop();return}stop();if(!AU){AU=new Audio();AU.setAttribute("playsinline","")}
+  AU.src=R.url;CUR=b;b.classList.add("on");AU.onended=function(){if(CUR===b)stop()};
+  AU.play().catch(function(e){if(e.name==="AbortError")return;if(CUR===b)stop();recUI("Не вдалося відтворити запис. Спробуй записати ще раз.",RAG)})}
+/* чи є голос у записі */
+function quiet(bl,cb){try{var O=window.OfflineAudioContext||window.webkitOfflineAudioContext,f=new FileReader();f.onload=function(){try{var p=new O(1,1,44100).decodeAudioData(f.result,function(a){var d=a.getChannelData(0),m=0;for(var k=0;k<d.length;k+=4){var v=Math.abs(d[k]);if(v>m)m=v}cb(m<.02)},function(){});if(p&&p.catch)p.catch(function(){})}catch(e){}};f.readAsArrayBuffer(bl)}catch(e){}}
 /* Історії */
 var SI=0,SU=false,SP=0,SA={};
 function key(w){return w.replace(/'/g,"’").toLowerCase().replace(/[^a-zà-ÿ’]/g,"")}

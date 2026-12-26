@@ -546,7 +546,7 @@
     .series-block { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--card-pad); box-shadow: var(--shadow); }
     .series-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 22px; }
     .series-head .status-pill, .series-head .bridge-note { margin-bottom: 0; }
-    .series-steps { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 16px; align-items: start; }
+    .series-steps { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr); gap: 12px; align-items: start; }
     .series-step { position: relative; }
     .series-step .book-cover-wrap { aspect-ratio: 4 / 4.8; margin-bottom: 14px; }
     .series-step .book-cover-wrap img { width: 100%; height: 100%; object-fit: cover; }
@@ -1189,6 +1189,18 @@
             <h4 data-i18n="book3_title">Італійська мова. Практичний курс</h4>
             <p data-i18n="book3_desc">Повний курс від нуля до B1: сучасні діалоги, практичні ситуації в Італії, транскрипція для правильної вимови, вправи для перевірки знань і граматика в одному томі.</p>
           </article>
+
+          <div class="step-arrow" aria-hidden="true">→</div>
+
+          <article class="series-step">
+            <span class="step-num">5</span>
+            <div class="book-cover-wrap">
+              <img src="book-cittadinanza.jpg" data-i18n-alt="book5_title" alt="Obiettivo Cittadinanza. Підготовка до іспиту CILS B1" />
+            </div>
+            <div class="book-purpose" data-i18n="book5_tag">Іспит на громадянство</div>
+            <h4 data-i18n="book5_title">Obiettivo Cittadinanza. Підготовка до іспиту CILS B1</h4>
+            <p data-i18n="book5_desc">20 тем для іспиту: пояснення, вправи та підготовка до усної й письмової частин. Наприкінці — 6 тренувальних іспитів із поясненнями.</p>
+          </article>
         </div>
 
         <a
@@ -1283,8 +1295,8 @@
             <span data-i18n="stat2">досвід міжкультурної медіації та перекладів</span>
           </div>
           <div class="stat-item">
-            <strong data-i18n="stat3_big">1 + 3 книги</strong>
-            <span data-i18n="stat3">одна вже видана, три готуються у серії «Italiano con Olga»</span>
+            <strong data-i18n="stat3_big">1 + 4 книги</strong>
+            <span data-i18n="stat3">одна вже видана, чотири готуються у серії «Italiano con Olga»</span>
           </div>
         </div>
       </div>
@@ -1423,6 +1435,9 @@
         book4_tag: "Граматика через метафори",
         book4_title: "Італійська для українців. Граматика простими словами",
         book4_desc: "22 уроки з метафорами, повними таблицями прикладів, розбором типових мовних пасток і ключами до всіх вправ.",
+        book5_tag: "Іспит на громадянство",
+        book5_title: "Obiettivo Cittadinanza. Підготовка до іспиту CILS B1",
+        book5_desc: "20 тем для іспиту: пояснення, вправи та підготовка до усної й письмової частин. Наприкінці — 6 тренувальних іспитів із поясненнями.",
         rev_title: "Що кажуть читачки",
         rev1: "«…книжка гарна, доступна, особливо для тих, хто взагалі не говорить італійською. Це саме раз.»",
         rev2: "«Замовила ваші дві книжки. Одну собі, одну в подарунок.»",
@@ -1459,12 +1474,12 @@
         stat1: "життя та роботи у Верчеллі, Італія",
         stat2_big: "З 2002 року",
         stat2: "досвід міжкультурної медіації та перекладів",
-        stat3_big: "1 + 3 книги",
+        stat3_big: "1 + 4 книги",
         trust1: "урок від нуля до впевненої бази",
         trust2: "рік початку роботи медіаторкою в Італії",
         trust3: "друкована книга з доставкою",
         buy_bar: "Купити на Amazon →",
-        stat3: "одна вже видана, три готуються у серії «Italiano con Olga»",
+        stat3: "одна вже видана, чотири готуються у серії «Italiano con Olga»",
         crea_tag: "Творчість та будні",
         crea_title: "3D-історії про Італію та мою перську кицю",
         crea_desc: "У вільний час я створюю 3D-анімаційні ролики, ілюстрації та теплі комедійні історії про життя в Італії, прогулянки старовинним Верчеллі та пригоди моєї пухнастої сріблясто-сірої перської киці. Слідкуйте за новими серіями та анонсами книг у моїх блогах!",
@@ -1535,6 +1550,9 @@
         book4_tag: "Grammatica visuale",
         book4_title: "Italiano per ucraini. La grammatica in parole semplici",
         book4_desc: "22 lezioni con metafore, tabelle complete, analisi degli errori più comuni e chiavi degli esercizi.",
+        book5_tag: "Esame per la cittadinanza",
+        book5_title: "Obiettivo Cittadinanza. Preparazione all’esame CILS B1",
+        book5_desc: "20 temi d’esame con spiegazioni, esercizi e preparazione allo scritto e all’orale. In chiusura, 6 simulazioni d’esame commentate.",
         rev_title: "Cosa dicono le lettrici",
         rev1: "«…un libro bello e accessibile, soprattutto per chi non parla affatto italiano. È proprio quello che serve.»",
         rev2: "«Ho ordinato i vostri due libri: uno per me e uno in regalo.»",
@@ -1571,12 +1589,12 @@
         stat1: "di vita e lavoro in Italia (Vercelli)",
         stat2_big: "Dal 2002",
         stat2: "esperienza nella mediazione interculturale",
-        stat3_big: "1 + 3 libri",
+        stat3_big: "1 + 4 libri",
         trust1: "lezioni dalle basi alla comunicazione",
         trust2: "anno di inizio come mediatrice in Italia",
         trust3: "libro cartaceo con consegna",
         buy_bar: "Acquista su Amazon →",
-        stat3: "uno già pubblicato, tre in preparazione nella collana «Italiano con Olga»",
+        stat3: "uno già pubblicato, quattro in preparazione nella collana «Italiano con Olga»",
         crea_tag: "Creatività e racconti",
         crea_title: "Storie in 3D sull'Italia e la mia gatta persiana",
         crea_desc: "Nel tempo libero realizzo brevi animazioni 3D, illustrazioni e racconti ironici sulla vita in Italia, la storica Vercelli e le avventure della mia gatta persiana grigio-argento.",

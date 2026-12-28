@@ -25,7 +25,12 @@ h2{font-size:1.3rem;line-height:1.25;font-weight:800;margin-bottom:10px}.n{color
 .tag{display:inline-block;background:var(--teal);color:#fff;border-radius:8px;padding:1px 9px;margin-right:4px}.src{font-size:.85rem;color:var(--mut)}
 .three{display:grid;gap:16px}.tri{display:block;width:100%;height:auto;margin-bottom:6px}.three b{display:block}.three span{color:var(--mut)}
 .voc div{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding:9px 0}.voc dt{font-weight:700;overflow-wrap:anywhere}.voc dd{color:var(--mut)}
-#quiz{scroll-margin-top:12px}.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0 18px}.bar i{display:block;height:100%;width:0;background:var(--teal)}
+#quiz{scroll-margin-top:12px}
+.road{position:relative;height:58px;margin:10px 0 18px}.road:before{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;border-radius:11px;background:#4a5563}
+.road:after{content:"";position:absolute;left:14px;right:14px;bottom:10px;height:2px;background:repeating-linear-gradient(90deg,#fff 0 12px,transparent 12px 22px)}
+.road svg{position:absolute;z-index:1}.car{width:62px;height:34px;bottom:8px;left:calc((100% - 86px)*var(--p,0));transition:left .8s cubic-bezier(.4,0,.2,1)}.flag{right:2px;bottom:18px;width:22px;height:36px}
+.car .w{transform-box:fill-box;transform-origin:center}.go .w{animation:spin .4s linear 2}.stop{animation:brake .35s ease}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes brake{30%{transform:rotate(-3deg)}60%{transform:rotate(2deg)}}
 .top{display:flex;justify-content:space-between;font-weight:600;color:var(--mut);font-size:.95rem}
 .qi{font-size:1.2rem;font-weight:700;line-height:1.35}.qt{margin:8px 0;color:var(--mut)}
 .link{background:none;border:0;color:var(--teal);font:600 1rem Inter,sans-serif;text-decoration:underline;padding:12px 0;cursor:pointer}
@@ -35,7 +40,7 @@ h2{font-size:1.3rem;line-height:1.25;font-weight:800;margin-bottom:10px}.n{color
 .note{font-size:.9rem;color:var(--mut);margin-top:16px}footer{text-align:center;margin-top:28px;color:var(--mut)}footer a,.note a{color:var(--teal);font-weight:600}
 button:focus-visible,a:focus-visible{outline:3px solid #d99a2b;outline-offset:3px}[hidden]{display:none!important}
 @media(min-width:560px){.three{grid-template-columns:repeat(3,1fr)}.btns{grid-template-columns:1fr 1fr}.cover{max-width:460px;margin:0 auto}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.car,.car .w{transition:none!important;animation:none!important}}
 </style></head><body><main>
 <img class="cover" src="/patente/cover.jpg" width="560" height="700" alt="Patente Italia. Італійські водійські права — українською">
 <header class="hero"><h1>Patente Italia · Модуль 1</h1><p class="sub">Дорога та її елементи — <span lang="it">Definizioni stradali</span></p>
@@ -51,12 +56,14 @@ const Q=[["La carreggiata fa parte della strada.", "Проїзна частин�
 const K='patente-m1',box=document.getElementById('box');let S={a:[]};
 try{const s=JSON.parse(localStorage.getItem(K));if(s&&Array.isArray(s.a)&&s.a.length<=Q.length)S=s}catch(e){}
 let list=null,pos=0;
+const ROAD='<svg class="car" viewBox="0 0 62 34" aria-hidden="true"><path d="M3 27v-8q0-4 4-5l6-1 6-7q2-3 6-3h12q4 0 7 3l7 7 6 1q3 1 3 5v8z" fill="#b3262e"/><path d="M18 13l4.500-5.500q1-1.500 3-1.500H30v7zM33 6h4q2.500 0 4.500 2l5 5H33z" fill="#dcecef"/><path d="M4 21h54" stroke="#8d1b22" stroke-width="1.200"/><circle cx="57.500" cy="18.500" r="1.900" fill="#ffe08a"/><rect x="2.500" y="17" width="2.500" height="4" rx="1" fill="#ff9d8a"/><g class="w"><circle cx="16" cy="28" r="6" fill="#1d2529"/><circle cx="16" cy="28" r="2.6" fill="#d9dee0"/><path d="M11 28h10M16 23v10" stroke="#7b868a" stroke-width="1"/></g><g class="w"><circle cx="47" cy="28" r="6" fill="#1d2529"/><circle cx="47" cy="28" r="2.6" fill="#d9dee0"/><path d="M42 28h10M47 23v10" stroke="#7b868a" stroke-width="1"/></g></svg><svg class="flag" viewBox="0 0 22 36" aria-hidden="true"><path d="M3 2v34" stroke="#233f40" stroke-width="2"/><path d="M4 3h16v12H4z" fill="#fff" stroke="#233f40"/><path d="M4 3h4v4H4zM12 3h4v4h-4zM8 7h4v4H8zM16 7h4v4h-4zM4 11h4v4H4zM12 11h4v4h-4z" fill="#233f40"/></svg>';
+const road=p=>{const e=el('div','road');e.innerHTML=ROAD;e.style.setProperty('--p',p);return e};
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
 const btn=(x,c,f)=>{const b=el('button',c,x);b.type='button';b.onclick=f;return b};
 function ask(i,num,tot,done){
   box.replaceChildren();const top=el('div','top');top.append(el('span','',num+' з '+tot));if(!list)top.append(el('span','','Правильно: '+S.a.filter(Boolean).length));
-  const bar=el('div','bar'),f=el('i');f.style.width=(num-1)/tot*100+'%';bar.append(f);
+  const bar=road((num-1)/tot),cr=bar.querySelector('.car');
   const [it,ua,v,ex]=Q[i],q=el('p','qi',it);q.lang='it';const t=el('p','qt',ua);t.hidden=true;
   const sh=btn('Показати переклад','link',()=>{t.hidden=!t.hidden;sh.textContent=t.hidden?'Показати переклад':'Сховати переклад'});
   const vf=el('div','vf'),out=el('div');out.setAttribute('aria-live','polite');
@@ -64,14 +71,14 @@ function ask(i,num,tot,done){
     [...vf.children].forEach((b,k)=>{b.disabled=true;if((k===0)===v)b.classList.add('good')});
     const ok=val===v;if(!ok)e.currentTarget.classList.add('bad');t.hidden=false;sh.hidden=true;
     const fb=el('div','fb'+(ok?'':' no'));fb.append(el('b','',(ok?'Правильно: ':'Ні, правильно: ')+(v?'Vero':'Falso')),el('span','',ex));
-    done(ok);out.append(fb,btn(num===tot?'Результат':'Далі','btn red',next))})));
+    done(ok);cr.classList.add(ok?'go':'stop');bar.style.setProperty('--p',num/tot);out.append(fb,btn(num===tot?'Результат':'Далі','btn red',next))})));
   box.append(top,bar,q,sh,t,vf,out)}
 function next(){
   if(list){if(pos<list.length){const p=pos++;ask(list[p],p+1,list.length,ok=>{if(ok){S.a[list[p]]=true;save()}})}else{list=null;end()}return}
   const i=S.a.length;if(i<Q.length)ask(i,i+1,Q.length,ok=>{S.a.push(ok);save()});else end()}
 function end(){
   box.replaceChildren();const g=S.a.filter(Boolean).length,bad=S.a.map((x,i)=>x?-1:i).filter(i=>i>=0);
-  box.append(el('p','qi','Правильно '+g+' з '+Q.length),el('p','qt',bad.length?'Повтори ті, де була помилка.':'Помилок не лишилося.'));
+  box.append(road(1),el('p','qi','Правильно '+g+' з '+Q.length),el('p','qt',bad.length?'Повтори ті, де була помилка.':'Помилок не лишилося.'));
   const w=el('div','btns');if(bad.length)w.append(btn('Повторити помилки: '+bad.length,'btn red',()=>{list=bad;pos=0;next()}));
   w.append(btn('Почати спочатку','btn deep',()=>{S={a:[]};save();next()}));box.append(w)}
 next();

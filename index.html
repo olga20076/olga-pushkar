@@ -640,6 +640,8 @@
     .sb-card { display:flex; gap:26px; align-items:flex-start; max-width:820px; margin:0 auto; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:30px; box-shadow:var(--shadow); }
     .sb-icon { width:96px; height:96px; border-radius:22px; flex:none; box-shadow:0 10px 24px rgba(20,30,90,.25); }
     .sb-card + .sb-card { margin-top:24px; }
+    .sb-cover { width:200px; height:auto; border-radius:18px; flex:none; border:1px solid var(--border); box-shadow:0 10px 24px rgba(0,0,0,.12); }
+    @media (max-width: 640px) { .sb-cover { width:100%; max-width:260px; } }
     .sp-icon { width:96px; height:96px; border-radius:22px; flex:none; background:linear-gradient(145deg,#C0552E,#9E4425); color:#fff; font-family:"Cormorant Garamond",serif; font-weight:700; font-size:3.4rem; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 24px rgba(120,50,20,.25); }
     .sp-icon span { color:#F7E2D3; font-size:.7em; }
     .sb-badge { display:inline-block; font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--terracotta); background:#FBE9E4; border-radius:999px; padding:4px 12px; margin-bottom:10px; }
@@ -1265,6 +1267,22 @@
             <a class="project-link" href="https://www.threads.net/@olga.pushkar" target="_blank" rel="noopener">Threads →</a></div>
         </div>
       </div>
+      <div class="sb-card">
+        <img src="patente-cover.jpg" alt="Patente Italia. Італійські водійські права — українською" class="sb-cover" width="560" height="700" loading="lazy">
+        <div class="sb-body">
+          <span class="sb-badge" data-i18n="status_dev">У розробці</span>
+          <h3>Patente Italia</h3>
+          <p data-i18n="pt_desc">Підготовка до іспиту на водійські права категорії B українською: правила італійською з перекладом і поясненнями.</p>
+          <ul class="sb-list">
+            <li data-i18n="pt_f1">📖 Теорія двома мовами: італійською та українською</li>
+            <li data-i18n="pt_f2">✅ Вправи Vero/Falso з поясненням відповіді</li>
+            <li data-i18n="pt_f3">🚗 Теми окремими модулями: вчиш крок за кроком</li>
+          </ul>
+          <div class="sb-cta"><span data-i18n="pt_cta">Про старт напишу тут:</span>
+            <a class="project-link" href="https://www.instagram.com/olga.pushkar" target="_blank" rel="noopener">Instagram →</a>
+            <a class="project-link" href="https://www.threads.net/@olga.pushkar" target="_blank" rel="noopener">Threads →</a></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1464,6 +1482,11 @@
         sb_f3: "📒 «Мої помилки», корисні фрази та диктування голосом",
         sb_f4: "📱 Працює на телефоні в браузері, нічого встановлювати не треба",
         proj2_desc: "Тренажер письмової італійської для тих, хто вже говорить: перевіряє твій текст і пояснює кожну помилку українською, а ще допомагає скласти лист лікарю, у школу чи в установу.",
+        pt_desc: "Підготовка до іспиту на водійські права категорії B українською: правила італійською з перекладом і поясненнями.",
+        pt_f1: "📖 Теорія двома мовами: італійською та українською",
+        pt_f2: "✅ Вправи Vero/Falso з поясненням відповіді",
+        pt_f3: "🚗 Теми окремими модулями: вчиш крок за кроком",
+        pt_cta: "Про старт напишу тут:",
         proj_open: "Перейти на SPiEGAMI →",
         proj_try: "Відкрити тренажер →",
         about_tag: "Про авторку",
@@ -1579,6 +1602,11 @@
         sb_f3: "📒 «I miei errori», frasi utili e dettatura vocale",
         sb_f4: "📱 Funziona sul telefono nel browser, senza installare nulla",
         proj2_desc: "Eserciziario di scrittura in italiano per chi parla già la lingua: corregge i tuoi testi, spiega ogni errore in ucraino e aiuta a scrivere lettere al medico, alla scuola o agli uffici.",
+        pt_desc: "Preparazione all’esame della patente B per chi parla ucraino: le regole in italiano con traduzione e spiegazioni.",
+        pt_f1: "📖 Teoria in due lingue: italiano e ucraino",
+        pt_f2: "✅ Esercizi Vero/Falso con spiegazione della risposta",
+        pt_f3: "🚗 Argomenti divisi in moduli, un passo alla volta",
+        pt_cta: "Annuncerò l’uscita qui:",
         proj_open: "Visita SPiEGAMI →",
         proj_try: "Apri l'eserciziario →",
         about_tag: "Chi sono",

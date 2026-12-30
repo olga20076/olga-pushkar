@@ -896,7 +896,7 @@ $("stat").onchange=function(){consent($("stat").checked?"yes":"no");if(!$("stat"
 function theme(){var t=ls("io_th")||"";if(t)document.documentElement.dataset.t=t;else delete document.documentElement.dataset.t}
 $("th").value=ls("io_th")||"";$("th").onchange=function(){ls("io_th",$("th").value);theme()};
 $("slow").checked=ls("slow")==="1";$("slow").onchange=function(){ls("slow",$("slow").checked?"1":"0")};
-var R=false;$("reset").onclick=function(){if(!R){R=true;$("reset").textContent="Точно?";return}ls("io_known","{}");ls("io_best","0");ls("io_plan","{}");R=false;$("reset").textContent="Скинуто"};
+var RST=false;$("reset").onclick=function(){if(!RST){RST=true;$("reset").textContent="Точно?";return}ls("io_known","{}");ls("io_best","0");ls("io_plan","{}");RST=false;$("reset").textContent="Скинуто"};
 /* Встановити */
 var DP=null;addEventListener("beforeinstallprompt",function(e){e.preventDefault();DP=e;$("inst").hidden=false});
 if(!(navigator.standalone||matchMedia("(display-mode: standalone)").matches)&&/iPhone|iPad/.test(navigator.userAgent))$("inst").hidden=false;

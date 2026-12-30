@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parliamo! прототип</title>
+<style>
+:root{--bg:#F7F4EC;--card:#FFFFFF;--ink:#1F2A24;--sub:#5E6A62;--line:#E6DFCF;--pri:#2E5A3A;--pri2:#3F7A50;--acc:#C0552E;--soft:#EEF3EC;--ok:#1E7A4C;--bad:#B23A3A;--okbg:#E3F2E8;--badbg:#FBE9E7;color-scheme:light}
+:root[data-t=dark]{--bg:#12171A;--card:#1B2226;--ink:#EEF2EE;--sub:#A3B0A8;--line:#2C373C;--pri:#5FA877;--pri2:#77BE8E;--acc:#E0835F;--soft:#1F2B26;--ok:#7FD3A0;--bad:#FF9A9A;--okbg:#1E3326;--badbg:#3A2222;color-scheme:dark}
+:root[data-t=it]{--pri:#11804E;--pri2:#C9353F;--acc:#C9353F}
+:root[data-t=ua]{--pri:#1D5FD4;--pri2:#E0A800;--acc:#E0A800;--soft:#EAF1FD}
+:root[data-t=pink]{--bg:#FDF3F6;--pri:#C2457A;--pri2:#E27BA4;--acc:#C2457A;--soft:#FBE6EE;--line:#F2D7E1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+main{max-width:620px;margin:0 auto;padding:20px 16px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-family:Georgia,serif;font-size:20px}
+.brand b{display:block;font-family:Georgia,serif;font-size:21px;letter-spacing:-.01em}.brand small{color:var(--sub);font-size:13px}
+h1{font-family:Georgia,serif;font-size:30px;line-height:1.15;margin:6px 0 8px}
+h2{font-size:20px;margin:22px 0 8px}
+.lead{color:var(--sub);margin:0 0 16px}
+.tiles{display:grid;gap:12px}
+.tile{display:flex;align-items:center;gap:14px;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;cursor:pointer;color:var(--ink);box-shadow:0 6px 20px #0000000d}
+.tile .e{font-size:30px;width:52px;height:52px;border-radius:14px;background:var(--soft);display:flex;align-items:center;justify-content:center;flex:none}
+.tile b{display:block;font-size:18px}.tile span{color:var(--sub);font-size:14px}
+.tile.hero{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:0}.tile.hero span{color:#ffffffd9}.tile.hero .e{background:#ffffff26}
+.back{background:none;border:0;color:var(--pri);font-weight:700;padding:6px 0;margin-bottom:6px;cursor:pointer;font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;-webkit-overflow-scrolling:touch}
+@media(min-width:700px){.chips{flex-wrap:wrap;overflow:visible}}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:15px;cursor:pointer}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.ph{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}
+.ph .t{flex:1;min-width:0}.ph b{display:block;font-size:17px}.ph span{color:var(--sub);font-size:14px}
+.say{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--pri);font-size:20px;cursor:pointer}
+.say.on{background:var(--pri);color:#fff}
+.ph{flex-wrap:wrap}.ph .bs{display:flex;flex-direction:column;gap:8px}.rp{flex-basis:100%;border-top:1px solid var(--line);padding-top:10px}.rp p{margin:0 0 8px;font-size:15px;line-height:1.4;color:var(--ink)}.rp p:empty,.rp .rb:empty{display:none}
+.rp .rb{display:flex;gap:8px;flex-wrap:wrap}.rp .rb button{flex:1 1 auto;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-weight:700;font-size:15px;padding:8px 12px;cursor:pointer}.rp .rb .st{background:#C62828;border-color:#C62828;color:#fff}.rp .rb .on{background:var(--pri);border-color:var(--pri);color:#fff}
+.rd{display:inline-block;width:11px;height:11px;border-radius:50%;background:#C62828;margin-right:7px;animation:rd 1s infinite alternate}@keyframes rd{to{opacity:.25}}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--pri);color:#fff;font-weight:700;font-size:17px;padding:14px;cursor:pointer;margin-top:10px;text-align:center;text-decoration:none}
+.btn.alt{background:transparent;color:var(--pri);border:1.5px solid var(--pri)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row .btn{margin-top:0}
+.card3d{perspective:1000px;cursor:pointer;margin:6px 0 12px}
+.cin{position:relative;min-height:240px;transition:transform .45s;transform-style:preserve-3d}
+.card3d.flip .cin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;border:1px solid var(--line);background:var(--card);padding:22px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 8px 26px #00000012}
+.face.back{transform:rotateY(180deg)}
+.face small{color:var(--acc);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px;margin-bottom:8px}
+.w{font-size:23px;color:var(--bad);text-decoration:line-through}.r{font-size:23px;color:var(--ok);font-weight:800}
+.face p{color:var(--sub);margin:10px 0 0;font-size:15px}.face em{color:var(--sub);font-size:13px;margin-top:14px;font-style:normal}
+.prog{text-align:center;color:var(--sub);font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:var(--pri)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.q h3{font-size:20px;margin:0 0 12px}
+.srch:focus{outline:2px solid var(--pri);outline-offset:1px}
+.lnk{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.seth{font-size:19px;margin:0 0 10px}
+.srch{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px;padding:11px;background:var(--card);color:var(--ink);margin-bottom:10px;box-sizing:border-box}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;font-size:17px;cursor:pointer;color:var(--ink)}
+.sfb{outline:0;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--badbg);border-left:4px solid var(--bad);line-height:1.45}.sfb.y{background:var(--okbg);border-color:var(--ok)}.sfb b,.sfb span,.sfb small{display:block}.sfb span{margin-top:4px}.sfb small{color:var(--sub);font-size:14px}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.no{border-color:var(--bad);background:var(--badbg)}
+.exp{margin-top:8px;padding:12px;border-radius:12px;background:var(--soft);font-size:15px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.howb{margin:0 0 14px}.hw p,.hw ol{margin:6px 0 0;font-size:16px;line-height:1.5}.hw ol{padding-left:22px}.hw li{margin-bottom:6px}.hw>b{font-size:17px}.hw .btn{font-size:16px;padding:11px}
+.box ul{margin:6px 0 0;padding-left:20px}.box li{margin-bottom:4px}
+.box .it{font-style:italic;color:var(--pri);font-weight:600}
+.tag{display:inline-block;background:var(--soft);color:var(--pri);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;margin-bottom:6px}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+.tab{background:none;border:0;color:var(--sub);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;min-width:64px}
+.tab i{font-style:normal;font-size:22px}.tab.on{color:var(--pri);font-weight:700}
+select{font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);color:var(--ink)}
+.set{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.foot{margin-top:28px;text-align:center;color:var(--sub);font-size:13px}.foot a{color:var(--pri)}
+.note{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px;margin:10px 0}
+.day{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 8px 24px #00000018}
+.day small{opacity:.85;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+.day .it{display:block;font-family:Georgia,serif;font-size:22px;margin:6px 0 2px}.day .ua{opacity:.9;font-size:15px}
+.day .dr{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:10px}
+.day .say{background:#ffffff2e;color:#fff}.streak{font-weight:800;font-size:15px}
+.tg{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 20px #0000000d;border-radius:18px;padding:14px;margin-top:14px;text-decoration:none;color:var(--ink)}
+.tg .e{font-size:28px}.tg b{display:block}.tg span{color:var(--sub);font-size:14px}
+.gl{display:flex;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}.gl b{color:var(--pri)}.gl span{color:var(--sub);text-align:right;font-size:15px}
+.fld{display:block;margin-bottom:10px}.fld span{display:block;font-size:14px;font-weight:700;margin-bottom:4px}.fld input{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px;padding:11px;background:var(--card);color:var(--ink)}
+.letter{white-space:pre-wrap;font-family:Georgia,serif;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;font-size:16px}
+.dayi{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
+.dayi .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--soft);color:var(--pri);font-weight:800;display:flex;align-items:center;justify-content:center}
+.dayi.done .n{background:var(--pri);color:#fff}.dayi.today{border:2px solid var(--pri)}.dayi .t{flex:1;font-size:15px}.dayi .go{font-size:14px;border:0;background:none;color:var(--pri);font-weight:700;cursor:pointer}
+.dayi input{width:22px;height:22px;flex:none}
+.book{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:14px;box-shadow:0 6px 20px #0000000d}
+.book img{width:78px;height:auto;border-radius:6px;box-shadow:0 6px 14px #0003;flex:none}
+.book b{display:block;font-size:16px}.book p{margin:4px 0 8px;color:var(--sub);font-size:14px}
+.book .btn{margin-top:6px;padding:10px;font-size:15px}
+.cons{position:fixed;left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:9;max-width:600px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:0 8px 24px #0002;font-size:13px;color:var(--sub);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cons span{flex:1 1 180px}.cons a{color:var(--pri)}.cons button{border-radius:10px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer;border:1px solid var(--pri)}
+.cons .y{background:var(--pri);color:#fff}.cons .n{background:transparent;color:var(--pri)}
+.ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.2em}
+.tile .e{color:var(--pri)}.tile .e .ic{width:27px;height:27px}.tile.hero .e{color:#fff}
+.tab .ic{width:24px;height:24px}
+.say,.mic{display:flex;align-items:center;justify-content:center}.say .ic,.mic .ic{width:21px;height:21px}
+.btn .ic{margin-right:6px}.back .ic{width:18px;height:18px;margin-right:2px;vertical-align:-.22em}
+.box>b .ic,.set b .ic{color:var(--pri);margin-right:6px}
+.tg .e{color:var(--pri);display:flex}.tg .e .ic{width:28px;height:28px}
+.big{color:var(--pri);margin-bottom:6px}.big .ic{width:54px;height:54px;stroke-width:1.6}
+.good{color:var(--ok)}.mid{color:var(--acc)}.bad{color:var(--bad)}
+.foot a{margin:0 8px}
+summary .it{display:block;font-weight:500;margin-top:2px}
+.i-chat,.e:has(.i-chat){--c:#2F6FD6}.i-cards,.e:has(.i-cards){--c:#D9662B}.i-mail,.e:has(.i-mail){--c:#7A4FD0}.i-book,.e:has(.i-book){--c:#138A8A}.i-cap,.e:has(.i-cap){--c:#2E7D4F}.i-cal,.e:has(.i-cal){--c:#2E7D4F}.i-check,.e:has(.i-check){--c:#1E8E5A}.i-mic,.e:has(.i-mic){--c:#C2457A}.i-pen,.e:has(.i-pen){--c:#B7791F}.i-info,.e:has(.i-info){--c:#2F6FD6}.i-insta,.e:has(.i-insta){--c:#D6336C}.i-at,.e:has(.i-at){--c:#1F2A24}.i-euro,.e:has(.i-euro){--c:#1E8E5A}.i-folder,.e:has(.i-folder){--c:#2F6FD6}.i-bulb,.e:has(.i-bulb){--c:#D99A00}.i-link,.e:has(.i-link){--c:#7A4FD0}.i-lock,.e:has(.i-lock){--c:#5E6A62}.i-palette,.e:has(.i-palette){--c:#C2457A}.i-clock,.e:has(.i-clock){--c:#138A8A}.i-chart,.e:has(.i-chart){--c:#2F6FD6}.i-repeat,.e:has(.i-repeat){--c:#D9662B}.i-trophy,.e:has(.i-trophy){--c:#D99A00}
+.tile .e,.tg .e{color:var(--c,var(--pri));background:color-mix(in srgb,var(--c,var(--pri)) 14%,var(--card))}.tg .e{width:48px;height:48px;border-radius:14px;align-items:center;justify-content:center;flex:none}
+.box>b .ic,.set b .ic,.big .ic{color:var(--c,var(--pri))}.streak .ic{color:#FFC46B}
+.tile.hero .e{color:#fff;background:#ffffff26}
+.tx,.tx .ft,.tx .pr{display:block}.ph .t .tx .ft{color:var(--ink);font-size:17px;line-height:1.35}
+.ph .t .tx .pr{color:var(--acc);font-size:15px;font-weight:500;line-height:1.35;margin:3px 0 5px}
+.day .tx .pr{font:500 16px/1.4 system-ui,-apple-system,sans-serif;color:#FFE2A8;margin:6px 0 8px}.res .pr{font-weight:500;font-size:15px;margin-top:3px;opacity:.9}
+.nopr .tx .pr{display:none}
+.sen{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px;display:flex;gap:10px;align-items:center}.sen>div{flex:1;min-width:0}.sen.on{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri) inset}
+.sen p{margin:0;font:19px/1.6 Georgia,serif}.sen small{display:block;color:var(--sub);font-size:15px;margin-top:4px}
+.gw{border-bottom:2px dotted var(--line);cursor:pointer;border-radius:3px}.gw.on{background:var(--pri);color:#fff}
+#wc{position:fixed;left:10px;right:10px;bottom:calc(78px + env(safe-area-inset-bottom,0px));max-width:600px;margin:0 auto;z-index:8;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 10px 34px #0004;display:flex;align-items:center;gap:12px}
+#wc>div{flex:1;min-width:0}#wc b{font:700 22px/1.2 Georgia,serif;display:block}#wc i{font-style:normal;color:var(--acc);font-weight:500}#wc span.u{display:block}
+.stool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.slot{display:flex;flex-wrap:wrap;gap:8px;min-height:68px;padding:10px 0;border-bottom:2px solid var(--line);align-content:flex-end}.pool{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.pool:empty{margin:0 0 14px}
+.wd{font:600 18px/1.2 system-ui,-apple-system,sans-serif;min-height:46px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.wd:disabled{border-color:var(--ok);background:var(--okbg);opacity:1}
+.res{border-radius:12px;padding:12px 14px;font-weight:600}.res.y{background:var(--okbg);color:var(--ok)}.res.n{background:var(--badbg);color:var(--bad)}
+.ic.em{display:inline-flex;align-items:center;justify-content:center;width:auto!important;height:auto!important;font-style:normal;line-height:1;vertical-align:-.08em;margin-right:4px}.tile .e .em{font-size:28px;margin:0}.tab .em{font-size:22px;margin:0}.say .em,.mic .em{font-size:19px;margin:0}.big .em{font-size:48px;margin:0}.tg .e .em{font-size:25px;margin:0}.streak .em{margin-right:2px}
+[hidden]{display:none!important}
+
+.opt[lang]{display:block;width:100%}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo">IO</div><div class="brand"><b>Italiano con Olga</b><small>Тестова сторінка для перевірки</small></div></header>
+<div id="app"></div>
+</main>
+<script>
+(function(){
+// репліка: [італійська, вимова, переклад]; відповідь: [репліка, пояснення]; перша відповідь правильна
+var D=[
+{l:"A1",t:"In farmacia",u:"В аптеці",s:"У тебе два дні болить горло. Температури немає.",
+turns:[
+{q:["Buongiorno, mi dica.","буонджОрно, мі дІка","Добрий день, слухаю вас."],o:[
+[["Vorrei qualcosa per il mal di gola.","воррЕй куалькОза пер іль маль ді ґОла","Мені б щось від болю в горлі."],"Vorrei qualcosa per… : ввічливий спосіб попросити щось від чогось."],
+[["Vorrei qualcuno per il mal di gola.","воррЕй куалькУно пер іль маль ді ґОла","Мені б когось від болю в горлі."],"Qualcosa означає «щось», qualcuno означає «хтось»."],
+[["Sono mal di gola.","сОно маль ді ґОла","Я є біль у горлі."],"Біль «мають»: ho mal di gola, не sono."]]},
+{q:["Da quanto tempo ha mal di gola?","да куАнто тЕмпо а маль ді ґОла","Відколи у вас болить горло?"],o:[
+[["Da due giorni.","да дУе джОрні","Уже два дні."],"Da + час: дія почалася в минулому й триває досі."],
+[["Fra due giorni.","фра дУе джОрні","Через два дні."],"Fra (tra) вказує на майбутнє: «через два дні»."],
+[["Per due giorni fa.","пер дУе джОрні фа","(неправильна конструкція)"],"«Два дні тому» це due giorni fa, без per. А тут потрібно da due giorni."]]},
+{q:["Ha anche la febbre?","а Анке ла фЕббре","Чи є у вас також температура?"],o:[
+[["No, non ho la febbre.","но, нон о ла фЕббре","Ні, температури немає."],"Avere la febbre: мати температуру."],
+[["No, non sono la febbre.","но, нон сОно ла фЕббре","Ні, я не є температура."],"З febbre вживаємо avere, не essere."],
+[["No, non ho freddo.","но, нон о фрЕддо","Ні, мені не холодно."],"Avere freddo: мерзнути. Це не відповідь про температуру."]]},
+{q:["Preferisce le pastiglie o lo spray?","преферІше ле пастІльє о льо спрЕй","Ви хочете таблетки для розсмоктування чи спрей?"],o:[
+[["Preferisco le pastiglie, grazie.","преферІско ле пастІльє, ґрАціє","Краще таблетки, дякую."],"Preferisco… : мені більше підходить."],
+[["Sì, preferisco.","сі, преферІско","Так, я віддаю перевагу."],"На запитання «або… або» не відповідають «так». Назви, що саме."],
+[["Preferisce le pastiglie, grazie.","преферІше ле пастІльє, ґрАціє","Він або вона воліє таблетки, дякую."],"Про себе: preferisco. Preferisce: про вас (ввічливо) або про нього чи неї."]]}
+],
+end:["Va bene. Legga il foglietto e, se non passa, senta il medico.","ва бЕне. лЕґґа іль фольЕтто е, се нон пАсса, сЕнта іль мЕдіко","Добре. Прочитайте інструкцію, а якщо не минеться, зверніться до лікаря."],
+fin:"Vorrei qualcosa per il raffreddore",finu:"Склади прохання: «Мені б щось від застуди»."},
+{l:"A2",t:"Dal medico: in accettazione",u:"У реєстратурі поліклініки",s:"Ти записана на 10:30.",
+turns:[
+{q:["Buongiorno, ha già un appuntamento?","буонджОрно, а джа ун аппунтамЕнто","Добрий день, ви вже записані?"],o:[
+[["Sì, ho un appuntamento alle dieci e mezza.","сі, о ун аппунтамЕнто Алле дьЕчі е мЕдздза","Так, я записана на пів на одинадцяту."],"Avere un appuntamento: мати призначений прийом."],
+[["Vorrei prendere un appuntamento.","воррЕй прЕндере ун аппунтамЕнто","Я хотіла б записатися."],"Prendere un appuntamento означає записатися. А ти вже записана."],
+[["Vorrei spostare il mio appuntamento.","воррЕй спостАре іль мІо аппунтамЕнто","Я хотіла б перенести свій запис."],"Spostare un appuntamento означає перенести прийом."]]},
+{q:["Mi dà la tessera sanitaria, per favore?","мі да ла тЕссера санітАрія, пер фавОре","Дайте, будь ласка, медичну картку."],o:[
+[["Ecco la mia tessera sanitaria.","Екко ла мІа тЕссера санітАрія","Ось моя медична картка."],"Ecco… : ось, прошу."],
+[["Ecco la mia carta d'identità.","Екко ла мІа кАрта дідентітА","Ось моє посвідчення особи."],"Це інший документ. Просили tessera sanitaria."],
+[["Mi dà la tessera, per favore.","мі да ла тЕссера, пер фавОре","Дайте мені картку, будь ласка."],"Так ти сама просиш картку, а не віддаєш."]]},
+{q:["Ha l'impegnativa del medico?","а лімпеньятІва дель мЕдіко","У вас є направлення від лікаря?"],o:[
+[["Sì, eccola.","сі, Еккола","Так, ось воно."],"Impegnativa жіночого роду, тому eccola."],
+[["Sì, eccolo.","сі, Екколо","Так, ось він."],"Eccolo для чоловічого роду. Impegnativa: жіночий."],
+[["Sì, ho un impegno.","сі, о ун імпЕньо","Так, у мене є справа."],"Impegno це зайнятість. Направлення: impegnativa."]]},
+{q:["Deve pagare il ticket prima della visita.","дЕве паґАре іль тІкет прІма дЕлла вІзіта","Треба сплатити тікет перед прийомом."],o:[
+[["Va bene. Dove si paga?","ва бЕне. дОве сі пАґа","Добре. Де оплатити?"],"Dove si paga? : де платять."],
+[["Va bene. Quando si paga?","ва бЕне. куАндо сі пАґа","Добре. Коли платити?"],"Коли, вже сказали: prima della visita."],
+[["Va bene. Dove si compra il biglietto?","ва бЕне. дОве сі кОмпра іль більЕтто","Добре. Де купити квиток?"],"Biglietto: квиток. Тут ticket означає доплату за медичну послугу."]]}
+],
+end:["Alla cassa, al piano terra. Poi si accomodi in sala d'attesa.","Алла кАсса, аль пьЯно тЕрра. пОй сі аккОмоді ін сАла даттЕза","У касі на першому поверсі. Потім посидьте в залі очікування."],
+fin:"Devo spostare il mio appuntamento",finu:"Склади речення: «Мені треба перенести свій запис»."},
+{l:"B1",t:"In Questura",u:"У квестурі",s:"Твій дозвіл на проживання закінчується наступного місяця. Ти прийшла його продовжити.",
+turns:[
+{q:["Buongiorno. Per quale motivo è qui?","буонджОрно. пер куАле мотІво е куІ","Добрий день. З якої причини ви прийшли?"],o:[
+[["Devo rinnovare il permesso di soggiorno.","дЕво ріннОваре іль пермЕссо ді соджОрно","Мені треба продовжити дозвіл на проживання."],"Rinnovare: продовжити, поновити."],
+[["Devo ritirare il permesso di soggiorno.","дЕво рітірАре іль пермЕссо ді соджОрно","Мені треба забрати дозвіл на проживання."],"Ritirare: забрати вже готовий документ."],
+[["Devo richiedere il primo permesso di soggiorno.","дЕво рікьЄдере іль прІмо пермЕссо ді соджОрно","Мені треба подати на перший дозвіл."],"У тебе дозвіл уже є, тому не перший, а продовження."]]},
+{q:["Quando scade il permesso attuale?","куАндо скАде іль пермЕссо аттуАле","Коли закінчується чинний дозвіл?"],o:[
+[["Scade il mese prossimo.","скАде іль мЕзе прОссімо","Закінчується наступного місяця."],"Scadere: закінчуватися (про термін)."],
+[["È scaduto il mese scorso.","е скадУто іль мЕзе скОрсо","Закінчився минулого місяця."],"Це минулий час. Твій дозвіл ще чинний."],
+[["Scende il mese prossimo.","шЕнде іль мЕзе прОссімо","Спускається наступного місяця."],"Scendere: спускатися. Не плутай зі scadere."]]},
+{q:["Ha con sé la ricevuta delle Poste e le fototessere?","а кон се ла річевУта дЕлле пОсте е ле фототЕссере","У вас із собою квитанція з пошти й фото?"],o:[
+[["Sì, ho portato tutto, anche le fotocopie.","сі, о портАто тУтто, Анке ле фотокОпіє","Так, я принесла все, копії теж."],"Portare у passato prossimo з предметом: ho portato."],
+[["Sì, sono portata tutto, anche le fotocopie.","сі, сОно портАта тУтто, Анке ле фотокОпіє","(помилка з допоміжним дієсловом)"],"Коли є прямий додаток (tutto), потрібне avere: ho portato."],
+[["Sì, ho portato tutto, anche le fatture.","сі, о портАто тУтто, Анке ле фаттУре","Так, принесла все, рахунки теж."],"Fattura: рахунок. Копії: fotocopie."]]},
+{q:["Manca la fotocopia del passaporto.","мАнка ла фотокОпія дель пассапОрто","Бракує копії паспорта."],o:[
+[["Posso fare la copia e tornare oggi stesso?","пОссо фАре ла кОпія е торнАре Оджі стЕссо","Можна зробити копію й повернутися сьогодні ж?"],"Oggi stesso: сьогодні ж."],
+[["Posso fare la copia e tornare l'altro giorno?","пОссо фАре ла кОпія е торнАре лАльтро джОрно","(змішаний час)"],"L'altro giorno означає «нещодавно». «Іншого дня»: un altro giorno."],
+[["Può fare la copia e tornare oggi stesso?","пуО фАре ла кОпія е торнАре Оджі стЕссо","Ви можете зробити копію й повернутися сьогодні ж?"],"Può: про співрозмовника. Про себе: posso."]]}
+],
+end:["Sì, torni entro mezzogiorno allo sportello due.","сі, тОрні Ентро меддзоджОрно Алло спортЕлло дУе","Так, поверніться до полудня до віконця номер два."],
+fin:"Vorrei sapere a che punto è la mia pratica",finu:"Склади запитання: «Я хотіла б дізнатися, на якому етапі моя справа»."}
+];
+var app=document.getElementById("app"),cur,i,score,opts,done,showUa=true,showPr=true,pick=[],pool=[],finOk=false,mr=null,url=null,stream=null,recId=null,AU=null,msg="";
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function mix(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),x=a[k];a[k]=a[j];a[j]=x}return a}
+function say(t,slow){if(!window.speechSynthesis){note("Цей браузер не озвучує.");return}speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="it-IT";u.rate=slow?.65:.92;var v=speechSynthesis.getVoices().find(function(x){return /^it/i.test(x.lang)});if(v)u.voice=v;speechSynthesis.speak(u)}
+function note(t){msg=t;var n=document.getElementById("msg");if(n)n.textContent=t}
+function stopRec(){if(mr&&mr.state!=="inactive")mr.stop()}
+function dropRec(){if(mr){mr.onstop=null;stopRec();mr=null}if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}if(AU)AU.pause();if(url)URL.revokeObjectURL(url);url=null;recId=null;msg=""}
+function rec(id){if(mr&&mr.state==="recording"){stopRec();return}dropRec();recId=id;
+ if(!navigator.mediaDevices||!window.MediaRecorder){msg="Тут запис не працює. Відкрий у Safari або Chrome.";draw();return}
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){if(recId!==id){s.getTracks().forEach(function(t){t.stop()});return}stream=s;var ch=[];mr=new MediaRecorder(s);mr.ondataavailable=function(e){ch.push(e.data)};
+  mr.onstop=function(){url=URL.createObjectURL(new Blob(ch,{type:mr.mimeType}));s.getTracks().forEach(function(t){t.stop()});stream=null;mr=null;msg="Послухай зразок, потім себе.";draw()};mr.start();msg="Говори. Коли закінчиш, натисни «Готово».";draw()}).catch(function(){msg="Немає доступу до мікрофона.";draw()})}
+function line(p,id,who){var on=recId===id;return '<div class="ph"><div class="t"><span>'+who+'</span><b lang="it">'+esc(p[0])+'</b>'+(showPr?'<span style="display:block">'+esc(p[1])+'</span>':'')+(showUa?'<span style="display:block;color:var(--ink)">'+esc(p[2])+'</span>':'')+'</div><div class="bs"><button class="say" data-a="say" data-v="'+id+'" aria-label="Послухати">🔊</button><button class="say" data-a="slow" data-v="'+id+'" aria-label="Повільно">🐢</button></div>'+
+ '<div class="rp"><p role="status"'+(on?' id="msg">'+msg:'>')+'</p><div class="rb"><button data-a="rec" data-v="'+id+'">'+(on&&mr?"⏹ Готово":"🎤 Записати себе")+'</button>'+(on&&url?'<button data-a="me">▶ Мій запис</button>':'')+'</div></div></div>'}
+function get(id){var p=id.split("_"),T=cur.turns[p[1]];return p[0]==="q"?T.q:p[0]==="a"?T.o[0][0]:cur.end}
+function list(){dropRec();cur=null;app.innerHTML='<h1>Parliamo!</h1><p class="lead">А тепер поговоримо! Обери ситуацію.</p><div class="tiles">'+D.map(function(d,k){return '<button class="tile" data-a="open" data-v="'+k+'"><span class="e">'+d.l+'</span><span><b lang="it">'+d.t+'</b><span>'+d.u+'</span></span></button>'}).join("")+'</div>'}
+function start(k){cur=D[k];i=0;score=0;finOk=false;pick=[];pool=mix(cur.fin.split(" ").map(function(_,n){return n}));next()}
+function next(){dropRec();done=null;if(i<cur.turns.length)opts=mix([0,1,2]);draw();scrollTo(0,0)}
+function draw(){var h='<button class="back" data-a="list">← Усі ситуації</button><h1 lang="it">'+cur.t+'</h1><p class="lead">'+cur.l+" · "+cur.s+'</p><div class="chips"><button class="chip'+(showUa?" on":"")+'" data-a="ua">Переклад</button><button class="chip'+(showPr?" on":"")+'" data-a="pr">Транскрипція</button></div>';
+ var n=cur.turns.length;
+ if(i<n){var T=cur.turns[i];h+='<p class="prog">Крок '+(i+1)+' з '+n+'</p><div class="bar"><i style="width:'+i/n*100+'%"></i></div>'+line(T.q,"q_"+i,"Співрозмовник")+'<div class="q"><h3>Що ти відповіси?</h3>'+opts.map(function(o){var cls=done!==null?(o===0?" ok":o===done?" no":""):"";return '<button class="opt'+cls+'" data-a="ans" data-v="'+o+'" lang="it">'+(cls===" ok"?"✓ ":cls===" no"?"✗ ":"")+esc(T.o[o][0][0])+'</button>'}).join("")+'</div>';
+  if(done!==null){h+='<div class="exp"><b class="'+(done===0?'good">Правильно!':'bad">Не зовсім.')+'</b> '+(done===0?esc(T.o[0][1]):"<br>Твій варіант: "+esc(T.o[done][0][2])+" "+esc(T.o[done][1]))+'</div>'+(done===0?'':'<div class="exp">Правильна відповідь: '+esc(T.o[0][1])+'</div>')+'<p><b>Повтори фразу:</b></p>'+line(T.o[0][0],"a_"+i,"Ти")+'<button class="btn" data-a="next">Продовжити</button>'}}
+ else{h+=line(cur.end,"e_0","Співрозмовник")+'<div class="q"><h3>Підсумкове завдання</h3><p>'+cur.finu+'</p><div class="slot">'+pick.map(function(x){return '<button class="wd" data-a="un" data-v="'+x+'">'+cur.fin.split(" ")[x]+'</button>'}).join("")+'</div><div class="pool">'+pool.filter(function(x){return pick.indexOf(x)<0}).map(function(x){return '<button class="wd" data-a="wd" data-v="'+x+'">'+cur.fin.split(" ")[x]+'</button>'}).join("")+'</div>';
+  if(pick.length===pool.length){var w=cur.fin.split(" ");finOk=pick.map(function(x){return w[x]}).join(" ")===cur.fin;h+=finOk?'<div class="res y">Правильно! '+cur.fin+'</div>':'<div class="res n">Порядок інший. Торкнись слова вгорі, щоб повернути.</div>'}
+  h+='</div>';if(finOk&&pick.length===pool.length)h+='<div class="box" style="text-align:center"><b>Діалог пройдено</b><p class="lead">З першої спроби: '+score+' з '+n+'</p><button class="btn" data-a="again">Пройти ще раз</button><button class="btn alt" data-a="list">Інша ситуація</button></div>'}
+ app.innerHTML=h}
+app.onclick=function(e){var b=e.target.closest("[data-a]");if(!b)return;var a=b.dataset.a,v=b.dataset.v;
+ if(a==="open")start(+v);else if(a==="list"){speechSynthesis&&speechSynthesis.cancel();list()}else if(a==="say"||a==="slow"){if(AU)AU.pause();say(get(v)[0],a==="slow")}
+ else if(a==="rec"){window.speechSynthesis&&speechSynthesis.cancel();rec(v)}else if(a==="me"){window.speechSynthesis&&speechSynthesis.cancel();AU=new Audio(url);AU.play()}
+ else if(a==="ua"){showUa=!showUa;draw()}else if(a==="pr"){showPr=!showPr;draw()}else if(a==="ans"){if(done!==null)return;done=+v;if(done===0)score++;draw()}
+ else if(a==="next"){i++;next()}else if(a==="wd"){pick.push(+v);draw()}else if(a==="un"){pick.splice(pick.indexOf(+v),1);finOk=false;draw()}else if(a==="again")start(D.indexOf(cur))};
+list();
+})();
+</script>
+</body>
+</html>

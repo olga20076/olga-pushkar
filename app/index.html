@@ -695,7 +695,7 @@ document.querySelectorAll("[data-i]").forEach(function(e){e.outerHTML=ic(e.datas
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 var SECS=["home","how","phr","par","sto","bld","mis","b1","b1info","quiz","oral","writ","set","tpl","glo","plan"],TAB={how:"home",par:"home",sto:"home",bld:"home",b1info:"b1",quiz:"b1",oral:"b1",writ:"b1",plan:"b1",tpl:"home",glo:"home"};
-function show(id){SP++;stop();if(window.PAR){if(id==="par")PAR.home();else PAR.stop()}SECS.forEach(function(s){$(s).hidden=s!==id});document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("on",t.dataset.go===(TAB[id]||id))});if(id==="mis")misDraw();$("cpr").hidden=id==="home"||id==="set";$("wc").hidden=true;if(id==="sto")stoList();if(id==="bld"&&!BL)bldStart();if(id==="quiz"&&!QS)quizStart();if(id==="plan"||id==="b1")planDraw();scrollTo(0,0)}
+function show(id){SP++;stop();if(window.PAR){if(id==="par")PAR.home();else PAR.stop()}else if(id==="par")parLoad();SECS.forEach(function(s){$(s).hidden=s!==id});document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("on",t.dataset.go===(TAB[id]||id))});if(id==="mis")misDraw();$("cpr").hidden=id==="home"||id==="set";$("wc").hidden=true;if(id==="sto")stoList();if(id==="bld"&&!BL)bldStart();if(id==="quiz"&&!QS)quizStart();if(id==="plan"||id==="b1")planDraw();scrollTo(0,0)}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(b)show(b.dataset.go)});
 /* Озвучення */
 var CUR=null;
@@ -915,7 +915,8 @@ var DP=null;addEventListener("beforeinstallprompt",function(e){e.preventDefault(
 if(!(navigator.standalone||matchMedia("(display-mode: standalone)").matches)&&/iPhone|iPad/.test(navigator.userAgent))$("inst").hidden=false;
 $("inst").onclick=function(){if(DP){DP.prompt();DP=null;return}$("insth").hidden=!$("insth").hidden;$("insth").innerHTML="<b>iPhone:</b> у Safari натисни «Поділитися», потім «На екран Додому» і «Додати».<br><b>Android:</b> відкрий меню Chrome і вибери «Встановити застосунок»."};
 window.IO={PRB:PRB,PRN:PRN,stop:stop,voice:voice,slow:function(){return ls("slow")==="1"}};
-var ps=document.createElement("script");ps.src="parliamo.js";document.body.appendChild(ps);
+var parBusy=false;function parLoad(){if(window.PAR||parBusy)return;parBusy=true;var box=document.getElementById("par-app");box.innerHTML='<p class="lead">Завантажую діалоги…</p>';var ps=document.createElement("script");ps.src="parliamo.js";ps.onload=function(){parBusy=false};ps.onerror=function(){parBusy=false;ps.remove();box.innerHTML='<p class="lead">Не вдалося завантажити. Перевір інтернет.</p><button class="btn" id="par-retry">Спробувати ще раз</button>';document.getElementById("par-retry").onclick=parLoad};document.body.appendChild(ps)}
+parLoad();
 theme();show("home");
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
 })();

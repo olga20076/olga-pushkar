@@ -19,3 +19,4 @@
 #par-app .opt.ok{background:var(--okbg)}
 #par-app .opt.no{background:var(--badbg)}
 #par-app.kisa .msg:not(.me)::before{content:"Кіса"}
+#par-app.nopr .opt .pr{display:none}

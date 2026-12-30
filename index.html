@@ -966,6 +966,32 @@
       .hero .hero-photo { width: auto; height: clamp(180px, calc(100svh - 480px), 260px); }
       .hero p { margin-bottom: 0; }
     }
+    /* Phone: book on first screen, "fits you" higher, compact upcoming books */
+    .hero-pick { display: none; }
+    .price-tag .price-note { width: 0; min-width: 100%; }
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 1.75rem; }
+      .hero .hero-photo { height: clamp(140px, calc(100svh - 500px), 240px); }
+      .hero-grid > .hero-pick { display: block; order: 2; text-align: center; font-size: 0.9rem; line-height: 1.4; }
+      .hero-pick strong { display: block; font-size: 1rem; }
+      .hero-pick > span { display: block; }
+      .hero-price { font-weight: 700; }
+      .featured-info { display: flex; flex-direction: column; align-items: flex-start; }
+      .featured-info > * { order: 3; }
+      .featured-info > .status-pill, .featured-info > h3, .featured-info > .book-subtitle { order: 1; }
+      .featured-info > .fit-grid { order: 2; margin: 0 0 16px; }
+      .series-steps { gap: 22px; }
+      .step-arrow { display: none; }
+      .series-step { display: grid; grid-template-columns: 96px 1fr; column-gap: 14px; align-content: start; }
+      .series-step .book-cover-wrap { grid-column: 1; grid-row: 1 / span 3; max-width: 96px; margin: 0; align-self: start; }
+      .series-step > .book-purpose, .series-step > h4, .series-step > p { grid-column: 2; justify-self: start; }
+      .series-step h4 { font-size: 1.15rem; }
+      .series-step .step-num { width: 26px; height: 26px; font-size: 0.8rem; top: 4px; left: 4px; }
+    }
+    @media (max-width: 360px) {
+      .hero h1 { font-size: 1.5rem; }
+      .hero .hero-photo { height: 120px; }
+    }
   </style>
   <link rel="canonical" href="https://olga-pushkar.vercel.app/" />
   <meta property="og:url" content="https://olga-pushkar.vercel.app/" />
@@ -1017,6 +1043,11 @@
       <div class="hero-card">
         <img src="book-main.jpg" data-i18n-alt="book1_title" alt="Italiano con Olga: Говоримо відразу — обкладинка" class="hero-photo" />
       </div>
+      <div class="hero-pick">
+        <strong data-i18n="book1_title">Italiano con Olga: Говоримо відразу</strong>
+        <span data-i18n="book1_sub">Італійська для україномовних • з нуля • уроки 0–30</span>
+        <span class="hero-price">20,79 € · <span class="price-note" data-i18n="price_note">актуальну ціну дивіться на Amazon</span></span>
+      </div>
     </div>
   </section>
 
@@ -1064,6 +1095,7 @@
             <div class="price-tag">
               20,79 €
               <small data-i18n="book1_format">Друковане видання • Amazon.it</small>
+              <small class="price-note" data-i18n="price_note">актуальну ціну дивіться на Amazon</small>
             </div>
             <a
               href="https://amzn.eu/d/00X3mM5B"
@@ -1501,6 +1533,7 @@
         trust2: "рік початку роботи медіаторкою в Італії",
         trust3: "друкована книга з доставкою",
         buy_bar: "Купити на Amazon →",
+        price_note: "актуальну ціну дивіться на Amazon",
         stat3: "одна вже видана, чотири готуються у серії «Italiano con Olga»",
         crea_tag: "Творчість та будні",
         crea_title: "3D-історії про Італію та мою перську кицю",
@@ -1621,6 +1654,7 @@
         trust2: "anno di inizio come mediatrice in Italia",
         trust3: "libro cartaceo con consegna",
         buy_bar: "Acquista su Amazon →",
+        price_note: "il prezzo aggiornato è su Amazon",
         stat3: "uno già pubblicato, quattro in preparazione nella collana «Italiano con Olga»",
         crea_tag: "Creatività e racconti",
         crea_title: "Storie in 3D sull'Italia e la mia gatta persiana",

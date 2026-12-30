@@ -73,8 +73,8 @@ h3 small{font-size:1.2rem}
 .price{text-align:center;font-size:.85rem;margin:8px 0 4px;font-weight:600}
 .since{text-align:right;font-size:.68rem;text-transform:uppercase;font-weight:700;color:var(--red)}
 #lesson{padding-bottom:28px}
-.pages{display:flex;gap:14px;margin-top:8px}
-.pages img{width:calc(50% - 7px);background:#fff;padding:6px;box-shadow:0 8px 20px #17302226;aspect-ratio:440/624;object-fit:contain;align-self:flex-start}
+.pages{display:flex;gap:14px;margin-top:8px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+.pages img{flex:0 0 calc(50% - 7px);width:calc(50% - 7px);min-width:0;scroll-snap-align:start;background:#fff;padding:6px;box-shadow:0 4px 12px #17302226;aspect-ratio:440/624;object-fit:contain;align-self:flex-start}
 .pager{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--green);margin-top:8px}
 .pager button{min-height:48px;min-width:44px;font-weight:700}
 .pager b{color:var(--red)}
@@ -135,24 +135,82 @@ footer .links{color:var(--red);font-size:.9rem}
 .pick-t b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.25rem}
 .pick-t span{font-size:.75rem;font-weight:600}
 .pick-btn{display:flex;align-items:center;min-height:48px;padding:0 18px;background:var(--red);color:#fff;font-weight:700;flex:none}
+.nav{position:relative;gap:8px}
+.logo{margin-right:auto;white-space:nowrap}
+#mainNav{display:none;position:absolute;top:100%;left:0;right:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--green);padding:4px 20px 8px}
+#mainNav.open{display:block}
+#mainNav a{display:flex;align-items:center;min-height:48px;font-weight:700}
+.menu-toggle{order:3;min-width:44px;min-height:44px;font-size:1.4rem}
+.kicker{font-weight:700;font-size:.95rem;margin:0 0 10px}
+section{scroll-margin-top:12px}
+@media(max-width:380px){.logo{font-size:1.25rem}.lang-btn{min-width:36px}}
+@media(min-width:700px){
+.wrap{max-width:720px}
+.books{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+.bk:nth-last-child(2){border-bottom:1px solid var(--green)}
+}
+@media(min-width:960px){
+.wrap{max-width:1180px;padding:0 40px}
+section{padding:56px 0}
+.nav{min-height:76px}
+#mainNav{display:flex;position:static;border:0;padding:0;gap:28px;background:none;margin-right:16px}
+#mainNav a{font-size:.92rem}
+.menu-toggle{display:none}
+.top{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;max-width:1180px;margin:0 auto;padding:48px 40px 24px;align-items:center}
+.top .wrap{padding:0}
+.top .hero{padding:0}
+.top .micro{padding:40px}
+h1{font-size:4.6rem}
+h2{font-size:3.6rem}
+.kicker{font-size:1.1rem;margin-bottom:8px}
+.pick{margin-top:20px}
+.showcase{display:grid;grid-template-columns:1.6fr 1fr;gap:56px;align-items:center}
+.feature{gap:36px}
+.spread{flex-basis:66%}
+.feature h3{font-size:2.8rem}
+.feature p{font-size:1.05rem}
+#lesson>.wrap{max-width:980px}
+.pages{gap:24px}
+.pages img{flex-basis:calc(50% - 12px);width:calc(50% - 12px)}
+.game .wrap{max-width:900px}
+.books{column-gap:48px}
+.bk{grid-template-columns:36% 30px 1fr;gap:16px;padding:24px 0}
+.parl .wrap{display:block}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.tools li{flex-direction:column;border-bottom:0;border-top:1px solid var(--green)}
+#about>.wrap{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;padding-bottom:40px}
+#about .lab{grid-column:1/-1}
+#about h2{grid-column:1}
+#about .lead{grid-column:1}
+.about-more{grid-column:2;grid-row:2/span 2}
+.stats{margin-top:0}
+.kisa img{max-width:220px}
+.green-btn{max-width:420px;margin-left:auto;margin-right:auto}
+#lesson>.wrap>.red-btn,#lesson>.wrap:last-child .red-btn{max-width:420px;margin-left:auto;margin-right:auto}
+}
+html[lang="it"] .tr{display:none}
   </style>
   <link rel="canonical" href="https://olga-pushkar.vercel.app/" />
   <meta property="og:url" content="https://olga-pushkar.vercel.app/" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%231E5631%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2744%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2734%27%20fill%3D%27%23fff%27%20text-anchor%3D%27middle%27%3EIO%3C/text%3E%3C/svg%3E" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "Italiano con Olga: Говоримо відразу", "author": {"@type": "Person", "name": "Ольга Пушкар", "alternateName": "Olga Pushkar"}, "inLanguage": ["uk", "it"], "url": "https://olga-pushkar.vercel.app/", "image": "https://olga-pushkar.vercel.app/book-main.jpg", "sameAs": "https://amzn.eu/d/00X3mM5B"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "Italiano con Olga: Говоримо відразу", "author": {"@type": "Person", "name": "Ольга Пушкар", "alternateName": "Olga Pushkar"}, "inLanguage": ["uk", "it"], "url": "https://olga-pushkar.vercel.app/", "image": "https://olga-pushkar.vercel.app/book-main.jpg", "sameAs": "https://www.amazon.it/dp/B0HRLWZ4B1"}</script>
 </head>
 <body>
 <header><div class="wrap nav">
 <a href="#" class="logo">Italiano con Olga</a>
+<nav id="mainNav" aria-label="Розділи сайту" data-i18n-label="n_nav"><a href="#books" data-i18n="nav_books">Книги</a><a href="#lesson" data-i18n="n_nlesson">Безкоштовний урок</a><a href="#projects" data-i18n="n_ntrain">Тренажери</a><a href="#about" data-i18n="n_nabout">Про авторку</a><a href="#contacts" data-i18n="nav_contacts">Контакти</a></nav>
+<button type="button" class="menu-toggle" id="menuToggle" aria-controls="mainNav" aria-expanded="false" aria-label="Відкрити меню">☰</button>
 <div class="lang-switch" role="group" aria-label="Мова сайту" data-i18n-label="language_label">
 <button class="lang-btn active" id="btn-uk" data-i18n="switch_uk" data-i18n-label="language_uk" aria-label="Українська" aria-pressed="true" onclick="setLang('uk')">УКР</button><span aria-hidden="true">/</span><button class="lang-btn" id="btn-it" data-i18n="switch_it" data-i18n-label="language_it" aria-label="Італійська" aria-pressed="false" onclick="setLang('it')">ІТ</button>
 </div></div></header>
 <main>
+<div class="top">
 <section class="hero"><div class="wrap">
 <div class="lab"><span data-i18n="n_who" class="eyebrow">Ольга Пушкар / Верчеллі</span><span data-i18n="n_auth" class="num">Авторські підручники</span></div>
 <h1><span data-i18n="n_h1a">Тобі завтра</span><br><span data-i18n="n_h1b">до лікаря.</span><br><em data-i18n="n_h1c">Що скажеш?</em></h1>
+<p class="kicker" data-i18n="n_kicker">Авторські підручники італійської для україномовних</p>
 <p data-i18n="n_lead" class="lead">Італійська, яку можна використати вже сьогодні. Почнімо з однієї фрази.</p>
-<div class="pick"><img src="book-front.jpg" alt="" width="54" height="90"><div class="pick-t"><b lang="it">Italiano con Olga</b><span>20,79 € · <span data-i18n="price_note">актуальну ціну дивіться на Amazon</span></span></div><a class="pick-btn" href="https://amzn.eu/d/00X3mM5B" target="_blank" rel="noopener" data-i18n="n_pick">Купити</a></div>
+<div class="pick"><img src="book-front.jpg" alt="" width="54" height="90"><div class="pick-t"><b lang="it">Italiano con Olga</b><span>20,79 € · <span data-i18n="price_note">актуальну ціну дивіться на Amazon</span></span></div><a class="pick-btn" href="https://www.amazon.it/dp/B0HRLWZ4B1" target="_blank" rel="noopener" data-i18n="n_pick">Купити</a></div>
 </div></section>
 <section class="dark micro"><div class="wrap">
 <div class="mh"><b>01</b><div><span data-i18n="n_mt" class="eyebrow light">Мікроурок · Лікар</span><small data-i18n="n_mp">Урок 5 · сторінка 42</small></div></div>
@@ -162,25 +220,29 @@ footer .links{color:var(--red);font-size:.9rem}
 <ol><li><i>1</i><span data-i18n="n_s1">Читаю</span></li><li><i>2</i><span data-i18n="n_s2">Повторюю</span></li><li><i>3</i><span data-i18n="n_s3">Без підказки</span></li></ol>
 <a class="go yellow" href="app/"><span data-i18n="n_try">Спробувати діалог у тренажері</span> →</a>
 </div></section>
+</div>
 <section id="books"><div class="wrap">
 <div class="lab"><span data-i18n="n_bk" class="eyebrow">Підручник, який продовжує розмову</span></div>
 <hr>
-<div class="feature"><div class="spread"><img class="front" src="book-front.jpg" alt="Обкладинка: Italiano con Olga" width="420" height="704"><img class="page" src="lesson-3.jpg" alt="" loading="lazy"></div>
+<div class="showcase"><div class="feature"><div class="spread"><img class="front" src="book-front.jpg" alt="Обкладинка: Italiano con Olga" width="420" height="704"><img class="page" src="page-42.jpg" alt="Сторінка 42 підручника, урок 5 «Лікар»" loading="lazy"></div>
 <div><h3 data-i18n="n_speak">Говоримо відразу.</h3>
 <p data-i18n="n_31" class="red">31 урок</p><p data-i18n="n_220">220 сторінок</p>
 <p data-i18n="n_pron" class="b">Вимова українськими літерами</p></div></div>
+<div class="buy">
 <p data-i18n="n_real" class="muted">Справжня книга. Справжні сторінки.</p>
-<a class="btn red-btn" href="https://amzn.eu/d/00X3mM5B" target="_blank" rel="noopener"><span data-i18n="n_buy">Купити паперову книгу на Amazon</span> →</a>
+<a class="btn red-btn" href="https://www.amazon.it/dp/B0HRLWZ4B1" target="_blank" rel="noopener"><span data-i18n="n_buy">Купити паперову книгу на Amazon</span> →</a>
 <p class="price">20,79 € · <span data-i18n="price_note">актуальну ціну дивіться на Amazon</span></p>
 <a class="go" href="#lesson"><span data-i18n="pdf_btn">Читати безкоштовний урок</span> ↗</a>
 <p data-i18n="n_since" class="since">Досвід медіації з 2002 року</p>
+</div>
+</div>
 </div></section>
 <section id="lesson"><div class="wrap">
 <div class="lab"><span data-i18n="n_try2" class="eyebrow">Спробуй перед покупкою</span><span data-i18n="n_l2" class="num">02 / Безкоштовний урок</span></div>
 <h2><span data-i18n="n_opena">Відкрий</span><br><em data-i18n="n_openb">перший урок.</em></h2>
 <div id="lessonOriginal">
 <p data-i18n="n_ld" class="lead">Урок 1. Знайомство. Гортай 8 сторінок безкоштовного пробного уроку, як у книжці.</p>
-<div class="pages" id="lessonScroll" role="region" aria-label="Сторінки пробного уроку"><img id="pgA" src="lesson-3.jpg" alt="Безкоштовний урок, сторінка 1 з 8"><img id="pgB" src="lesson-4.jpg" alt="Безкоштовний урок, сторінка 2 з 8"></div>
+<div class="pages" id="lessonScroll" tabindex="0" role="region" aria-label="Сторінки пробного уроку" data-i18n-label="n_lessonreg"><img src="lesson-3.jpg" alt="Безкоштовний урок, сторінка 1 з 8"><img src="lesson-4.jpg" alt="Безкоштовний урок, сторінка 2 з 8"><img src="lesson-5.jpg" alt="Безкоштовний урок, сторінка 3 з 8" loading="lazy"><img src="lesson-6.jpg" alt="Безкоштовний урок, сторінка 4 з 8" loading="lazy"><img src="lesson-7.jpg" alt="Безкоштовний урок, сторінка 5 з 8" loading="lazy"><img src="lesson-8.jpg" alt="Безкоштовний урок, сторінка 6 з 8" loading="lazy"><img src="lesson-1.jpg" alt="Безкоштовний урок, сторінка 7 з 8" loading="lazy"><img src="lesson-2.jpg" alt="Безкоштовний урок, сторінка 8 з 8" loading="lazy"></div>
 <div class="pager"><button type="button" id="pgPrev" onclick="lessonMove(-1)">‹ <span data-i18n="n_prev">Попередня</span></button><b id="pgNum" aria-live="polite">1 / 8</b><button type="button" id="pgNext" onclick="lessonMove(1)"><span data-i18n="n_next">Наступна</span> ›</button></div>
 </div>
 <div class="lesson-copy" id="lessonItalian" lang="it" hidden>
@@ -246,9 +308,11 @@ footer .links{color:var(--red);font-size:.9rem}
 <div class="lab"><span data-i18n="n_name" class="eyebrow">Ольга Пушкар</span><span data-i18n="n_l5" class="num">05 / Про авторку</span></div>
 <h2><span data-i18n="n_twoa">Між двома</span><br><em data-i18n="n_twob">культурами.</em></h2>
 <p data-i18n="n_me" class="lead">Мене звати Ольга Пушкар. Живу у Верчеллі, працюю міжкультурною медіаторкою та створюю матеріали для україномовних дорослих.</p>
+<div class="about-more">
 <div class="stats"><div><b>26</b><span data-i18n="n_y1">років в Італії</span></div><div><b>11</b><span data-i18n="n_y2">років учителювання</span></div><div><b>2002</b><span data-i18n="n_y3">рік початку медіації</span></div></div>
 <h3 data-i18n="n_why">Чому саме така методика?</h3>
 <p data-i18n="n_whyd">Мовна практика виростає з реальних ситуацій: лікарня, школа, державні установи, робота. Вимова, пояснення українською й повторення вголос допомагають перейти від слова до власної фрази.</p>
+</div>
 </div>
 <div class="dark collab"><div class="wrap"><span data-i18n="n_pub" class="eyebrow light">Для видавців та освітніх центрів</span><h3 data-i18n="n_co">Авторська співпраця</h3><p data-i18n="n_cod">Розробка матеріалів L2, педагогічна редактура, двомовна адаптація та цифрові навчальні модулі.</p><a class="go yellow" href="https://www.instagram.com/olga.pushkar" target="_blank" rel="noopener"><span data-i18n="n_talk">Обговорити проєкт</span> →</a></div></div>
 </section>
@@ -263,6 +327,13 @@ footer .links{color:var(--red);font-size:.9rem}
   <script>
     const translations = {
       uk: {
+        n_kalt: "Кіса, перська киця",
+        n_lessonreg: "Сторінки пробного уроку",
+        n_nav: "Розділи сайту",
+        n_nabout: "Про авторку",
+        n_ntrain: "Тренажери",
+        n_nlesson: "Безкоштовний урок",
+        n_kicker: "Авторські підручники італійської для україномовних",
         n_pick: "Купити",
         n_kd: "Історії про Італію, 3D-анімація й маленькі пригоди нашої киці.",
         n_kisa: "А ще є Кіса…",
@@ -470,6 +541,13 @@ footer .links{color:var(--red);font-size:.9rem}
         foot_note: "Авторські підручники італійської мови та цифрові проєкти"
       },
       it: {
+        n_kalt: "Kisa, la gatta persiana",
+        n_lessonreg: "Pagine della lezione di prova",
+        n_nav: "Sezioni del sito",
+        n_nabout: "Chi sono",
+        n_ntrain: "Esercizi",
+        n_nlesson: "Lezione gratuita",
+        n_kicker: "Manuali d’autore di italiano per ucrainofoni",
         n_pick: "Compra",
         n_kd: "Storie sull’Italia, animazioni 3D e le piccole avventure della nostra gatta.",
         n_kisa: "E poi c’è Kisa…",
@@ -496,10 +574,10 @@ footer .links{color:var(--red);font-size:.9rem}
         n_ask: "Chiedi l’accesso:",
         n_sb: "Come si scrive una lettera in italiano? Correzioni e spiegazioni in ucraino.",
         n_test: "In prova",
-        n_openapp: "Apri l’allenatore",
+        n_openapp: "Apri lo strumento",
         n_pd: "Frasario con audio, pronuncia in lettere ucraine, errori tipici, modelli di lettere, preparazione al CILS B1.",
         n_10: "10 dialoghi dalla vita reale",
-        n_free: "Allenatore gratuito",
+        n_free: "Strumento gratuito per esercitarsi",
         n_nd: "Il libro dà il metodo. Gli strumenti aiutano a usarlo parlando, scrivendo e nella vita.",
         n_nearb: "sempre con te.",
         n_neara: "L’italiano",
@@ -543,7 +621,7 @@ footer .links{color:var(--red);font-size:.9rem}
         n_31: "31 lezioni",
         n_speak: "Parliamo da subito.",
         n_bk: "Il manuale che continua la conversazione",
-        n_try: "Prova il dialogo nell’allenatore",
+        n_try: "Prova il dialogo per esercitarti",
         n_s3: "Senza aiuto",
         n_s2: "Ripeto",
         n_s1: "Leggo",
@@ -566,7 +644,7 @@ footer .links{color:var(--red);font-size:.9rem}
         logo_name: "Olga Pushkar",
         copyright_place: "© 2026 Olga Pushkar · Vercelli, Italia",
         description: "Manuali di italiano per ucraini di Olga Pushkar. Prova la lezione gratuita e l’esercizio.",
-        nav_books: "I miei libri",
+        nav_books: "Libri",
         nav_lesson: "Lezione gratuita",
         continue_title: "Continua con il manuale",
         continue_body: "Nel libro trovi 31 lezioni con dialoghi, esercizi e spiegazioni in ucraino.",
@@ -683,26 +761,34 @@ footer .links{color:var(--red);font-size:.9rem}
       it: "Italiano per ucraini: il manuale Italiano con Olga"
     };
 
-    let pg = 0;
     function lessonMove(dir) {
-      pg = Math.max(0, Math.min(7, pg + dir));
-      const a = document.getElementById('pgA'), b = document.getElementById('pgB');
-      [[a, pg], [b, pg + 1]].forEach(([img, n]) => {
-        img.style.visibility = n > 7 ? 'hidden' : 'visible';
-        if (n <= 7) { img.src = 'lesson-' + [3,4,5,6,7,8,1,2][n] + '.jpg'; img.alt = 'Безкоштовний урок, сторінка ' + (n + 1) + ' з 8'; }
-      });
-      document.getElementById('pgNum').textContent = (pg + 1) + ' / 8';
-      document.getElementById('pgPrev').disabled = pg === 0;
-      document.getElementById('pgNext').disabled = pg === 7;
+      const el = document.getElementById('lessonScroll');
+      el.scrollBy({ left: dir * (el.firstElementChild.offsetWidth + 14), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
     (function () {
-      const el = document.getElementById('lessonScroll'); let x = null;
-      el.addEventListener('touchstart', e => { x = e.touches[0].clientX; }, { passive: true });
-      el.addEventListener('touchend', e => { if (x === null) return; const d = e.changedTouches[0].clientX - x; if (Math.abs(d) > 40) lessonMove(d < 0 ? 1 : -1); x = null; });
-      lessonMove(0);
+      const el = document.getElementById('lessonScroll');
+      function update() {
+        const max = el.scrollWidth - el.clientWidth;
+        const i = max > 0 && el.scrollLeft >= max - 4 ? 7 : Math.round(el.scrollLeft / (el.firstElementChild.offsetWidth + 14));
+        document.getElementById('pgNum').textContent = (i + 1) + ' / 8';
+        document.getElementById('pgPrev').disabled = el.scrollLeft < 4;
+        document.getElementById('pgNext').disabled = max > 0 && el.scrollLeft >= max - 4;
+      }
+      el.addEventListener('scroll', update, { passive: true });
+      update();
     })();
 
-    
+    function setMenu(open) {
+      document.getElementById('mainNav').classList.toggle('open', open);
+      const button = document.getElementById('menuToggle');
+      const t = translations[document.documentElement.lang] || translations.uk;
+      button.setAttribute('aria-expanded', open);
+      button.setAttribute('aria-label', open ? t.menu_close : t.menu_open);
+    }
+    document.getElementById('menuToggle').addEventListener('click', () => setMenu(!document.getElementById('mainNav').classList.contains('open')));
+    document.querySelectorAll('#mainNav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
     function setLang(lang) {
       const t = translations[lang];
       if (!t) return;
@@ -721,6 +807,14 @@ footer .links{color:var(--red);font-size:.9rem}
       document.getElementById('lessonItalian').hidden = lang !== 'it';
 
       document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t[el.dataset.i18n]; });
+      document.querySelectorAll('#lessonScroll img').forEach((el, i) => { el.alt = (lang === 'it' ? 'Lezione gratuita in ucraino, pagina ' : 'Безкоштовний урок, сторінка ') + (i + 1) + (lang === 'it' ? ' di 8' : ' з 8'); });
+      const front = document.querySelector('.front');
+      document.querySelector('.spread .page').alt = lang === 'it' ? 'Pagina 42 del manuale, lezione 5 sul medico (in ucraino)' : 'Сторінка 42 підручника, урок 5 «Лікар»';
+      front.alt = (lang === 'it' ? 'Copertina: ' : 'Обкладинка: ') + 'Italiano con Olga';
+      document.querySelector('.kisa img').alt = t.n_kalt;
+      const titlesBooks = { uk: ['Ciao, Італіє!', 'Граматика простими словами', 'Практичний курс', 'Obiettivo Cittadinanza'], it: ['Ciao, Italia!', 'Grammatica in parole semplici', 'Corso pratico', 'Obiettivo Cittadinanza'] };
+      document.querySelectorAll('.bk img').forEach((el, i) => { el.alt = titlesBooks[lang][i]; });
+      setMenu(document.getElementById('mainNav').classList.contains('open'));
       document.querySelectorAll('[data-i18n-label]').forEach(el => el.setAttribute('aria-label', t[el.dataset.i18nLabel]));
       document.querySelectorAll('[data-i18n-alt]').forEach(el => { el.alt = (lang === 'it' ? 'Copertina originale in ucraino: ' : 'Обкладинка: ') + t[el.dataset.i18nAlt]; });
       if (window.gameRefresh) window.gameRefresh();

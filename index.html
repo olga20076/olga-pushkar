@@ -129,6 +129,12 @@ footer .links{color:var(--red);font-size:.9rem}
 .copy a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:360px){.micro ol{flex-wrap:wrap}.feature{flex-direction:column}.spread{flex-basis:auto;width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.pick{display:flex;align-items:center;gap:12px;border-block:1px solid var(--green);padding:10px 0;margin-top:4px}
+.pick img{width:48px;height:auto;flex:none}
+.pick-t{flex:1;min-width:0;line-height:1.3}
+.pick-t b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.25rem}
+.pick-t span{font-size:.75rem;font-weight:600}
+.pick-btn{display:flex;align-items:center;min-height:48px;padding:0 18px;background:var(--red);color:#fff;font-weight:700;flex:none}
   </style>
   <link rel="canonical" href="https://olga-pushkar.vercel.app/" />
   <meta property="og:url" content="https://olga-pushkar.vercel.app/" />
@@ -146,6 +152,7 @@ footer .links{color:var(--red);font-size:.9rem}
 <div class="lab"><span data-i18n="n_who" class="eyebrow">Ольга Пушкар / Верчеллі</span><span data-i18n="n_auth" class="num">Авторські підручники</span></div>
 <h1><span data-i18n="n_h1a">Тобі завтра</span><br><span data-i18n="n_h1b">до лікаря.</span><br><em data-i18n="n_h1c">Що скажеш?</em></h1>
 <p data-i18n="n_lead" class="lead">Італійська, яку можна використати вже сьогодні. Почнімо з однієї фрази.</p>
+<div class="pick"><img src="book-front.jpg" alt="" width="54" height="90"><div class="pick-t"><b lang="it">Italiano con Olga</b><span>20,79 € · <span data-i18n="price_note">актуальну ціну дивіться на Amazon</span></span></div><a class="pick-btn" href="https://amzn.eu/d/00X3mM5B" target="_blank" rel="noopener" data-i18n="n_pick">Купити</a></div>
 </div></section>
 <section class="dark micro"><div class="wrap">
 <div class="mh"><b>01</b><div><span data-i18n="n_mt" class="eyebrow light">Мікроурок · Лікар</span><small data-i18n="n_mp">Урок 5 · сторінка 42</small></div></div>
@@ -256,6 +263,7 @@ footer .links{color:var(--red);font-size:.9rem}
   <script>
     const translations = {
       uk: {
+        n_pick: "Купити",
         n_kd: "Історії про Італію, 3D-анімація й маленькі пригоди нашої киці.",
         n_kisa: "А ще є Кіса…",
         n_talk: "Обговорити проєкт",
@@ -462,6 +470,7 @@ footer .links{color:var(--red);font-size:.9rem}
         foot_note: "Авторські підручники італійської мови та цифрові проєкти"
       },
       it: {
+        n_pick: "Compra",
         n_kd: "Storie sull’Italia, animazioni 3D e le piccole avventure della nostra gatta.",
         n_kisa: "E poi c’è Kisa…",
         n_talk: "Parliamo del progetto",

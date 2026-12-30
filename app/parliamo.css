@@ -1,0 +1,21 @@
+#par-app .msg{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;background:var(--card)}
+#par-app .msg.me{background:var(--soft);margin-left:28px}
+#par-app .msg b{display:block;font-size:18px}
+#par-app .msg span.u{color:var(--sub);font-size:14px;display:block}
+#par-app .tools{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center}
+#par-app .tools button{min-height:44px}
+#par-app.noua .msg span.u{display:none}
+#par-app .opt .tx .ft{display:block}
+#par-app .opt .pr{display:block;color:var(--acc);font-size:15px}
+#par-app .chip,#par-app .back{min-height:44px}
+#par-app .msg{margin:0 44px 22px 0;border-radius:4px 20px 20px 20px;box-shadow:0 4px 14px #0000000f}
+#par-app .msg.me{margin:0 0 22px 44px;border-radius:20px 4px 20px 20px;background:color-mix(in srgb,var(--pri) 18%,var(--card));border-color:color-mix(in srgb,var(--pri) 35%,var(--card))}
+#par-app .msg::before{content:"Співрозмовник";display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--sub);margin-bottom:4px}
+#par-app .msg.me::before{content:"Ти";text-align:right;color:var(--pri)}
+#par-app .msg b{font-size:18px}
+#par-app .q{margin:8px 0 22px;border:2px dashed var(--pri);background:transparent}
+#par-app .q h3::before{content:"Твоя черга";display:block;font:800 12px/1.4 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--acc);margin-bottom:4px}
+#par-app .opt{background:var(--card);margin-bottom:14px}
+#par-app .opt.ok{background:var(--okbg)}
+#par-app .opt.no{background:var(--badbg)}
+#par-app.kisa .msg:not(.me)::before{content:"Кіса"}

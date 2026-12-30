@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Italiano con Olga: розмовник, помилки, B1</title>
 <meta name="description" content="Безкоштовний тренажер італійської для українців в Італії: розмовник з озвученням, типові помилки, підготовка до CILS B1 Cittadinanza.">
+<link rel="canonical" href="https://olga-pushkar.vercel.app/app/">
+<meta property="og:title" content="Italiano con Olga: розмовник, помилки, B1">
+<meta property="og:description" content="Безкоштовний тренажер італійської для українців в Італії: розмовник з озвученням, типові помилки, підготовка до CILS B1 Cittadinanza.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://olga-pushkar.vercel.app/app/">
+<meta property="og:image" content="https://olga-pushkar.vercel.app/book-main.jpg">
 <meta name="theme-color" content="#2E5A3A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Italiano con Olga">
@@ -129,6 +135,7 @@ summary .it{display:block;font-weight:500;margin-top:2px}
 .ic.em{display:inline-flex;align-items:center;justify-content:center;width:auto!important;height:auto!important;font-style:normal;line-height:1;vertical-align:-.08em;margin-right:4px}.tile .e .em{font-size:28px;margin:0}.tab .em{font-size:22px;margin:0}.say .em,.mic .em{font-size:19px;margin:0}.big .em{font-size:48px;margin:0}.tg .e .em{font-size:25px;margin:0}.streak .em{margin-right:2px}
 [hidden]{display:none!important}
 </style>
+<link rel="stylesheet" href="parliamo.css">
 </head>
 <body>
 <main>
@@ -141,6 +148,7 @@ summary .it{display:block;font-weight:500;margin-top:2px}
   <button class="btn alt howb" data-go="how">❓ Як користуватися</button>
   <div class="tiles">
     <button class="tile" data-go="phr"><span class="e"><i data-i="chat"></i></span><span><b>Розмовник</b><span>Готові фрази з озвученням</span></span></button>
+    <button class="tile" data-go="par"><span class="e"><i data-i="mic"></i></span><span><b lang="it">Parliamo!</b><span>А тепер поговоримо! Діалоги з життя</span></span></button>
     <button class="tile" data-go="sto"><span class="e"><i data-i="story"></i></span><span><b>Історії</b><span>Читай, торкайся слів, слухай</span></span></button>
     <button class="tile" data-go="bld"><span class="e"><i data-i="puzzle"></i></span><span><b>Склади речення</b><span>Постав слова в правильному порядку</span></span></button>
     <button class="tile" data-go="mis"><span class="e"><i data-i="cards"></i></span><span><b>Типові помилки</b><span>Помилка, правильний варіант і пояснення</span></span></button>
@@ -183,6 +191,11 @@ summary .it{display:block;font-weight:500;margin-top:2px}
   <div class="chips" id="phc"></div>
   <p class="lead" id="phn" role="status" hidden></p>
   <div id="phl"></div>
+</section>
+
+<section id="par" hidden>
+  <button class="back" data-go="home"><i data-i="back"></i>Головна</button>
+  <div id="par-app"></div>
 </section>
 
 <section id="sto" hidden>
@@ -302,7 +315,7 @@ summary .it{display:block;font-weight:500;margin-top:2px}
 <section id="set" hidden>
   <h1>Ще</h1>
   <h2 class="seth">Розділи</h2>
-  <div class="lnk"><button class="chip" data-go="sto">📚 Історії</button><button class="chip" data-go="bld">🧩 Склади речення</button><button class="chip" data-go="tpl">✉️ Шаблони листів</button><button class="chip" data-go="glo">📖 Слова з документів</button><button class="chip" data-go="how">❓ Як користуватися</button></div>
+  <div class="lnk"><button class="chip" data-go="par">💬 Parliamo!</button><button class="chip" data-go="sto">📚 Історії</button><button class="chip" data-go="bld">🧩 Склади речення</button><button class="chip" data-go="tpl">✉️ Шаблони листів</button><button class="chip" data-go="glo">📖 Слова з документів</button><button class="chip" data-go="how">❓ Як користуватися</button></div>
   <h2 class="seth">Налаштування</h2>
   <div class="set"><b><i data-i="palette"></i>Тема</b><select id="th" aria-label="Тема оформлення"><option value="">Класична</option><option value="dark">Темна</option><option value="it">Італія</option><option value="ua">Україна</option><option value="pink">Рожева</option></select></div>
   <div class="set"><b><i data-i="clock"></i>Озвучення повільніше</b><input type="checkbox" id="slow" aria-label="Озвучення повільніше" style="width:24px;height:24px"></div>
@@ -681,8 +694,8 @@ function ic(n){if(EM[n])return '<span class="ic em i-'+n+'">'+EM[n]+'</span>';re
 document.querySelectorAll("[data-i]").forEach(function(e){e.outerHTML=ic(e.dataset.i)});
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-var SECS=["home","how","phr","sto","bld","mis","b1","b1info","quiz","oral","writ","set","tpl","glo","plan"],TAB={how:"home",sto:"home",bld:"home",b1info:"b1",quiz:"b1",oral:"b1",writ:"b1",plan:"b1",tpl:"home",glo:"home"};
-function show(id){SP++;stop();SECS.forEach(function(s){$(s).hidden=s!==id});document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("on",t.dataset.go===(TAB[id]||id))});if(id==="mis")misDraw();$("cpr").hidden=id==="home"||id==="set";$("wc").hidden=true;if(id==="sto")stoList();if(id==="bld"&&!BL)bldStart();if(id==="quiz"&&!QS)quizStart();if(id==="plan"||id==="b1")planDraw();scrollTo(0,0)}
+var SECS=["home","how","phr","par","sto","bld","mis","b1","b1info","quiz","oral","writ","set","tpl","glo","plan"],TAB={how:"home",par:"home",sto:"home",bld:"home",b1info:"b1",quiz:"b1",oral:"b1",writ:"b1",plan:"b1",tpl:"home",glo:"home"};
+function show(id){SP++;stop();if(window.PAR){if(id==="par")PAR.home();else PAR.stop()}SECS.forEach(function(s){$(s).hidden=s!==id});document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("on",t.dataset.go===(TAB[id]||id))});if(id==="mis")misDraw();$("cpr").hidden=id==="home"||id==="set";$("wc").hidden=true;if(id==="sto")stoList();if(id==="bld"&&!BL)bldStart();if(id==="quiz"&&!QS)quizStart();if(id==="plan"||id==="b1")planDraw();scrollTo(0,0)}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(b)show(b.dataset.go)});
 /* Озвучення */
 var CUR=null;
@@ -901,6 +914,8 @@ var RST=false;$("reset").onclick=function(){if(!RST){RST=true;$("reset").textCon
 var DP=null;addEventListener("beforeinstallprompt",function(e){e.preventDefault();DP=e;$("inst").hidden=false});
 if(!(navigator.standalone||matchMedia("(display-mode: standalone)").matches)&&/iPhone|iPad/.test(navigator.userAgent))$("inst").hidden=false;
 $("inst").onclick=function(){if(DP){DP.prompt();DP=null;return}$("insth").hidden=!$("insth").hidden;$("insth").innerHTML="<b>iPhone:</b> у Safari натисни «Поділитися», потім «На екран Додому» і «Додати».<br><b>Android:</b> відкрий меню Chrome і вибери «Встановити застосунок»."};
+window.IO={PRB:PRB,PRN:PRN,stop:stop,voice:voice,slow:function(){return ls("slow")==="1"}};
+var ps=document.createElement("script");ps.src="parliamo.js";document.body.appendChild(ps);
 theme();show("home");
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
 })();

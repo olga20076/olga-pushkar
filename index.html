@@ -191,7 +191,7 @@ h2{font-size:3.6rem}
 html[lang="it"] .tr{display:none}
   .zhint{text-align:center;font-size:14px;color:var(--muted);margin:8px 0 0}
 #lessonScroll img{cursor:zoom-in}
-#zoom{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;margin:0;padding:0;border:0;background:#111}
+#zoom{width:100%;height:100dvh;max-width:100vw;max-height:100dvh;margin:0;padding:0;border:0;background:#111}
 #zoom[open]{display:flex;flex-direction:column}
 #zoom .zb{flex:1;overflow:auto}
 #zoom .zb img{display:block;width:100%;max-width:900px;height:auto;margin:0 auto;cursor:zoom-in}
@@ -199,6 +199,42 @@ html[lang="it"] .tr{display:none}
 #zoom .zbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:var(--bg)}
 #zoom button{min-width:48px;min-height:48px;border:0;background:none;color:var(--green);font:600 18px inherit;font-family:inherit;cursor:pointer}
 #zoom button:disabled{opacity:.35}
+.lab{display:none!important}
+.nh{padding:0;background:var(--green);color:#F5F1E4}
+.nh-photo{position:relative}.nh-photo img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.nh-photo:after{content:'';position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(rgba(23,63,48,0),var(--green) 96%)}
+.nh-text{position:relative;margin:-52px auto 0;max-width:620px;padding:0 20px 32px}
+.nh h1{font-size:clamp(2.7rem,12vw,4.6rem);line-height:.96;margin:0 0 18px;text-shadow:0 2px 16px rgba(10,35,25,.6)}
+.nh h1 em{display:block;color:var(--yellow);font-style:italic;font-size:.72em;line-height:1.05;margin-top:10px}
+.nh-kick{font-size:.88rem;opacity:.8;margin-top:8px}
+.nh-buy{display:flex;align-items:center;gap:18px;margin-top:22px}
+.nh-buy a{background:var(--yellow);color:#0F2D22;font-weight:700;padding:15px 34px;border-radius:40px;font-size:1.1rem}
+.nh-buy small{font-size:.8rem;line-height:1.35;opacity:.9}.nh-buy small b{display:block;font-size:1.25rem}
+.na h2{margin-bottom:6px}
+.na-sheet{margin:24px 0 0}.na-sheet>div{position:relative;overflow:hidden;transform:rotate(-1.4deg);background:#fbf6ea;padding:8px;box-shadow:0 26px 40px -20px rgba(40,30,10,.45),0 2px 4px rgba(40,30,10,.15)}
+.na-sheet img{width:100%;transition:filter .2s}.na-sheet i{position:absolute;left:3%;right:3%;top:46.8%;height:10.6%;background:var(--yellow);mix-blend-mode:multiply;border-radius:4px 14px 6px 12px}
+.na-sheet.off img{filter:blur(6px)}
+.na-sheet figcaption{font-size:.82rem;margin-top:14px;color:var(--muted)}
+.na-say{margin-top:26px;background:var(--green);color:#F5F1E4;border-radius:28px 28px 28px 4px;padding:24px;min-height:170px}
+.na-say .phrase{margin-top:0}.na-say .hide{visibility:hidden}
+.na-steps{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0 8px;border:1.5px solid var(--green);border-radius:40px;padding:4px}
+.na-steps button{font-weight:700;font-size:.85rem;min-height:46px;border-radius:30px}
+.na-steps button[aria-pressed=true]{background:var(--green);color:#F5F1E4}
+.na-try .red-btn{display:block;text-align:center;margin:14px 0 6px}
+@media(min-width:960px){
+.nh{display:grid;grid-template-columns:1fr 1.05fr;min-height:86vh}
+.nh-photo{order:2}.nh-photo img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+.nh-photo:after{inset:0 auto 0 0;height:auto;width:26%;background:linear-gradient(90deg,var(--green),rgba(23,63,48,0))}
+.nh-text{margin:0;align-self:center;padding:56px 24px 56px 6vw;max-width:none}
+.nh h1{font-size:clamp(3.4rem,5vw,5.2rem)}
+.na>.wrap{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;align-items:start}
+.na-head{grid-column:1/-1}.na-say{margin-top:24px}}
+.car{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;grid-column:1/-1;width:100%;min-width:0;margin-top:12px;padding-bottom:8px;scrollbar-width:thin}
+.car img{flex:0 0 74%;width:74%;max-width:320px;height:auto;aspect-ratio:3/4;scroll-snap-align:start;cursor:zoom-in;border-radius:6px}
+.bk{grid-template-columns:30px minmax(0,1fr)!important}.bk>.book-cover-wrap{display:none!important}
+.tools li{flex-wrap:wrap;min-width:0}
+.na .car{margin-top:28px}
+@media(min-width:960px){.car img{flex-basis:62%;width:62%}.na .car img{flex-basis:19%;width:19%}.tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
   <link rel="canonical" href="https://olga-pushkar.vercel.app/" />
   <meta property="og:url" content="https://olga-pushkar.vercel.app/" />
@@ -214,44 +250,28 @@ html[lang="it"] .tr{display:none}
 <button class="lang-btn active" id="btn-uk" data-i18n="switch_uk" data-i18n-label="language_uk" aria-label="Українська" aria-pressed="true" onclick="setLang('uk')">УКР</button><span aria-hidden="true">/</span><button class="lang-btn" id="btn-it" data-i18n="switch_it" data-i18n-label="language_it" aria-label="Італійська" aria-pressed="false" onclick="setLang('it')">ІТ</button>
 </div></div></header>
 <main>
-<div class="top">
-<section class="hero"><div class="wrap">
-<div class="lab"><span data-i18n="n_who" class="eyebrow">Ольга Пушкар / Верчеллі</span><span data-i18n="n_auth" class="num">Авторські підручники</span></div>
-<h1><span data-i18n="n_h1a">Тобі завтра</span><br><span data-i18n="n_h1b">до лікаря.</span><br><em data-i18n="n_h1c">Що скажеш?</em></h1>
-<p class="kicker" data-i18n="n_kicker">Авторські підручники італійської для україномовних</p>
-<p data-i18n="n_lead" class="lead">Італійська, яку можна використати вже сьогодні. Почнімо з однієї фрази.</p>
-<div class="pick"><img src="book-front.jpg" alt="" width="54" height="90"><div class="pick-t"><b lang="it">Italiano con Olga</b><span>20,79 € · <span data-i18n="price_note">актуальну ціну дивіться на Amazon</span></span></div><a class="pick-btn" href="https://www.amazon.it/dp/B0HRLWZ4B1" target="_blank" rel="noopener" data-i18n="n_pick">Купити</a></div>
-</div></section>
-<section class="dark micro"><div class="wrap">
-<div class="mh"><b>01</b><div><span data-i18n="n_mt" class="eyebrow light">Мікроурок · Лікар</span><small data-i18n="n_mp">Урок 5 · сторінка 42</small></div></div>
-<p class="phrase" lang="it">Mi fa male la testa.</p>
-<p class="tr">мі фа мАле ла тЕста</p>
-<p data-i18n="n_mu">У мене болить голова.</p>
-<ol><li><i>1</i><span data-i18n="n_s1">Читаю</span></li><li><i>2</i><span data-i18n="n_s2">Повторюю</span></li><li><i>3</i><span data-i18n="n_s3">Без підказки</span></li></ol>
-<a class="go yellow" href="app/"><span data-i18n="n_try">Спробувати діалог у тренажері</span> →</a>
-</div></section>
-</div>
-<section id="books"><div class="wrap">
-<div class="lab"><span data-i18n="n_bk" class="eyebrow">Підручник, який продовжує розмову</span></div>
-<hr>
-<div class="showcase"><div class="feature"><div class="spread"><img class="front" src="book-front.jpg" alt="Обкладинка: Italiano con Olga" width="420" height="704"><img class="page" src="page-42.jpg" alt="Сторінка 42 підручника, урок 5 «Лікар»" loading="lazy"></div>
-<div><h3 data-i18n="n_speak">Говоримо відразу.</h3>
-<p data-i18n="n_31" class="red">31 урок</p><p data-i18n="n_220">220 сторінок</p>
-<p data-i18n="n_pron" class="b">Вимова українськими літерами</p></div></div>
-<div class="buy">
-<p data-i18n="n_real" class="muted">Справжня книга. Справжні сторінки.</p>
-<a class="btn red-btn" href="https://www.amazon.it/dp/B0HRLWZ4B1" target="_blank" rel="noopener"><span data-i18n="n_buy">Купити паперову книгу на Amazon</span> →</a>
-<p class="price">20,79 € · <span data-i18n="price_note">актуальну ціну дивіться на Amazon</span></p>
-<a class="go" href="#lesson"><span data-i18n="pdf_btn">Читати безкоштовний урок</span> ↗</a>
-<p data-i18n="n_since" class="since">Досвід медіації з 2002 року</p>
-</div>
-</div>
+<section class="nh">
+<div class="nh-photo"><img class="front" src="book-main.jpg" width="800" height="1000" alt="Обкладинка: Italiano con Olga"></div>
+<div class="nh-text"><h1><span data-i18n="n_h1a">Завтра тобі потрібно йти</span> <span data-i18n="n_h1b">до лікаря.</span><em data-i18n="n_h1c">Як ти поясниш, що в тебе болить?</em></h1>
+<p data-i18n="n_lead">Почни з однієї фрази, яку можна сказати вже сьогодні.</p>
+<p class="nh-kick" data-i18n="n_kicker">Авторські підручники італійської для україномовних</p>
+<div class="nh-buy"><a href="https://www.amazon.it/dp/B0HRLWZ4B1" target="_blank" rel="noopener" data-i18n="n_pick">Купити</a><small><b>20,79 €</b><span data-i18n="price_note">актуальну ціну дивіться на Amazon</span></small></div></div>
+</section>
+<section id="books" class="na"><div class="wrap">
+<div class="na-head"><h2 data-i18n="n_speak">Говоримо відразу.</h2><p><span data-i18n="n_31">31 урок</span>, <span data-i18n="n_220">220 сторінок</span>. <span data-i18n="n_pron">Вимова українськими літерами</span>.</p></div>
+<figure class="na-sheet"><div><img src="phrases-42.jpg" width="738" height="734" loading="lazy" alt="Фрази уроку 5 «Лікар» зі сторінки 42"><i></i></div><figcaption><span data-i18n="n_real">Це сторінка з друкованого підручника.</span> <span data-i18n="n_mp">Урок 5 · сторінка 42</span></figcaption></figure>
+<div class="na-try"><div class="na-say"><p class="phrase" id="sayIt" lang="it">Mi fa male la testa.</p><p class="tr" id="sayTr">мі фа мАле ла тЕста</p><p data-i18n="n_mu">У мене болить голова.</p></div>
+<div class="na-steps"><button type="button" aria-pressed="true" data-i18n="n_s1">Читаю</button><button type="button" aria-pressed="false" data-i18n="n_s2">Повторюю</button><button type="button" aria-pressed="false" data-i18n="n_s3">Без підказки</button></div>
+<a class="go" href="app/"><span data-i18n="n_try">Спробувати діалог у тренажері</span> →</a>
+<a class="btn red-btn" href="https://www.amazon.it/dp/B0HRLWZ4B1" target="_blank" rel="noopener"><span data-i18n="n_buy">Купити паперову книгу на Amazon</span></a>
+<a class="go" href="#lesson"><span data-i18n="pdf_btn">Читати безкоштовний урок</span></a></div>
+<div class="car" role="region" aria-label="Italiano con Olga"><img src="car/olga-1.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Italiano con Olga: слайд 1 з 5"><img src="car/olga-2.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Italiano con Olga: слайд 2 з 5"><img src="car/olga-3.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Italiano con Olga: слайд 3 з 5"><img src="car/olga-4.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Italiano con Olga: слайд 4 з 5"><img src="car/olga-5.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Italiano con Olga: слайд 5 з 5"></div>
 </div></section>
 <section id="lesson"><div class="wrap">
 <div class="lab"><span data-i18n="n_try2" class="eyebrow">Спробуй перед покупкою</span><span data-i18n="n_l2" class="num">02 / Безкоштовний урок</span></div>
-<h2><span data-i18n="n_opena">Відкрий</span><br><em data-i18n="n_openb">перший урок.</em></h2>
+<h2><span data-i18n="n_opena">Прочитай перший урок</span><br><em data-i18n="n_openb">безкоштовно.</em></h2>
 <div id="lessonOriginal">
-<p data-i18n="n_ld" class="lead">Урок 1. Знайомство. Гортай 8 сторінок безкоштовного пробного уроку, як у книжці.</p>
+<p data-i18n="n_ld" class="lead">Обкладинка, пояснення й урок 1 «Знайомство»: 8 сторінок із книжки.</p>
 <div class="pages" id="lessonScroll" tabindex="0" role="region" aria-label="Сторінки пробного уроку" data-i18n-label="n_lessonreg"><img role="button" tabindex="0" src="lesson-1.jpg" alt="Безкоштовний урок, сторінка 1 з 8" loading="lazy"><img role="button" tabindex="0" src="lesson-2.jpg" alt="Безкоштовний урок, сторінка 2 з 8" loading="lazy"><img role="button" tabindex="0" src="lesson-3.jpg" alt="Безкоштовний урок, сторінка 3 з 8"><img role="button" tabindex="0" src="lesson-4.jpg" alt="Безкоштовний урок, сторінка 4 з 8"><img role="button" tabindex="0" src="lesson-5.jpg" alt="Безкоштовний урок, сторінка 5 з 8" loading="lazy"><img role="button" tabindex="0" src="lesson-6.jpg" alt="Безкоштовний урок, сторінка 6 з 8" loading="lazy"><img role="button" tabindex="0" src="lesson-7.jpg" alt="Безкоштовний урок, сторінка 7 з 8" loading="lazy"><img role="button" tabindex="0" src="lesson-8.jpg" alt="Безкоштовний урок, сторінка 8 з 8" loading="lazy"></div>
 <p class="zhint">Торкніться сторінки, щоб збільшити</p><div class="pager"><button type="button" id="pgPrev" onclick="lessonMove(-1)">‹ <span data-i18n="n_prev">Попередня</span></button><b id="pgNum" aria-live="polite">1 / 8</b><button type="button" id="pgNext" onclick="lessonMove(1)"><span data-i18n="n_next">Наступна</span> ›</button></div>
 </div>
@@ -268,7 +288,7 @@ html[lang="it"] .tr{display:none}
         </div>
 </div>
 <div class="dark game" id="game"><div class="wrap">
-<span data-i18n="n_micro" class="eyebrow light">Мікровправа / склади фразу</span>
+<span data-i18n="n_micro" class="eyebrow light">Склади фразу</span>
 <h3 id="gUa">Мене звати Ольга</h3>
 <p data-i18n="n_tap">Натисни слова в правильному порядку.</p>
 <div class="game-slot" id="gSlot"></div><div class="game-pool" id="gPool"></div>
@@ -280,25 +300,25 @@ html[lang="it"] .tr{display:none}
 </section>
 <section id="series"><div class="wrap">
 <div class="lab"><span data-i18n="n_ser" class="eyebrow">Авторська серія</span><span data-i18n="n_l3" class="num">03 / Книги</span></div>
-<h2><span data-i18n="n_routea">Твій маршрут</span><br><em data-i18n="n_routeb">в італійській.</em></h2>
-<p data-i18n="n_rd" class="lead">Не всі починають з одного місця. Обери посібник за тим, що тобі зараз потрібно.</p>
-<p data-i18n="n_soonh" class="eyebrow">Наступні видання · готуються</p>
+<h2><span data-i18n="n_routea">Які книжки</span><br><em data-i18n="n_routeb">виходять далі.</em></h2>
+<p data-i18n="n_rd" class="lead">Чотири книжки ще готуються. Стеж за виходом в Instagram.</p>
+<p data-i18n="n_soonh" class="eyebrow">Готуються до виходу</p>
 <ul class="books">
 <li class="bk"><div class="book-cover-wrap"><img src="book-ciao.jpg" alt="Ciao, Італіє!" loading="lazy" width="210" height="275"></div>
-<span class="bn">02</span><div><h3><span data-i18n="k2t">Ciao, Італіє!</span><br><small data-i18n="k2s">Побут та установи</small></h3><p data-i18n="k2d">34 тематичні уроки: від магазину до школи й лікаря.</p><p data-i18n="n_soon" class="soon">Готується до виходу</p></div></li>
+<span class="bn">02</span><div><h3><span data-i18n="k2t">Ciao, Італіє!</span><br><small data-i18n="k2s">Побут та установи</small></h3><p data-i18n="k2d">34 тематичні уроки: від магазину до школи й лікаря.</p><p data-i18n="n_soon" class="soon">Готується до виходу</p></div><div class="car" role="region" aria-label="Ciao, Італіє!"><img src="car/ciao-1.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Ciao, Італіє!: слайд 1 з 5"><img src="car/ciao-2.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Ciao, Італіє!: слайд 2 з 5"><img src="car/ciao-3.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Ciao, Італіє!: слайд 3 з 5"><img src="car/ciao-4.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Ciao, Італіє!: слайд 4 з 5"><img src="car/ciao-5.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Ciao, Італіє!: слайд 5 з 5"></div></li>
 <li class="bk"><div class="book-cover-wrap"><img src="book-grammar.jpg" alt="Граматика" loading="lazy" width="210" height="275"></div>
-<span class="bn">03</span><div><h3><span data-i18n="k3t">Граматика</span><br><small data-i18n="k3s">простими словами</small></h3><p data-i18n="k3d">22 уроки, метафори, таблиці й розбір типових мовних пасток.</p><p data-i18n="n_soon" class="soon">Готується до виходу</p></div></li>
+<span class="bn">03</span><div><h3><span data-i18n="k3t">Граматика</span><br><small data-i18n="k3s">простими словами</small></h3><p data-i18n="k3d">22 уроки, метафори, таблиці й розбір типових мовних пасток.</p><p data-i18n="n_soon" class="soon">Готується до виходу</p></div><div class="car" role="region" aria-label="Граматика простими словами"><img src="car/gram-1.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Граматика простими словами: слайд 1 з 5"><img src="car/gram-2.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Граматика простими словами: слайд 2 з 5"><img src="car/gram-3.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Граматика простими словами: слайд 3 з 5"><img src="car/gram-4.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Граматика простими словами: слайд 4 з 5"><img src="car/gram-5.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Граматика простими словами: слайд 5 з 5"></div></li>
 <li class="bk"><div class="book-cover-wrap"><img src="book-practical.jpg" alt="Практичний курс" loading="lazy" width="210" height="275"></div>
-<span class="bn">04</span><div><h3><span data-i18n="k4t">Практичний курс</span><br><small data-i18n="k4s">Системне навчання</small></h3><p data-i18n="k4d">40 уроків, діалоги та вправи. Навчальна мета — A1–B1.</p><p data-i18n="n_soon" class="soon">Готується до виходу</p></div></li>
+<span class="bn">04</span><div><h3><span data-i18n="k4t">Практичний курс</span><br><small data-i18n="k4s">Системне навчання</small></h3><p data-i18n="k4d">40 уроків, діалоги та вправи, від A1 до B1.</p><p data-i18n="n_soon" class="soon">Готується до виходу</p></div><div class="car" role="region" aria-label="Практичний курс"><img src="car/kurs-1.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Практичний курс: слайд 1 з 5"><img src="car/kurs-2.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Практичний курс: слайд 2 з 5"><img src="car/kurs-3.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Практичний курс: слайд 3 з 5"><img src="car/kurs-4.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Практичний курс: слайд 4 з 5"><img src="car/kurs-5.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Практичний курс: слайд 5 з 5"></div></li>
 <li class="bk"><div class="book-cover-wrap"><img src="book-cittadinanza.jpg" alt="Obiettivo" loading="lazy" width="210" height="275"></div>
-<span class="bn">05</span><div><h3><span data-i18n="k5t">Obiettivo</span><br><small data-i18n="k5s">Cittadinanza</small></h3><p data-i18n="k5d">20 тем і 6 тренувальних іспитів для CILS B1.</p><p data-i18n="n_soon" class="soon">Готується до виходу</p></div></li>
+<span class="bn">05</span><div><h3><span data-i18n="k5t">Obiettivo</span><br><small data-i18n="k5s">Cittadinanza</small></h3><p data-i18n="k5d">20 тем і 6 тренувальних іспитів для CILS B1.</p><p data-i18n="n_soon" class="soon">Готується до виходу</p></div><div class="car" role="region" aria-label="Obiettivo Cittadinanza"><img src="car/obiet-1.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Obiettivo Cittadinanza: слайд 1 з 5"><img src="car/obiet-2.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Obiettivo Cittadinanza: слайд 2 з 5"><img src="car/obiet-3.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Obiettivo Cittadinanza: слайд 3 з 5"><img src="car/obiet-4.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Obiettivo Cittadinanza: слайд 4 з 5"><img src="car/obiet-5.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Obiettivo Cittadinanza: слайд 5 з 5"></div></li>
 </ul>
 <a class="btn green-btn" href="https://www.instagram.com/olga.pushkar" target="_blank" rel="noopener"><span data-i18n="n_follow">Стежити за виходом книг в Instagram</span> ↗</a>
 </div></section>
 <section id="projects"><div class="wrap">
 <div class="lab"><span data-i18n="n_prac" class="eyebrow">Практика поза книгою</span><span data-i18n="n_l4" class="num">04 / Цифрові проєкти</span></div>
-<h2><span data-i18n="n_neara">Італійська</span><br><em data-i18n="n_nearb">завжди поруч.</em></h2>
-<p data-i18n="n_nd" class="lead">Книжка дає систему. Інструменти допомагають застосувати її в розмові, на письмі та в житті.</p>
+<h2><span data-i18n="n_neara">Тренуйся</span><br><em data-i18n="n_nearb">поза книжкою.</em></h2>
+<p data-i18n="n_nd" class="lead">Тут тренуєш розмову, листи й теорію водіння.</p>
 </div>
 <div class="dark parl"><div class="wrap">
 <div class="mh"><img src="app/icon-192.png" alt="" width="62" height="62"><div><span class="eyebrow light">Italiano con Olga</span><p data-i18n="n_free" class="serif">Безкоштовний тренажер</p></div></div>
@@ -309,27 +329,27 @@ html[lang="it"] .tr{display:none}
 </div></div>
 <div class="wrap"><ul class="tools">
 <li><img src="scrivi-bene-icon.png" alt="" width="84" height="84" loading="lazy"><div><span data-i18n="n_test" class="eyebrow">Тестування</span><h3>Scrivi bene</h3><p data-i18n="n_sb">Як написати лист італійською? Виправлення та пояснення помилок українською.</p>
-<p class="links"><span data-i18n="n_ask">Запитати доступ:</span> <a href="https://www.instagram.com/olga.pushkar" target="_blank" rel="noopener">Instagram</a> <a href="https://www.threads.net/@olga.pushkar" target="_blank" rel="noopener">Threads</a></p></div></li>
+<p class="links"><span data-i18n="n_ask">Запитати доступ:</span> <a href="https://www.instagram.com/olga.pushkar" target="_blank" rel="noopener">Instagram</a> <a href="https://www.threads.net/@olga.pushkar" target="_blank" rel="noopener">Threads</a></p></div><div class="car" role="region" aria-label="Scrivi bene"><img src="car/scri-1.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Scrivi bene: слайд 1 з 5"><img src="car/scri-2.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Scrivi bene: слайд 2 з 5"><img src="car/scri-3.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Scrivi bene: слайд 3 з 5"><img src="car/scri-4.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Scrivi bene: слайд 4 з 5"><img src="car/scri-5.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Scrivi bene: слайд 5 з 5"></div></li>
 <li><img class="tall" src="patente-cover.jpg" alt="" width="84" height="105" loading="lazy"><div><span data-i18n="n_mod" class="eyebrow">Модуль 1 · прототип</span><h3>Patente Italia</h3><p data-i18n="n_pt">Теорія категорії B двома мовами; авторські вправи Vero/Falso з поясненнями.</p>
-<a class="go" href="patente/"><span data-i18n="n_see">Переглянути перший модуль</span> →</a></div></li>
-<li><img src="spiegami-icon.png" alt="" width="84" height="84" loading="lazy"><div><span data-i18n="n_closed" class="eyebrow">Доступ тимчасово закрито</span><h3>SPiEGAMI</h3><p data-i18n="n_sp">Проєкт для зрозумілих пояснень італійських документів рідною мовою.</p><p data-i18n="n_wip" class="links">Триває робота над проєктом</p></div></li>
+<a class="go" href="patente/"><span data-i18n="n_see">Переглянути перший модуль</span> →</a></div><div class="car" role="region" aria-label="Patente Italia"><img src="car/pat-1.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Patente Italia: слайд 1 з 5"><img src="car/pat-2.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Patente Italia: слайд 2 з 5"><img src="car/pat-3.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Patente Italia: слайд 3 з 5"><img src="car/pat-4.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Patente Italia: слайд 4 з 5"><img src="car/pat-5.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Patente Italia: слайд 5 з 5"></div></li>
+<li><img src="spiegami-icon.png" alt="" width="84" height="84" loading="lazy"><div><span data-i18n="n_closed" class="eyebrow">Доступ тимчасово закрито</span><h3>SPiEGAMI</h3><p data-i18n="n_sp">Проєкт для зрозумілих пояснень італійських документів рідною мовою.</p><p data-i18n="n_wip" class="links">Ще доробляю</p></div><div class="car" role="region" aria-label="SPiEGAMI"><img src="car/spie-1.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="SPiEGAMI: слайд 1 з 5"><img src="car/spie-2.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="SPiEGAMI: слайд 2 з 5"><img src="car/spie-3.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="SPiEGAMI: слайд 3 з 5"><img src="car/spie-4.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="SPiEGAMI: слайд 4 з 5"><img src="car/spie-5.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="SPiEGAMI: слайд 5 з 5"></div></li>
 </ul></div></section>
 <section id="about"><div class="wrap">
 <div class="lab"><span data-i18n="n_name" class="eyebrow">Ольга Пушкар</span><span data-i18n="n_l5" class="num">05 / Про авторку</span></div>
-<h2><span data-i18n="n_twoa">Між двома</span><br><em data-i18n="n_twob">культурами.</em></h2>
-<p data-i18n="n_me" class="lead">Мене звати Ольга Пушкар. Живу у Верчеллі, працюю міжкультурною медіаторкою та створюю матеріали для україномовних дорослих.</p>
+<h2><span data-i18n="n_twoa">Хто пише</span><br><em data-i18n="n_twob">ці книжки.</em></h2>
+<p data-i18n="n_me" class="lead">Мене звати Ольга. Я живу у Верчеллі, працюю міжкультурною медіаторкою і пишу підручники для дорослих українців.</p>
 <div class="about-more">
 <div class="stats"><div><b>26</b><span data-i18n="n_y1">років в Італії</span></div><div><b>11</b><span data-i18n="n_y2">років учителювання</span></div><div><b>2002</b><span data-i18n="n_y3">рік початку медіації</span></div></div>
-<h3 data-i18n="n_why">Чому саме така методика?</h3>
-<p data-i18n="n_whyd">Мовна практика виростає з реальних ситуацій: лікарня, школа, державні установи, робота. Вимова, пояснення українською й повторення вголос допомагають перейти від слова до власної фрази.</p>
+<h3 data-i18n="n_why">Як я навчаю</h3>
+<p data-i18n="n_whyd">Беру ситуації з життя: лікарня, школа, установи, робота. Пояснюю українською, показую вимову, а ти повторюєш уголос, доки не скажеш без підказки.</p>
 </div>
 </div>
-<div class="dark collab"><div class="wrap"><span data-i18n="n_pub" class="eyebrow light">Для видавців та освітніх центрів</span><h3 data-i18n="n_co">Авторська співпраця</h3><p data-i18n="n_cod">Розробка матеріалів L2, педагогічна редактура, двомовна адаптація та цифрові навчальні модулі.</p><a class="go yellow" href="https://www.instagram.com/olga.pushkar" target="_blank" rel="noopener"><span data-i18n="n_talk">Обговорити проєкт</span> →</a></div></div>
+<div class="dark collab"><div class="wrap"><span data-i18n="n_pub" class="eyebrow light">Для видавців та освітніх центрів</span><h3 data-i18n="n_co">Авторська співпраця</h3><p data-i18n="n_cod">Пишу й редагую матеріали L2, адаптую їх двома мовами, роблю цифрові модулі.</p><a class="go yellow" href="https://www.instagram.com/olga.pushkar" target="_blank" rel="noopener"><span data-i18n="n_talk">Обговорити проєкт</span> →</a></div></div>
 </section>
-<section id="creative"><div class="wrap kisa"><img src="kisa.jpg" alt="Кіса, перська киця" width="132" height="132" loading="lazy"><div><span data-i18n="crea_tag" class="eyebrow">Творчість і будні</span><h3 data-i18n="n_kisa">А ще є Кіса…</h3><p data-i18n="n_kd">Історії про Італію, 3D-анімація й маленькі пригоди нашої киці.</p><a class="go" href="https://www.threads.net/@olga.pushkar" target="_blank" rel="noopener"><span data-i18n="crea_btn">Читати в Threads →</span></a></div></div></section>
+<section id="creative"><div class="wrap kisa"><img src="kisa.jpg" alt="Кіса, перська киця" width="132" height="132" loading="lazy"><div><span data-i18n="crea_tag" class="eyebrow">Творчість і будні</span><h3 data-i18n="n_kisa">А ще є Кіса…</h3><p data-i18n="n_kd">Про Італію, 3D-анімацію та пригоди нашої киці.</p><a class="go" href="https://www.threads.net/@olga.pushkar" target="_blank" rel="noopener"><span data-i18n="crea_btn">Читати в Threads →</span></a></div></div></section>
 </main>
 <footer id="contacts"><div class="wrap">
-<h2 data-i18n="foot_title">Залишаймося на зв’язку.</h2>
+<h2 data-i18n="foot_title">Напиши мені</h2>
 <p class="links"><a href="https://www.instagram.com/olga.pushkar" target="_blank" rel="noopener">Instagram @olga.pushkar</a> · <a href="https://www.threads.net/@olga.pushkar" target="_blank" rel="noopener">Threads @olga.pushkar</a></p>
 <p class="copy"><span data-i18n="copyright_place">© 2026 Ольга Пушкар · Верчеллі, Італія</span><a href="/privacy.html">Privacy</a></p>
 </div></footer>
@@ -345,23 +365,23 @@ html[lang="it"] .tr{display:none}
         n_nlesson: "Безкоштовний урок",
         n_kicker: "Авторські підручники італійської для україномовних",
         n_pick: "Купити",
-        n_kd: "Історії про Італію, 3D-анімація й маленькі пригоди нашої киці.",
+        n_kd: "Про Італію, 3D-анімацію та пригоди нашої киці.",
         n_kisa: "А ще є Кіса…",
         n_talk: "Обговорити проєкт",
-        n_cod: "Розробка матеріалів L2, педагогічна редактура, двомовна адаптація та цифрові навчальні модулі.",
+        n_cod: "Пишу й редагую матеріали L2, адаптую їх двома мовами, роблю цифрові модулі.",
         n_co: "Авторська співпраця",
         n_pub: "Для видавців та освітніх центрів",
-        n_whyd: "Мовна практика виростає з реальних ситуацій: лікарня, школа, державні установи, робота. Вимова, пояснення українською й повторення вголос допомагають перейти від слова до власної фрази.",
-        n_why: "Чому саме така методика?",
+        n_whyd: "Беру ситуації з життя: лікарня, школа, установи, робота. Пояснюю українською, показую вимову, а ти повторюєш уголос, доки не скажеш без підказки.",
+        n_why: "Як я навчаю",
         n_y3: "рік початку медіації",
         n_y2: "років учителювання",
         n_y1: "років в Італії",
-        n_me: "Мене звати Ольга Пушкар. Живу у Верчеллі, працюю міжкультурною медіаторкою та створюю матеріали для україномовних дорослих.",
-        n_twob: "культурами.",
-        n_twoa: "Між двома",
+        n_me: "Мене звати Ольга. Я живу у Верчеллі, працюю міжкультурною медіаторкою і пишу підручники для дорослих українців.",
+        n_twob: "ці книжки.",
+        n_twoa: "Хто пише",
         n_l5: "05 / Про авторку",
         n_name: "Ольга Пушкар",
-        n_wip: "Триває робота над проєктом",
+        n_wip: "Ще доробляю",
         n_sp: "Проєкт для зрозумілих пояснень італійських документів рідною мовою.",
         n_closed: "Доступ тимчасово закрито",
         n_see: "Переглянути перший модуль",
@@ -374,16 +394,16 @@ html[lang="it"] .tr{display:none}
         n_pd: "Розмовник з озвученням, вимова українськими літерами, типові помилки, шаблони листів, підготовка до CILS B1.",
         n_10: "10 діалогів з реального життя",
         n_free: "Безкоштовний тренажер",
-        n_nd: "Книжка дає систему. Інструменти допомагають застосувати її в розмові, на письмі та в житті.",
-        n_nearb: "завжди поруч.",
-        n_neara: "Італійська",
+        n_nd: "Тут тренуєш розмову, листи й теорію водіння.",
+        n_nearb: "поза книжкою.",
+        n_neara: "Тренуйся",
         n_l4: "04 / Цифрові проєкти",
         n_prac: "Практика поза книгою",
         n_follow: "Стежити за виходом книг в Instagram",
         k5d: "20 тем і 6 тренувальних іспитів для CILS B1.",
         k5s: "Cittadinanza",
         k5t: "Obiettivo",
-        k4d: "40 уроків, діалоги та вправи. Навчальна мета — A1–B1.",
+        k4d: "40 уроків, діалоги та вправи, від A1 до B1.",
         k4s: "Системне навчання",
         k4t: "Практичний курс",
         k3d: "22 уроки, метафори, таблиці й розбір типових мовних пасток.",
@@ -393,25 +413,25 @@ html[lang="it"] .tr{display:none}
         k2d: "34 тематичні уроки: від магазину до школи й лікаря.",
         k2s: "Побут та установи",
         k2t: "Ciao, Італіє!",
-        n_soonh: "Наступні видання · готуються",
-        n_rd: "Не всі починають з одного місця. Обери посібник за тим, що тобі зараз потрібно.",
-        n_routeb: "в італійській.",
-        n_routea: "Твій маршрут",
+        n_soonh: "Готуються до виходу",
+        n_rd: "Чотири книжки ще готуються. Стеж за виходом в Instagram.",
+        n_routeb: "виходять далі.",
+        n_routea: "Які книжки",
         n_l3: "03 / Книги",
         n_ser: "Авторська серія",
         n_read: "Читати урок і тренуватися",
         n_tap: "Натисни слова в правильному порядку.",
-        n_micro: "Мікровправа / склади фразу",
+        n_micro: "Склади фразу",
         n_next: "Наступна",
         n_prev: "Попередня",
-        n_ld: "Урок 1. Знайомство. Гортай 8 сторінок безкоштовного пробного уроку, як у книжці.",
-        n_openb: "перший урок.",
-        n_opena: "Відкрий",
+        n_ld: "Обкладинка, пояснення й урок 1 «Знайомство»: 8 сторінок із книжки.",
+        n_openb: "безкоштовно.",
+        n_opena: "Прочитай перший урок",
         n_l2: "02 / Безкоштовний урок",
         n_try2: "Спробуй перед покупкою",
         n_since: "Досвід медіації з 2002 року",
         n_buy: "Купити паперову книгу на Amazon",
-        n_real: "Справжня книга. Справжні сторінки.",
+        n_real: "Це сторінка з друкованого підручника.",
         n_pron: "Вимова українськими літерами",
         n_220: "220 сторінок",
         n_31: "31 урок",
@@ -424,10 +444,10 @@ html[lang="it"] .tr{display:none}
         n_mu: "У мене болить голова.",
         n_mp: "Урок 5 · сторінка 42",
         n_mt: "Мікроурок · Лікар",
-        n_lead: "Італійська, яку можна використати вже сьогодні. Почнімо з однієї фрази.",
-        n_h1c: "Що скажеш?",
+        n_lead: "Почни з однієї фрази, яку можна сказати вже сьогодні.",
+        n_h1c: "Як ти поясниш, що в тебе болить?",
         n_h1b: "до лікаря.",
-        n_h1a: "Тобі завтра",
+        n_h1a: "Завтра тобі потрібно йти",
         n_auth: "Авторські підручники",
         n_who: "Ольга Пушкар / Верчеллі",
         language_label: "Мова сайту",
@@ -546,7 +566,7 @@ html[lang="it"] .tr{display:none}
         crea_title: "3D-історії про Італію та мою перську кицю",
         crea_desc: "У вільний час я створюю 3D-анімаційні ролики, ілюстрації та теплі комедійні історії про життя в Італії, прогулянки старовинним Верчеллі та пригоди моєї пухнастої сріблясто-сірої перської киці. Слідкуйте за новими серіями та анонсами книг у моїх блогах!",
         crea_btn: "Читати в Threads →",
-        foot_title: "Залишаймося на зв’язку.",
+        foot_title: "Напиши мені",
         foot_desc: "Пишіть у повідомлення з питань про книги та анонси нових підручників серії «Italiano con Olga».",
         foot_note: "Авторські підручники італійської мови та цифрові проєкти"
       },
@@ -559,23 +579,23 @@ html[lang="it"] .tr{display:none}
         n_nlesson: "Lezione gratuita",
         n_kicker: "Manuali d’autore di italiano per ucrainofoni",
         n_pick: "Compra",
-        n_kd: "Storie sull’Italia, animazioni 3D e le piccole avventure della nostra gatta.",
+        n_kd: "Italia, animazioni 3D e le avventure della nostra gatta.",
         n_kisa: "E poi c’è Kisa…",
         n_talk: "Parliamo del progetto",
-        n_cod: "Materiali L2, revisione didattica, adattamento bilingue e moduli digitali.",
+        n_cod: "Scrivo e rivedo materiali L2, li adatto in due lingue e creo moduli digitali.",
         n_co: "Collaborazione d’autore",
         n_pub: "Per editori e centri formativi",
-        n_whyd: "La pratica nasce da situazioni reali: ospedale, scuola, uffici pubblici, lavoro. Pronuncia, spiegazioni in ucraino e ripetizione ad alta voce aiutano a passare dalla parola alla propria frase.",
-        n_why: "Perché questo metodo?",
+        n_whyd: "Parto da situazioni vere: ospedale, scuola, uffici, lavoro. Spiego in ucraino, mostro la pronuncia e tu ripeti ad alta voce finché parli senza aiuto.",
+        n_why: "Come insegno",
         n_y3: "inizio come mediatrice",
         n_y2: "anni di insegnamento",
         n_y1: "anni in Italia",
-        n_me: "Mi chiamo Olga Pushkar. Vivo a Vercelli, lavoro come mediatrice interculturale e creo materiali per adulti ucrainofoni.",
-        n_twob: "culture.",
-        n_twoa: "Tra due",
+        n_me: "Mi chiamo Olga. Vivo a Vercelli, lavoro come mediatrice interculturale e scrivo manuali per adulti ucraini.",
+        n_twob: "questi libri.",
+        n_twoa: "Chi scrive",
         n_l5: "05 / Chi sono",
         n_name: "Olga Pushkar",
-        n_wip: "Lavori in corso",
+        n_wip: "Ci sto lavorando",
         n_sp: "Un progetto per spiegare i documenti italiani nella propria lingua.",
         n_closed: "Accesso temporaneamente chiuso",
         n_see: "Guarda il primo modulo",
@@ -588,16 +608,16 @@ html[lang="it"] .tr{display:none}
         n_pd: "Frasario con audio, pronuncia in lettere ucraine, errori tipici, modelli di lettere, preparazione al CILS B1.",
         n_10: "10 dialoghi dalla vita reale",
         n_free: "Strumento gratuito per esercitarsi",
-        n_nd: "Il libro dà il metodo. Gli strumenti aiutano a usarlo parlando, scrivendo e nella vita.",
-        n_nearb: "sempre con te.",
-        n_neara: "L’italiano",
+        n_nd: "Qui ti alleni a parlare, scrivere lettere e studiare la teoria della patente.",
+        n_nearb: "oltre il libro.",
+        n_neara: "Allenati",
         n_l4: "04 / Progetti digitali",
         n_prac: "Pratica oltre il libro",
         n_follow: "Segui le uscite su Instagram",
         k5d: "20 temi e 6 simulazioni d’esame per il CILS B1.",
         k5s: "Cittadinanza",
         k5t: "Obiettivo",
-        k4d: "40 lezioni, dialoghi ed esercizi. Obiettivo didattico: A1–B1.",
+        k4d: "40 lezioni, dialoghi ed esercizi, da A1 a B1.",
         k4s: "Studio sistematico",
         k4t: "Corso pratico",
         k3d: "22 lezioni, metafore, tabelle e gli errori più comuni.",
@@ -607,25 +627,25 @@ html[lang="it"] .tr{display:none}
         k2d: "34 lezioni tematiche: dal negozio alla scuola e al medico.",
         k2s: "Vita quotidiana e uffici",
         k2t: "Ciao, Italia!",
-        n_soonh: "Prossime uscite · in preparazione",
-        n_rd: "Non tutti partono dallo stesso punto. Scegli il manuale in base a ciò che ti serve ora.",
-        n_routeb: "nell’italiano.",
-        n_routea: "Il tuo percorso",
+        n_soonh: "In preparazione",
+        n_rd: "Quattro libri sono in preparazione. Segui le uscite su Instagram.",
+        n_routeb: "libri.",
+        n_routea: "I prossimi",
         n_l3: "03 / Libri",
         n_ser: "La collana",
         n_read: "Leggi e allenati",
         n_tap: "Tocca le parole nell’ordine giusto.",
-        n_micro: "Micro-esercizio / forma la frase",
+        n_micro: "Forma la frase",
         n_next: "Successiva",
         n_prev: "Precedente",
-        n_ld: "Lezione 1. Presentarsi. Sfoglia 8 pagine della lezione gratuita, come in un libro.",
-        n_openb: "la prima lezione.",
-        n_opena: "Apri",
+        n_ld: "Lezione 1, Presentarsi: ecco la versione in italiano.",
+        n_openb: "gratis.",
+        n_opena: "Leggi la prima lezione",
         n_l2: "02 / Lezione gratuita",
         n_try2: "Prova prima di comprare",
         n_since: "Mediatrice dal 2002",
         n_buy: "Acquista il libro su Amazon",
-        n_real: "Un libro vero. Pagine vere.",
+        n_real: "Questa è una pagina del libro stampato.",
         n_pron: "Pronuncia in lettere ucraine",
         n_220: "220 pagine",
         n_31: "31 lezioni",
@@ -638,10 +658,10 @@ html[lang="it"] .tr{display:none}
         n_mu: "Mi fa male la testa: lo dici al medico.",
         n_mp: "Lezione 5 · pagina 42",
         n_mt: "Microlezione · Il medico",
-        n_lead: "L’italiano che puoi usare già oggi. Cominciamo da una frase.",
-        n_h1c: "Che cosa dici?",
+        n_lead: "Comincia da una frase che puoi usare già oggi.",
+        n_h1c: "Come spieghi che cosa ti fa male?",
         n_h1b: "dal medico.",
-        n_h1a: "Domani vai",
+        n_h1a: "Domani devi andare",
         n_auth: "Manuali d’autore",
         n_who: "Olga Pushkar / Vercelli",
         language_label: "Lingua del sito",
@@ -760,7 +780,7 @@ html[lang="it"] .tr{display:none}
         crea_title: "Storie in 3D sull'Italia e la mia gatta persiana",
         crea_desc: "Nel tempo libero realizzo brevi animazioni 3D, illustrazioni e racconti ironici sulla vita in Italia, la storica Vercelli e le avventure della mia gatta persiana grigio-argento.",
         crea_btn: "Leggi su Threads →",
-        foot_title: "Restiamo in contatto.",
+        foot_title: "Scrivimi",
         foot_desc: "Scrivimi in messaggio diretto per informazioni sui libri e aggiornamenti sulle prossime uscite.",
         foot_note: "Manuali di lingua italiana e progetti digitali"
       }
@@ -819,11 +839,11 @@ html[lang="it"] .tr{display:none}
       document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t[el.dataset.i18n]; });
       document.querySelectorAll('#lessonScroll img').forEach((el, i) => { el.alt = (lang === 'it' ? 'Lezione gratuita in ucraino, pagina ' : 'Безкоштовний урок, сторінка ') + (i + 1) + (lang === 'it' ? ' di 8' : ' з 8'); });
       const front = document.querySelector('.front');
-      document.querySelector('.spread .page').alt = lang === 'it' ? 'Pagina 42 del manuale, lezione 5 sul medico (in ucraino)' : 'Сторінка 42 підручника, урок 5 «Лікар»';
+      document.querySelector('.na-sheet img').alt = lang === 'it' ? 'Pagina 42 del manuale, lezione 5 sul medico (in ucraino)' : 'Сторінка 42 підручника, урок 5 «Лікар»';
       front.alt = (lang === 'it' ? 'Copertina: ' : 'Обкладинка: ') + 'Italiano con Olga';
       document.querySelector('.kisa img').alt = t.n_kalt;
       const titlesBooks = { uk: ['Ciao, Італіє!', 'Граматика простими словами', 'Практичний курс', 'Obiettivo Cittadinanza'], it: ['Ciao, Italia!', 'Grammatica in parole semplici', 'Corso pratico', 'Obiettivo Cittadinanza'] };
-      document.querySelectorAll('.bk img').forEach((el, i) => { el.alt = titlesBooks[lang][i]; });
+      document.querySelectorAll(".book-cover-wrap img").forEach((el, i) => { el.alt = titlesBooks[lang][i]; });
       setMenu(document.getElementById('mainNav').classList.contains('open'));
       document.querySelectorAll('[data-i18n-label]').forEach(el => el.setAttribute('aria-label', t[el.dataset.i18nLabel]));
       document.querySelectorAll('[data-i18n-alt]').forEach(el => { el.alt = (lang === 'it' ? 'Copertina originale in ucraino: ' : 'Обкладинка: ') + t[el.dataset.i18nAlt]; });
@@ -930,17 +950,18 @@ html[lang="it"] .tr{display:none}
       setLang(['uk', 'it'].includes(requested) ? requested : (saved === 'it' ? 'it' : 'uk'));
     })();
   </script>
-<dialog id="zoom" aria-label="Сторінка уроку на весь екран"><div class="zb"><img id="zImg" alt=""></div>
+<dialog id="zoom" aria-label="Перегляд на весь екран"><div class="zb"><img id="zImg" alt=""></div>
 <div class="zbar"><button type="button" id="zPrev" aria-label="Попередня сторінка">‹</button><b id="zNum"></b><button type="button" id="zNext" aria-label="Наступна сторінка">›</button><button type="button" id="zClose">Закрити ✕</button></div></dialog>
 <script>
-(function(){var p=[].slice.call(document.querySelectorAll('#lessonScroll img')),d=document.getElementById('zoom'),g=document.getElementById('zImg'),b=d.querySelector('.zb'),i=0;
+(function(){var d=document.getElementById('zoom'),g=document.getElementById('zImg'),b=d.querySelector('.zb'),p=[],i=0;
 function show(n){i=n;g.src=p[n].src;g.alt=p[n].alt;g.className='';b.scrollTo(0,0);document.getElementById('zNum').textContent=(n+1)+' / '+p.length;document.getElementById('zPrev').disabled=!n;document.getElementById('zNext').disabled=n===p.length-1}
-p.forEach(function(el,n){function o(){show(n);d.showModal()}el.addEventListener('click',o);el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();o()}})});
+document.querySelectorAll('#lessonScroll,.car').forEach(function(box){var list=[].slice.call(box.querySelectorAll('img'));list.forEach(function(el,n){function o(){p=list;show(n);d.showModal()}el.addEventListener('click',o);el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();o()}})})});
 g.onclick=function(){g.classList.toggle('big')};
 document.getElementById('zPrev').onclick=function(){show(i-1)};
 document.getElementById('zNext').onclick=function(){show(i+1)};
 document.getElementById('zClose').onclick=function(){d.close()};
-d.addEventListener('close',function(){var s=document.getElementById('lessonScroll');s.scrollLeft+=p[i].getBoundingClientRect().left-s.getBoundingClientRect().left})})();
+d.addEventListener('close',function(){var s=p[i].parentNode;s.scrollLeft+=p[i].getBoundingClientRect().left-s.getBoundingClientRect().left})})();
 </script>
+<script>(function(){var s=document.querySelectorAll('.na-steps button');s.forEach(function(x,n){x.onclick=function(){s.forEach(function(y){y.setAttribute('aria-pressed',y===x)});sayTr.classList.toggle('hide',n>0);sayIt.classList.toggle('hide',n>1);document.querySelector('.na-sheet').classList.toggle('off',n>0)}})})();</script>
 </body>
 </html>

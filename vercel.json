@@ -1,0 +1,17 @@
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Content-Security-Policy-Report-Only",
+          "value": "default-src 'self'; script-src 'self' 'sha256-2B70jEwrj62Mhf8/Y0uRs6r6rxbFEyEpCfcSWhJ5/8Y=' 'sha256-5QHh1JJ84REsfDN5arzYl5QRaDFukklpUz4AcrmZB7Q=' 'sha256-Gjtgu6BRBwj5qIGh9F4Rq2wLC2jtMH9nlfda6V5PsNU=' 'sha256-QfsL5i1C0toSHMvwAVkjXZykCruzhscCryBQjrxIjYg=' 'sha256-TkRsVs3kh/VwmPi55UxjGQfI1jp7zb1+BoIfbAfnuZE=' 'sha256-mJ+Yc/gwxYCTpkparHGxuJXnu/bVcg6XvEKorGmKnwU=' 'sha256-ps0QYdlHi+VbQN0FM6Vf2gtYyEofbAaz+HRxrEM3H8o='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+        }
+      ]
+    }
+  ]
+}

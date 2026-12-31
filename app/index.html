@@ -161,7 +161,7 @@ summary .it{display:block;font-weight:500;margin-top:2px}
   <a class="tg" href="https://www.instagram.com/olga.pushkar" target="_blank" rel="noopener"><span class="e"><i data-i="insta"></i></span><span><b>Більше порад в Instagram</b><span>Підпишись на @olga.pushkar</span></span></a>
   <a class="tg" href="https://www.threads.net/@olga.pushkar" target="_blank" rel="noopener" style="margin-top:8px"><span class="e"><i data-i="at"></i></span><span><b>І в Threads</b><span>Корисне про життя в Італії</span></span></a>
   <button class="btn alt" id="shapp"><i data-i="share"></i>Поділитися застосунком з подругою</button>
-  <div class="foot">© 2026 Ольга Пушкар. Можна безкоштовно вчитися й ділитися посиланням. Копіювати, змінювати чи продавати матеріали без письмового дозволу не можна. Листи з шаблонів можна копіювати й надсилати від свого імені.</div>
+  <div class="foot">© 2026 Ольга Пушкар. Можна безкоштовно вчитися й ділитися посиланням. Копіювати, змінювати чи продавати матеріали без письмового дозволу не можна. Листи з шаблонів можна копіювати й надсилати від свого імені.<br><a href="/privacy.html">Політика приватності</a></div>
   <button class="btn alt" id="inst" hidden><i data-i="phone"></i>Встановити на телефон</button>
   <div class="note" id="insth" hidden></div>
 </section>
@@ -321,7 +321,7 @@ summary .it{display:block;font-weight:500;margin-top:2px}
   <div class="set"><b><i data-i="palette"></i>Тема</b><select id="th" aria-label="Тема оформлення"><option value="">Класична</option><option value="dark">Темна</option><option value="it">Італія</option><option value="ua">Україна</option><option value="pink">Рожева</option></select></div>
   <div class="set"><b><i data-i="clock"></i>Озвучення повільніше</b><input type="checkbox" id="slow" aria-label="Озвучення повільніше" style="width:24px;height:24px"></div>
   <div class="set"><b><i data-i="chart"></i>Анонімна статистика</b><input type="checkbox" id="stat" aria-label="Анонімна статистика" style="width:24px;height:24px"></div>
-  <div class="box" id="privbox"><b><i data-i="lock"></i>Приватність</b><p class="lead" style="margin:6px 0 0">Прогрес (вивчені картки, серія днів, налаштування) зберігається тільки на цьому пристрої, у цьому браузері: він потрібен, щоб тренажер працював. Якщо ти погодишся на статистику, ми анонімно рахуємо відвідування сторінок (сервіс Vercel Web Analytics, без cookie), щоб знати, що корисне. Запис голосу лишається на цьому пристрої, нікуди не надсилається і зникає, коли закриєш сторінку. Нічого з того, що ти вводиш у шаблони, нікуди не надсилається.</p></div>
+  <div class="box" id="privbox"><b><i data-i="lock"></i>Приватність</b><p class="lead" style="margin:6px 0 0">Прогрес (вивчені картки, серія днів, налаштування) зберігається тільки на цьому пристрої, у цьому браузері: він потрібен, щоб тренажер працював. Якщо ти погодишся на статистику, ми анонімно рахуємо відвідування сторінок (сервіс Vercel Web Analytics, без cookie), щоб знати, що корисне. Запис голосу лишається на цьому пристрої, нікуди не надсилається і зникає, коли закриєш сторінку. Нічого з того, що ти вводиш у шаблони, нікуди не надсилається.</p><p><a href="/privacy.html">Політика приватності</a></p></div>
   <div class="set"><b><i data-i="repeat"></i>Скинути прогрес</b><button class="chip" id="reset">Скинути</button></div>
   <div class="foot">Автор: Ольга Пушкар, мовна та культурна медіаторка, 26 років в Італії.<br><a href="https://www.instagram.com/olga.pushkar" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@olga.pushkar" target="_blank" rel="noopener">Threads</a><a href="https://olga-pushkar.vercel.app" target="_blank" rel="noopener">Книги</a><br><br>Прогрес, записи голосу й листи лишаються на цьому пристрої, у цьому браузері. Анонімна статистика відвідувань вмикається лише з твоєї згоди.<br><br>© 2026 Ольга Пушкар. Можна безкоштовно вчитися й ділитися посиланням. Копіювати, змінювати чи продавати матеріали без письмового дозволу не можна. Листи з шаблонів можна копіювати й надсилати від свого імені.</div>
 </section>
@@ -900,7 +900,14 @@ $("pll").onclick=function(e){var c=e.target.closest("[data-pd]");if(c){var D=pdo
   var g=e.target.closest("[data-pg]");if(!g)return;var to=PLAN[+g.dataset.pg][1].split(":");
   if(to[0]==="phr"){$("phq").value="";PI=+to[1];phDraw();show("phr")}else if(to[0]==="mis"){MC=to[1];show("mis");misStart()}else show(to[0])};
 /* Згода на статистику: скрипт вмикається тільки після «Так» */
-function loadStats(){if(window.__va)return;window.__va=1;var sc=document.createElement("script");sc.defer=true;sc.src="/_vercel/insights/script.js";document.head.appendChild(sc)}
+function loadStats(){
+  if(window.__va||ls("io_consent")!=="yes")return;
+  window.__va=1;
+  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+  // Recheck stored consent before every analytics event, including after withdrawal in any tab.
+  window.va("beforeSend",function(event){return ls("io_consent")==="yes"?event:null});
+  var sc=document.createElement("script");sc.defer=true;sc.src="/_vercel/insights/script.js";document.head.appendChild(sc)
+}
 function consent(v){ls("io_consent",v);$("cons").hidden=true;$("stat").checked=v==="yes";if(v==="yes")loadStats()}
 (function(){var c=ls("io_consent");if(c==="yes")loadStats();else if(!c)$("cons").hidden=false;$("stat").checked=c==="yes"})();
 $("consy").onclick=function(){consent("yes")};$("consn").onclick=function(){consent("no")};

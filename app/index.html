@@ -731,7 +731,7 @@ function dkey(d){return d.toLocaleDateString("sv-SE")}
   $("day").innerHTML='<small>Фраза дня</small><span class="it">'+(p[2]?'<span class="tx"><span class="ft" lang="it">'+esc(p[0])+'</span><span class="pr">'+esc(p[2])+'</span></span>':tx(p[0]))+'</span><span class="ua">'+esc(p[1])+'</span><div class="dr"><span class="streak">'+ic("flame")+" "+n+' '+(n%10===1&&n%100!==11?"день":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?"дні":"днів")+' поспіль</span><button class="say" id="dsay" aria-label="Послухати">'+ic("vol")+'</button></div>';
   $("dsay").onclick=function(){say(p[0],$("dsay"))}})();
 /* Книга: головна мета тренажера */
-var AMZ="https://www.amazon.it/dp/B0HRLWZ4B1",SITE="https://olga-pushkar.vercel.app/#books";
+var AMZ="https://www.amazon.it/dp/B0HRLWZ4B1",SITE="https://olga-pushkar.vercel.app/#series";
 /* Переходи на Amazon рахуються окремо для кожного місця: /go/amz-<місце>/ (сторінки видно в статистиці Vercel) */
 function bookCTA(lead,src){return '<div class="book"><img src="../book-main.jpg" alt="Italiano con Olga"><div><b>'+(lead||"Хочеш вчити системно?")+'</b><p>Підручник «Italiano con Olga: Говоримо відразу» з поясненнями українською.</p><a class="btn" href="../go/amz-'+(src||"app")+'/" target="_blank" rel="noopener">Купити на Amazon</a><a class="btn alt" href="'+SITE+'" target="_blank" rel="noopener">Усі мої книги</a></div></div>'}
 $("bookh").innerHTML=bookCTA("Хочеш вчити системно?","home");

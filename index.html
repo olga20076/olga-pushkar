@@ -286,6 +286,7 @@ footer{padding-top:28px}footer .wrap{border-top:0!important;padding-top:0}
 }
 @media(max-width:959px) and (max-height:560px){.nh h1{font-size:clamp(1.85rem,9.4vw,3rem)}.nh-text>p{order:2}.nh-text>.nh-kick{order:3}.nh-text>p:not(.nh-kick){margin-top:12px}}
 .ai-note{grid-column:1/-1;font-size:.8rem;color:var(--muted);margin:4px 0 0}.ai-tag{position:absolute;top:10px;right:10px;z-index:2;font-size:.75rem;line-height:1.3;color:#fff;background:rgba(23,63,48,.82);padding:4px 9px;border-radius:6px}
+.bk1 .buy{margin:14px 14px 4px 0}.bk1 .k1{grid-column:1/-1;margin-top:12px}.bk1 .k1 img{width:74%;max-width:320px;border-radius:6px}@media(min-width:960px){.bk1{grid-column:1/-1;grid-template-columns:30px minmax(0,1fr) 260px!important;align-items:start}.bk1 .k1{grid-column:auto;margin:0}.bk1 .k1 img{width:100%}}
 </style>
   <link rel="canonical" href="https://olga-pushkar.vercel.app/" />
   <meta property="og:url" content="https://olga-pushkar.vercel.app/" />
@@ -295,7 +296,7 @@ footer{padding-top:28px}footer .wrap{border-top:0!important;padding-top:0}
 <body>
 <header><div class="wrap nav">
 <a href="#" class="logo">Italiano con Olga</a>
-<nav id="mainNav" aria-label="Розділи сайту" data-i18n-label="n_nav"><a href="#books" data-i18n="nav_books">Книги</a><a href="#lesson" data-i18n="n_nlesson">Безкоштовний урок</a><a href="#projects" data-i18n="n_ntrain">Тренажери</a><a href="#about" data-i18n="n_nabout">Про авторку</a><a href="#contacts" data-i18n="nav_contacts">Контакти</a></nav>
+<nav id="mainNav" aria-label="Розділи сайту" data-i18n-label="n_nav"><a href="#series" data-i18n="nav_books">Книги</a><a href="#lesson" data-i18n="n_nlesson">Безкоштовний урок</a><a href="#projects" data-i18n="n_ntrain">Тренажери</a><a href="#about" data-i18n="n_nabout">Про авторку</a><a href="#contacts" data-i18n="nav_contacts">Контакти</a></nav>
 <button type="button" class="menu-toggle" id="menuToggle" aria-controls="mainNav" aria-expanded="false" aria-label="Відкрити меню">☰</button>
 <div class="lang-switch" role="group" aria-label="Мова сайту" data-i18n-label="language_label">
 <button class="lang-btn active" id="btn-uk" data-i18n="switch_uk" data-i18n-label="language_uk" aria-label="Українська" aria-pressed="true" onclick="setLang('uk')">УКР</button><span aria-hidden="true">/</span><button class="lang-btn" id="btn-it" data-i18n="switch_it" data-i18n-label="language_it" aria-label="Італійська" aria-pressed="false" onclick="setLang('it')">ІТ</button>
@@ -364,9 +365,11 @@ footer{padding-top:28px}footer .wrap{border-top:0!important;padding-top:0}
 </div></section>
 <section id="series"><div class="wrap">
 <div class="lab"><span data-i18n="n_ser" class="eyebrow">Авторська серія</span><span data-i18n="n_l3" class="num">03 / Книги</span></div>
-<h2><span data-i18n="n_routea">Які книжки</span><br><em data-i18n="n_routeb">виходять далі.</em></h2>
-<p data-i18n="n_rd" class="lead">Чотири книжки ще готуються. Стеж за виходом в Instagram.</p>
+<h2><span data-i18n="n_routea">П’ять книжок</span><br><em data-i18n="n_routeb">однієї серії.</em></h2>
+<p data-i18n="n_rd" class="lead">Перша вже на Amazon. Чотири ще готуються: стеж за виходом в Instagram.</p>
 <ul class="books">
+<li class="bk bk1"><div class="book-cover-wrap"><img src="book-front.jpg" alt="Italiano con Olga" loading="lazy" width="210" height="275"></div>
+<span class="bn">01</span><div><h3>Italiano con Olga<br><small data-i18n="n_speak">Говоримо відразу.</small></h3><p data-i18n="fc_p">31 урок, 220 сторінок, вимова українськими літерами.</p><a class="buy" href="https://www.amazon.it/dp/B0HRLWZ4B1" target="_blank" rel="noopener"><span data-i18n="al_b">Купити на Amazon</span></a> <a class="go" href="#books"><span data-i18n="k1m">Зазирнути всередину</span> →</a></div><a class="k1" href="#books" tabindex="-1" aria-hidden="true"><img src="car/olga-1.webp" alt="" width="900" height="1200" loading="lazy"></a></li>
 <li class="bk"><div class="book-cover-wrap"><img src="book-ciao.jpg" alt="Ciao, Італіє!" loading="lazy" width="210" height="275"></div>
 <span class="bn">02</span><div><h3><span data-i18n="k2t">Ciao, Італіє!</span><br><small data-i18n="k2s">Побут та установи</small></h3><p data-i18n="k2d">34 тематичні уроки: від магазину до школи й лікаря.</p></div><div class="car" role="region" aria-label="Ciao, Італіє!"><img src="car/ciao-1.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Ciao, Італіє!: слайд 1 з 5"><img src="car/ciao-2.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Ciao, Італіє!: слайд 2 з 5"><img src="car/ciao-3.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Ciao, Італіє!: слайд 3 з 5"><img src="car/ciao-4.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Ciao, Італіє!: слайд 4 з 5"><img src="car/ciao-5.webp" width="900" height="1200" loading="lazy" role="button" tabindex="0" alt="Ciao, Італіє!: слайд 5 з 5"></div><p class="ai-note" data-i18n="ai_note">Зображення для слайдів створено за допомогою ШІ</p></li>
 <li class="bk"><div class="book-cover-wrap"><img src="book-grammar.jpg" alt="Граматика" loading="lazy" width="210" height="275"></div>
@@ -506,11 +509,12 @@ footer{padding-top:28px}footer .wrap{border-top:0!important;padding-top:0}
         n_soon: "Готується до виходу",
         k2d: "34 тематичні уроки: від магазину до школи й лікаря.",
         k2s: "Побут та установи",
+        k1m: "Зазирнути всередину",
         k2t: "Ciao, Італіє!",
         n_soonh: "Готуються до виходу",
-        n_rd: "Чотири книжки ще готуються. Стеж за виходом в Instagram.",
-        n_routeb: "виходять далі.",
-        n_routea: "Які книжки",
+        n_rd: "Перша вже на Amazon. Чотири ще готуються: стеж за виходом в Instagram.",
+        n_routeb: "однієї серії.",
+        n_routea: "П’ять книжок",
         n_l3: "03 / Книги",
         n_ser: "Авторська серія",
         n_read: "Потренуватися безкоштовно",
@@ -742,11 +746,12 @@ footer{padding-top:28px}footer .wrap{border-top:0!important;padding-top:0}
         n_soon: "In preparazione",
         k2d: "34 lezioni tematiche: dal negozio alla scuola e al medico.",
         k2s: "Vita quotidiana e uffici",
+        k1m: "Guarda dentro il libro",
         k2t: "Ciao, Italia!",
         n_soonh: "In preparazione",
-        n_rd: "Quattro libri sono in preparazione. Segui le uscite su Instagram.",
-        n_routeb: "libri.",
-        n_routea: "I prossimi",
+        n_rd: "Il primo è già su Amazon. Gli altri quattro sono in preparazione: segui le uscite su Instagram.",
+        n_routeb: "di una collana.",
+        n_routea: "Cinque libri",
         n_l3: "03 / Libri",
         n_ser: "La collana",
         n_read: "Allenati gratis",
@@ -956,7 +961,7 @@ footer{padding-top:28px}footer .wrap{border-top:0!important;padding-top:0}
       document.querySelector('.na-sheet img').alt = lang === 'it' ? 'Pagina 42 del manuale, lezione 5 sul medico (in ucraino)' : 'Сторінка 42 підручника, урок 5 «Лікар»';
       front.alt = (lang === 'it' ? 'Copertina: ' : 'Обкладинка: ') + 'Italiano con Olga';
       document.querySelector('.kisa img').alt = t.n_kalt;
-      const titlesBooks = { uk: ['Ciao, Італіє!', 'Граматика простими словами', 'Практичний курс', 'Obiettivo Cittadinanza'], it: ['Ciao, Italia!', 'Grammatica in parole semplici', 'Corso pratico', 'Obiettivo Cittadinanza'] };
+      const titlesBooks = { uk: ['Italiano con Olga', 'Ciao, Італіє!', 'Граматика простими словами', 'Практичний курс', 'Obiettivo Cittadinanza'], it: ['Italiano con Olga', 'Ciao, Italia!', 'Grammatica in parole semplici', 'Corso pratico', 'Obiettivo Cittadinanza'] };
       document.querySelectorAll(".book-cover-wrap img").forEach((el, i) => { el.alt = titlesBooks[lang][i]; });
       setMenu(document.getElementById('mainNav').classList.contains('open'));
       document.querySelectorAll('[data-i18n-label]').forEach(el => el.setAttribute('aria-label', t[el.dataset.i18nLabel]));

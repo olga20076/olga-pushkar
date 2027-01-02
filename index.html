@@ -961,6 +961,20 @@ footer{padding-top:28px}footer .wrap{border-top:0!important;padding-top:0}
       setMenu(document.getElementById('mainNav').classList.contains('open'));
       document.querySelectorAll('[data-i18n-label]').forEach(el => el.setAttribute('aria-label', t[el.dataset.i18nLabel]));
       document.querySelectorAll('[data-i18n-alt]').forEach(el => { el.alt = (lang === 'it' ? 'Copertina originale in ucraino: ' : 'Обкладинка: ') + t[el.dataset.i18nAlt]; });
+      const cars = { uk: ['Italiano con Olga', 'Ciao, Італіє!', 'Граматика простими словами', 'Практичний курс', 'Obiettivo Cittadinanza', 'Scrivi bene', 'Patente Italia', 'SPiEGAMI'], it: ['Italiano con Olga', 'Ciao, Italia!', 'Grammatica in parole semplici', 'Corso pratico', 'Obiettivo Cittadinanza', 'Scrivi bene', 'Patente Italia', 'SPiEGAMI'] };
+      document.querySelectorAll('.car').forEach((car, c) => {
+        car.setAttribute('aria-label', cars[lang][c]);
+        const list = car.querySelectorAll('img');
+        list.forEach((img, i) => { img.alt = cars[lang][c] + (lang === 'it' ? ': immagine ' + (i + 1) + ' di ' + list.length + ' (testo in ucraino)' : ': слайд ' + (i + 1) + ' з ' + list.length); });
+      });
+      const zoomText = { uk: ['Перегляд на весь екран', 'Попередня сторінка', 'Наступна сторінка', 'Закрити ✕'], it: ['Visualizzazione a schermo intero', 'Pagina precedente', 'Pagina successiva', 'Chiudi ✕'] }[lang];
+      const zoomBox = document.getElementById('zoom');
+      if (zoomBox) {
+        zoomBox.setAttribute('aria-label', zoomText[0]);
+        document.getElementById('zPrev').setAttribute('aria-label', zoomText[1]);
+        document.getElementById('zNext').setAttribute('aria-label', zoomText[2]);
+        document.getElementById('zClose').textContent = zoomText[3];
+      }
       if (window.gameRefresh) window.gameRefresh();
     }
 
@@ -1061,7 +1075,9 @@ footer{padding-top:28px}footer .wrap{border-top:0!important;padding-top:0}
       let saved = null;
       try { saved = localStorage.getItem('lang'); } catch (e) {}
       const requested = new URLSearchParams(location.search).get('lang');
-      setLang(['uk', 'it'].includes(requested) ? requested : (saved === 'it' ? 'it' : 'uk'));
+      const first = ['uk', 'it'].includes(requested) ? requested : (saved === 'it' ? 'it' : 'uk');
+      setLang(first);
+      if (first === 'it') document.addEventListener('DOMContentLoaded', () => setLang('it'), { once: true });
     })();
   </script>
 <dialog id="zoom" aria-label="Перегляд на весь екран"><div class="zb"><img id="zImg" alt=""></div>

@@ -900,7 +900,11 @@ $("pll").onclick=function(e){var c=e.target.closest("[data-pd]");if(c){var D=pdo
   var g=e.target.closest("[data-pg]");if(!g)return;var to=PLAN[+g.dataset.pg][1].split(":");
   if(to[0]==="phr"){$("phq").value="";PI=+to[1];phDraw();show("phr")}else if(to[0]==="mis"){MC=to[1];show("mis");misStart()}else show(to[0])};
 /* Згода на статистику: скрипт вмикається тільки після «Так» */
-function loadStats(){if(window.__va)return;window.__va=1;var sc=document.createElement("script");sc.defer=true;sc.src="/_vercel/insights/script.js";document.head.appendChild(sc)}
+function loadStats(){if(window.__va)return;window.__va=1;
+  /* згода перевіряється перед кожною подією, тож відкликання діє одразу */
+  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+  window.va("beforeSend",function(ev){return ls("io_consent")==="yes"?ev:null});
+  var sc=document.createElement("script");sc.defer=true;sc.src="/_vercel/insights/script.js";document.head.appendChild(sc)}
 function consent(v){ls("io_consent",v);$("cons").hidden=true;$("stat").checked=v==="yes";if(v==="yes")loadStats()}
 (function(){var c=ls("io_consent");if(c==="yes")loadStats();else if(!c)$("cons").hidden=false;$("stat").checked=c==="yes"})();
 $("consy").onclick=function(){consent("yes")};$("consn").onclick=function(){consent("no")};

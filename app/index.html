@@ -161,7 +161,7 @@ summary .it{display:block;font-weight:500;margin-top:2px}
   <a class="tg" href="https://www.instagram.com/olga.pushkar" target="_blank" rel="noopener"><span class="e"><i data-i="insta"></i></span><span><b>Більше порад в Instagram</b><span>Підпишись на @olga.pushkar</span></span></a>
   <a class="tg" href="https://www.threads.net/@olga.pushkar" target="_blank" rel="noopener" style="margin-top:8px"><span class="e"><i data-i="at"></i></span><span><b>І в Threads</b><span>Корисне про життя в Італії</span></span></a>
   <button class="btn alt" id="shapp"><i data-i="share"></i>Поділитися застосунком з подругою</button>
-  <div class="foot">© 2026 Ольга Пушкар. Можна безкоштовно вчитися й ділитися посиланням. Копіювати, змінювати чи продавати матеріали без письмового дозволу не можна. Листи з шаблонів можна копіювати й надсилати від свого імені.</div>
+  <div class="foot">© 2027 Ольга Пушкар. Можна безкоштовно вчитися й ділитися посиланням. Копіювати, змінювати чи продавати матеріали без письмового дозволу не можна. Листи з шаблонів можна копіювати й надсилати від свого імені.</div>
   <button class="btn alt" id="inst" hidden><i data-i="phone"></i>Встановити на телефон</button>
   <div class="note" id="insth" hidden></div>
 </section>
@@ -323,9 +323,9 @@ summary .it{display:block;font-weight:500;margin-top:2px}
   <div class="set"><b><i data-i="chart"></i>Анонімна статистика</b><input type="checkbox" id="stat" aria-label="Анонімна статистика" style="width:24px;height:24px"></div>
   <div class="box" id="privbox"><b><i data-i="lock"></i>Приватність</b><p class="lead" style="margin:6px 0 0">Прогрес (вивчені картки, серія днів, налаштування) зберігається тільки на цьому пристрої, у цьому браузері: він потрібен, щоб тренажер працював. Якщо ти погодишся на статистику, ми анонімно рахуємо відвідування сторінок (сервіс Vercel Web Analytics, без cookie), щоб знати, що корисне. Запис голосу лишається на цьому пристрої, нікуди не надсилається і зникає, коли закриєш сторінку. Нічого з того, що ти вводиш у шаблони, нікуди не надсилається.</p></div>
   <div class="set"><b><i data-i="repeat"></i>Скинути прогрес</b><button class="chip" id="reset">Скинути</button></div>
-  <div class="foot">Автор: Ольга Пушкар, мовна та культурна медіаторка, 26 років в Італії.<br><a href="https://www.instagram.com/olga.pushkar" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@olga.pushkar" target="_blank" rel="noopener">Threads</a><a href="https://olga-pushkar.vercel.app" target="_blank" rel="noopener">Книги</a><br><br>Прогрес, записи голосу й листи лишаються на цьому пристрої, у цьому браузері. Анонімна статистика відвідувань вмикається лише з твоєї згоди.<br><br>© 2026 Ольга Пушкар. Можна безкоштовно вчитися й ділитися посиланням. Копіювати, змінювати чи продавати матеріали без письмового дозволу не можна. Листи з шаблонів можна копіювати й надсилати від свого імені.</div>
+  <div class="foot">Автор: Ольга Пушкар, мовна та культурна медіаторка, 26 років в Італії.<br><a href="https://www.instagram.com/olga.pushkar" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@olga.pushkar" target="_blank" rel="noopener">Threads</a><a href="https://olga-pushkar.vercel.app" target="_blank" rel="noopener">Книги</a><br><br>Прогрес, записи голосу й листи лишаються на цьому пристрої, у цьому браузері. Анонімна статистика відвідувань вмикається лише з твоєї згоди.<br><br>© 2027 Ольга Пушкар. Можна безкоштовно вчитися й ділитися посиланням. Копіювати, змінювати чи продавати матеріали без письмового дозволу не можна. Листи з шаблонів можна копіювати й надсилати від свого імені.</div>
 </section>
-<div class="foot" id="cpr" hidden>© 2026 Ольга Пушкар · Italiano con Olga</div>
+<div class="foot" id="cpr" hidden>© 2027 Ольга Пушкар · Italiano con Olga</div>
 </main>
 <div class="cons" id="cons" hidden><span>Можна рахувати відвідування (анонімно, без cookie)? <a href="#" id="consmore">Детальніше</a></span><button class="n" id="consn">Ні</button><button class="y" id="consy">Так</button></div>
 <nav class="tabs">
@@ -731,7 +731,7 @@ function dkey(d){return d.toLocaleDateString("sv-SE")}
   $("day").innerHTML='<small>Фраза дня</small><span class="it">'+(p[2]?'<span class="tx"><span class="ft" lang="it">'+esc(p[0])+'</span><span class="pr">'+esc(p[2])+'</span></span>':tx(p[0]))+'</span><span class="ua">'+esc(p[1])+'</span><div class="dr"><span class="streak">'+ic("flame")+" "+n+' '+(n%10===1&&n%100!==11?"день":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?"дні":"днів")+' поспіль</span><button class="say" id="dsay" aria-label="Послухати">'+ic("vol")+'</button></div>';
   $("dsay").onclick=function(){say(p[0],$("dsay"))}})();
 /* Книга: головна мета тренажера */
-var AMZ="https://amzn.eu/d/00X3mM5B",SITE="https://olga-pushkar.vercel.app/#books";
+var AMZ="https://www.amazon.it/dp/B0HRLWZ4B1",SITE="https://olga-pushkar.vercel.app/#books";
 /* Переходи на Amazon рахуються окремо для кожного місця: /go/amz-<місце>/ (сторінки видно в статистиці Vercel) */
 function bookCTA(lead,src){return '<div class="book"><img src="../book-main.jpg" alt="Italiano con Olga"><div><b>'+(lead||"Хочеш вчити системно?")+'</b><p>Підручник «Italiano con Olga: Говоримо відразу» з поясненнями українською.</p><a class="btn" href="../go/amz-'+(src||"app")+'/" target="_blank" rel="noopener">Купити на Amazon</a><a class="btn alt" href="'+SITE+'" target="_blank" rel="noopener">Усі мої книги</a></div></div>'}
 $("bookh").innerHTML=bookCTA("Хочеш вчити системно?","home");

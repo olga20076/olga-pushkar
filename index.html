@@ -236,6 +236,41 @@ html[lang="it"] .tr{display:none}
 .tools li{flex-wrap:wrap;min-width:0}
 .na .car{margin-top:28px}
 @media(min-width:960px){.car img{flex-basis:62%;width:62%}.na .car img{flex-basis:19%;width:19%}.tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* FAQ + фінальний заклик */
+#faq .fq-ask{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:.92rem;text-decoration:underline;text-underline-offset:4px}
+#faq h2{margin-bottom:10px}
+.fq{margin-top:14px;border-bottom:1px solid var(--green)}
+.fq details{border-top:1px solid var(--green)}
+.fq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:12px 0;cursor:pointer;list-style:none;font-weight:700;font-size:1.05rem;line-height:1.35}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.fq summary i{position:relative;flex:none;width:32px;height:32px;border:1.5px solid var(--green);border-radius:50%}
+.fq summary i:before,.fq summary i:after{content:'';position:absolute;left:8px;right:8px;top:50%;height:2px;margin-top:-1px;background:var(--green)}
+.fq summary i:after{transform:rotate(90deg);transition:transform .2s}
+.fq details[open] summary i{background:var(--yellow);border-color:var(--yellow)}
+.fq details[open] summary i:after{transform:none}
+.fq p{padding:0 48px 20px 0;max-width:60ch}
+.fc{background:var(--green);color:#F5F1E4;padding:40px 0 0;overflow:hidden}
+.fc h2{margin-bottom:14px}.fc h2 em{display:block;color:var(--yellow);font-style:italic;font-size:.8em;line-height:1.05;margin-top:8px}
+.fc-buy{display:inline-flex;align-items:center;min-height:52px;background:var(--yellow);color:#0F2D22;font-weight:700;padding:12px 32px;border-radius:40px;font-size:1.1rem;margin-top:22px}
+.fc-read{display:flex;align-items:center;min-height:44px;margin-top:6px;font-weight:700;font-size:.92rem;text-decoration:underline;text-underline-offset:4px}
+.fc-pics{position:relative;height:330px;margin-top:20px}
+.fc-pics img{position:absolute;height:auto;box-shadow:0 18px 36px rgba(0,0,0,.35);border-radius:4px;background:#fff}
+.fc-pics>img:nth-child(1){width:46%;left:-4%;top:64px;transform:rotate(-11deg)}
+.fc-pics>img:nth-child(2){width:46%;right:-4%;top:64px;transform:rotate(11deg)}
+.fc-pics span{position:absolute;width:50%;left:25%;top:14px;transform:rotate(-1deg);filter:drop-shadow(0 16px 22px rgba(0,0,0,.45))}
+.fc-pics span img{position:static;width:100%;transform:none;box-shadow:none;border-radius:0;background:none;clip-path:polygon(0 .6%,100% 3.6%,100% 94.4%,2.2% 99.4%)}
+footer{padding-top:28px}footer .wrap{border-top:0!important;padding-top:0}
+@media(min-width:700px){.fc-pics{max-width:560px;height:460px;margin-inline:auto}}
+@media(min-width:960px){
+#faq>.wrap{display:grid;grid-template-columns:.8fr 1.2fr;column-gap:64px;align-items:start}
+.fq{margin-top:6px}
+.fc{padding:0}.fc>.wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.fc-pics{width:100%;height:500px;margin:0}
+.fc-pics>img:nth-child(1),.fc-pics>img:nth-child(2){top:110px}.fc-pics span{top:44px}
+}
+@media(prefers-reduced-motion:reduce){.fq summary i:after{transition:none}}
 </style>
   <link rel="canonical" href="https://olga-pushkar.vercel.app/" />
   <meta property="og:url" content="https://olga-pushkar.vercel.app/" />
@@ -299,6 +334,18 @@ html[lang="it"] .tr{display:none}
 </div></div>
 <div class="wrap"><a class="btn red-btn" href="app/"><span data-i18n="n_read">Читати урок і тренуватися</span> →</a></div>
 </section>
+<section id="faq"><div class="wrap">
+<div><h2><span data-i18n="fq_h1">Питання</span><br><em data-i18n="fq_h2">перед покупкою.</em></h2>
+<a class="fq-ask" href="https://www.instagram.com/olga.pushkar" target="_blank" rel="noopener"><span data-i18n="fq_ask">Маєш інше питання? Напиши мені</span></a></div>
+<div class="fq">
+<details open><summary><span data-i18n="fq_q1">Я починаю з нуля. Мені підійде?</span><i aria-hidden="true"></i></summary><p data-i18n="fq_a1">Так. Знати італійську наперед не треба. Пояснення українською, ситуації з життя: лікар, магазин, робота.</p></details>
+<details><summary><span data-i18n="fq_q2">Я не вмію читати італійською. Що робити?</span><i aria-hidden="true"></i></summary><p data-i18n="fq_a2">Читай українськими літерами: вимова є біля слів і фраз. Велика літера показує наголос.</p></details>
+<details><summary><span data-i18n="fq_q3">Чи можна вчитися без викладача?</span><i aria-hidden="true"></i></summary><p data-i18n="fq_a3">Так, книжка для самостійного навчання. Відповіді до вправ наприкінці. На один урок дай собі 3–4 дні.</p></details>
+<details><summary><span data-i18n="fq_q4">Чи є аудіо?</span><i aria-hidden="true"></i></summary><p data-i18n="fq_a4">У книжці немає. Є окремий безкоштовний тренажер: 10 діалогів, які озвучує голос твого телефону.</p></details>
+<details><summary><span data-i18n="fq_q5">Кому книжка не підійде?</span><i aria-hidden="true"></i></summary><p data-i18n="fq_a5">Якщо ти вже вільно говориш на побутові теми, буде залегко. Для іспиту B1 потрібен окремий посібник.</p></details>
+<details><summary><span data-i18n="fq_q6">Де купити?</span><i aria-hidden="true"></i></summary><p data-i18n="fq_a6">На Amazon, паперова книжка. Актуальна ціна там само.</p></details>
+</div>
+</div></section>
 <section id="series"><div class="wrap">
 <div class="lab"><span data-i18n="n_ser" class="eyebrow">Авторська серія</span><span data-i18n="n_l3" class="num">03 / Книги</span></div>
 <h2><span data-i18n="n_routea">Які книжки</span><br><em data-i18n="n_routeb">виходять далі.</em></h2>
@@ -349,6 +396,13 @@ html[lang="it"] .tr{display:none}
 <div class="dark collab"><div class="wrap"><span data-i18n="n_pub" class="eyebrow light">Для видавців та освітніх центрів</span><h3 data-i18n="n_co">Авторська співпраця</h3><p data-i18n="n_cod">Пишу й редагую матеріали L2, адаптую їх двома мовами, роблю цифрові модулі.</p><a class="go yellow" href="https://www.instagram.com/olga.pushkar" target="_blank" rel="noopener"><span data-i18n="n_talk">Обговорити проєкт</span> →</a></div></div>
 </section>
 <section id="creative"><div class="wrap kisa"><img src="kisa.jpg" alt="Кіса, перська киця" width="132" height="132" loading="lazy"><div><span data-i18n="crea_tag" class="eyebrow">Творчість і будні</span><h3 data-i18n="n_kisa">А ще є Кіса…</h3><p data-i18n="n_kd">Про Італію, 3D-анімацію та пригоди нашої киці.</p><a class="go" href="https://www.threads.net/@olga.pushkar" target="_blank" rel="noopener"><span data-i18n="crea_btn">Читати в Threads →</span></a></div></div></section>
+<section id="buy" class="fc"><div class="wrap">
+<div><h2><span data-i18n="fc_h1">Одна фраза сьогодні.</span><em data-i18n="fc_h2">Завтра ти її скажеш.</em></h2>
+<p data-i18n="fc_p">31 урок, 220 сторінок, вимова українськими літерами.</p>
+<a class="fc-buy" href="https://www.amazon.it/dp/B0HRLWZ4B1" target="_blank" rel="noopener"><span data-i18n="fc_b">Купити на Amazon</span></a>
+<a class="fc-read" href="#lesson"><span data-i18n="fc_l">Спершу прочитати безкоштовний урок</span></a></div>
+<div class="fc-pics" aria-hidden="true"><img src="lesson-3.jpg" alt="" width="760" height="1079" loading="lazy"><img src="lesson-7.jpg" alt="" width="760" height="1079" loading="lazy"><span><img src="book-front.jpg" alt="" width="420" height="704" loading="lazy"></span></div>
+</div></section>
 </main>
 <footer id="contacts"><div class="wrap">
 <h2 data-i18n="foot_title">Напиши мені</h2>
@@ -359,6 +413,26 @@ html[lang="it"] .tr{display:none}
   <script>
     const translations = {
       uk: {
+        fq_h1: "Питання",
+        fq_h2: "перед покупкою.",
+        fq_ask: "Маєш інше питання? Напиши мені",
+        fq_q1: "Я починаю з нуля. Мені підійде?",
+        fq_a1: "Так. Знати італійську наперед не треба. Пояснення українською, ситуації з життя: лікар, магазин, робота.",
+        fq_q2: "Я не вмію читати італійською. Що робити?",
+        fq_a2: "Читай українськими літерами: вимова є біля слів і фраз. Велика літера показує наголос.",
+        fq_q3: "Чи можна вчитися без викладача?",
+        fq_a3: "Так, книжка для самостійного навчання. Відповіді до вправ наприкінці. На один урок дай собі 3–4 дні.",
+        fq_q4: "Чи є аудіо?",
+        fq_a4: "У книжці немає. Є окремий безкоштовний тренажер: 10 діалогів, які озвучує голос твого телефону.",
+        fq_q5: "Кому книжка не підійде?",
+        fq_a5: "Якщо ти вже вільно говориш на побутові теми, буде залегко. Для іспиту B1 потрібен окремий посібник.",
+        fq_q6: "Де купити?",
+        fq_a6: "На Amazon, паперова книжка. Актуальна ціна там само.",
+        fc_h1: "Одна фраза сьогодні.",
+        fc_h2: "Завтра ти її скажеш.",
+        fc_p: "31 урок, 220 сторінок, вимова українськими літерами.",
+        fc_b: "Купити на Amazon",
+        fc_l: "Спершу прочитати безкоштовний урок",
         tips_h: "Читай безкоштовно",
         tip1: "Як читати італійською: вимова українськими літерами",
         tip2: "Що сказати лікарю італійською: прості фрази",
@@ -577,6 +651,26 @@ html[lang="it"] .tr{display:none}
         foot_note: "Авторські підручники італійської мови та цифрові проєкти"
       },
       it: {
+        fq_h1: "Domande",
+        fq_h2: "prima di comprare.",
+        fq_ask: "Hai un’altra domanda? Scrivimi",
+        fq_q1: "Parto da zero. Va bene per me?",
+        fq_a1: "Sì. Non serve sapere già l’italiano. Le spiegazioni sono in ucraino, le situazioni sono reali: medico, negozio, lavoro.",
+        fq_q2: "Non so leggere in italiano. Come faccio?",
+        fq_a2: "Accanto a parole e frasi c’è la pronuncia in lettere ucraine. La maiuscola indica l’accento.",
+        fq_q3: "Posso studiare senza insegnante?",
+        fq_a3: "Sì, il libro è pensato per studiare da soli. Le soluzioni sono in fondo. Per ogni lezione calcola 3–4 giorni.",
+        fq_q4: "C’è l’audio?",
+        fq_a4: "Nel libro no. C’è un trainer gratuito a parte: 10 dialoghi letti dalla voce del tuo telefono.",
+        fq_q5: "Per chi non va bene?",
+        fq_a5: "Se parli già bene delle cose quotidiane, sarà troppo facile. Per l’esame B1 serve un manuale specifico.",
+        fq_q6: "Dove si compra?",
+        fq_a6: "Su Amazon, in versione cartacea. Lì trovi anche il prezzo aggiornato.",
+        fc_h1: "Una frase oggi.",
+        fc_h2: "Domani la dirai.",
+        fc_p: "31 lezioni, 220 pagine, pronuncia in lettere ucraine.",
+        fc_b: "Compra su Amazon",
+        fc_l: "Prima leggi la lezione gratuita",
         tips_h: "Da leggere gratis (in ucraino)",
         tip1: "Come si legge l’italiano: la pronuncia in lettere ucraine",
         tip2: "Che cosa dire al medico in italiano: frasi semplici",
